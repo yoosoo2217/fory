@@ -72,6 +72,9 @@ export function applyCode(r) {
   drafts = {}; putMine('pori-draft-v1', null); putMine('pori-last', null);
   setKid(r.name || '');
 }
+// 한 번만 보여 주는 안내(예: 포리의 집에서 이어하기 코드 소개)를 아이마다 기억
+export const seenTip = t => get(key(`pori-tip-${t}`)) === '1';
+export const markTip = t => putMine(`pori-tip-${t}`, '1');
 // 지금 아이의 이름 바꾸기
 export function setKid(v) {
   kid = v;

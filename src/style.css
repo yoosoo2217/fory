@@ -38,6 +38,7 @@ button.chip{display:block;width:100%;border:none;background:none;padding:0;text-
 #tut{position:absolute;inset:0;z-index:4;pointer-events:none}
 #tut .ring{position:absolute;border:5px solid #F2C230;border-radius:28px;box-shadow:0 0 0 6px rgba(242,194,48,.35);animation:ring 1.2s ease-in-out infinite}
 @keyframes ring{50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(242,194,48,.15)}}
+.nudge{border-color:#F2C230!important;box-shadow:0 0 0 6px rgba(242,194,48,.35);animation:ring 1.2s ease-in-out infinite}
 #tut .tip{position:absolute;display:flex;align-items:center;gap:12px;background:#FFFDF4;border:4px solid #6B4C9A;border-radius:24px;padding:10px 16px;box-shadow:0 6px 0 rgba(74,50,112,.25);font-size:22px;font-weight:700;white-space:nowrap;pointer-events:auto}
 #tut .tip button{border:2px solid #9AAFD2;background:none;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:#4A5C7A;cursor:pointer}
 #tut .tri{position:absolute;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;animation:bob .8s ease-in-out infinite}
@@ -101,7 +102,7 @@ button.chip{display:block;width:100%;border:none;background:none;padding:0;text-
 .item .pill,.item .btn{width:100%;max-width:132px;height:54px;font-size:15px}
 .item .pill[disabled]{opacity:.5;cursor:default}
 #kidname::placeholder{color:#9AAFD2;font-weight:500}
-@media (prefers-reduced-motion:reduce){.bloom,.burst i,#me.cheer>:first-child{animation:none}}
+@media (prefers-reduced-motion:reduce){.bloom,.burst i,#me.cheer>:first-child,.nudge{animation:none}}
 .chip.new,.loop.new{animation:pop .4s cubic-bezier(.3,1.6,.6,1)}
 @keyframes pop{0%{transform:scale(.4) translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
 .blk.press>.bg{animation:press .3s}
