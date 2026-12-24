@@ -2,8 +2,7 @@
 import './style.css';
 import {$, closeOverlay, go} from './ui.js';
 import {ITEMS, M} from './data.js';
-import {lastStage, open} from './progress.js';
-import {askName, nameOk, setName, start} from './screens/home.js';
+import {askName, nameOk, pickKid, setName, start} from './screens/home.js';
 import {shopTap} from './screens/shop.js';
 import {add, clearProg, closeRep, del, hint, move, pick, rep, retry, run, skipTut, tutTick, undo} from './screens/play.js';
 import {resetAll} from './screens/collection.js';
@@ -22,11 +21,10 @@ addEventListener('resize', () => {
 });
 fit();
 // 코딩 놀이터에서 창을 닫았으면 그 단계로 바로 돌아가고, 아니면 첫 화면
-const last = lastStage();
-if (last >= 0 && open(last)) go.play(last); else go.home();
+go.home(); // 창을 다시 열면 처음 화면 → 모험 시작 → 내 카드 → 하던 곳으로
 
 // 버튼 할 일 목록: data-on='["이름", 값...]' 의 이름으로 찾아 실행
-const ACT = {go, add, askName, clearProg, closeOverlay, closeRep, confirmCode, del, hint, loadCode, move, nameOk, pick, rep, resetAll, retry, run, setName, shopTap, skipTut, start, undo};
+const ACT = {go, add, askName, clearProg, closeOverlay, closeRep, confirmCode, pickKid, del, hint, loadCode, move, nameOk, pick, rep, resetAll, retry, run, setName, shopTap, skipTut, start, undo};
 $('frame').addEventListener('click', e => {
   const el = e.target.closest('[data-on]');
   if (!el || el.disabled) return;

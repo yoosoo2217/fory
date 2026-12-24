@@ -44,7 +44,8 @@ export function topbar(left) {
 }
 export const backBtn = (label, ...act) => `<button class="paper round" style="height:72px" ${onTap(...act)} aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
 // 화면이 바뀌면 '코딩 놀이터에서 닫음' 표시를 지움 (go.play 는 화면을 그린 뒤 다시 남김)
-export const show = html => { const t = $('tut'); if (t) t.remove(); setLast(null); $('screen').innerHTML = html; };
+// keepLast: 처음 화면은 아이를 고르기 전이라, 하던 단계 기록(pori-last)을 지우지 않음
+export const show = (html, keepLast) => { const t = $('tut'); if (t) t.remove(); if (!keepLast) setLast(null); $('screen').innerHTML = html; };
 export const overlay = html => { closeOverlay(); $('frame').insertAdjacentHTML('beforeend', `<div class="dim" id="dim">${html}</div>`); };
 export const closeOverlay = () => { const d = $('dim'); if (d) d.remove(); };
 

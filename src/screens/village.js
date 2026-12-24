@@ -1,8 +1,8 @@
 // 포리의 마을, 포리의 집, 토끼 한마디
 import {makeCode, readCode, splitName} from '../savecode.js';
 import {ITEMS, M, MS, N, S} from '../data.js';
-import {applyCode, bloomed, curIndex, done, kid, petals, shop} from '../progress.js';
-import {$, arrow, backBtn, br, bunny, call, closeOverlay, esc, go, hasBatchim, nm, nmi, onTap, overlay, pori, show, topbar, use} from '../ui.js';
+import {addKid, applyCode, bloomed, curIndex, done, kid, petals, shop} from '../progress.js';
+import {$, arrow, backBtn, br, bunny, call, closeOverlay, esc, go, hasBatchim, nmi, onTap, overlay, pori, show, topbar, use} from '../ui.js';
 
 // ---------- 포리의 마을 ----------
 // 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
@@ -34,8 +34,9 @@ go.house = () => {
     <div class="jua" style="font-size:40px;color:#1F3E8C">포리의 집</div>
     <div class="row" style="gap:20px">${pori(90, 126)}<div class="say" style="text-align:left">${kid ? `<span class="ln">${call()}, 어서 와!</span>` : ''}${b ? `꽃을 ${b}송이 피웠어!<br>` : ''}${br(b === N ? '숲의 꽃을 모두 피웠어. 정말 대단해!' : `다음은 ${M[cur].name} 꽃밭이야.`)}</div></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">${MS.map(m => petals(m) === 4 ? use(M[m].flower, 44, 44, M[m].name) : `<span style="width:44px;height:44px;box-sizing:border-box;border:3px dashed #9AAFD2;border-radius:50%"></span>`).join('')}</div>
-    <div class="row" style="gap:10px"><button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('askName', 'house')}>${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
-      <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('go.code')}>이어하기 코드</button></div>
+    <div class="row" style="gap:10px"><button class="ghost" style="height:46px;padding:0 20px;font-size:17px;white-space:nowrap" ${onTap('askName', 'house')}>${kid ? '이름 바꾸기' : '이름 알려 주기'}</button>
+      <button class="ghost" style="height:46px;padding:0 20px;font-size:17px;white-space:nowrap" ${onTap('go.code')}>이어하기 코드</button>
+      <button class="ghost" style="height:46px;padding:0 20px;font-size:17px;white-space:nowrap" ${onTap('go.kids')}>다른 친구로</button></div>
     <div style="display:flex;gap:14px;width:100%;height:76px">
       <button class="pill" style="width:200px" ${onTap('closeOverlay')}><div class="bg"></div><div class="in">닫기</div></button>
       <button class="btn" style="flex:1;font-size:28px" ${onTap('go.stages', cur)}><div class="bg"></div><div class="in">이어서 모험하기${arrow('#FFFFFF')}</div></button>
@@ -70,6 +71,7 @@ export function loadCode() {
   const r = readCode(code, S, ITEMS);
   if (!r) return go.code('코드를 다시 확인해 줘. 코드는 글자 6개야!', codeFrom);
   pending = {...r, name};
+  if (codeFrom === 'name') { addKid(name); return confirmCode(); } // 처음 화면에서 넣으면 새 친구 카드로
   const mine = makeCode(S, done, ITEMS, shop.own, shop.wear);
   if (!done.size && !shop.own.length) return confirmCode(); // 이 기기에 기록이 없으면 바로
   if (mine === makeCode(S, new Set(r.done), ITEMS, r.own, r.wear) && (kid || '') === name) return confirmCode(); // 같은 기록
