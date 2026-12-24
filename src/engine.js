@@ -55,5 +55,14 @@ export function solve(st) {
   return [];
 }
 
+// 저장해 둔 블록을 다시 쓸 수 있는지 검사: 모양이 맞고, 이 단계에서 쓸 수 있는 블록이고, 블록 제한 안이어야 함.
+// 하나라도 어긋나면(단계를 고쳤거나 저장이 깨짐) 빈 줄로 시작
+export function cleanProg(st, saved) {
+  const allowed = b => b && typeof b === 'object' && st.blocks.includes(b.c);
+  const ok = b => allowed(b) && (b.c !== 'REP' || (Number.isInteger(b.n) && b.n >= 2 && b.n <= 9 && Array.isArray(b.body) && b.body.every(x => allowed(x) && x.c !== 'REP')));
+  if (!Array.isArray(saved) || !saved.every(ok) || (st.blockLimit && count(saved) > st.blockLimit)) return [];
+  return saved.map(b => b.c === 'REP' ? {c: 'REP', n: b.n, body: b.body.map(x => ({c: x.c})), open: b.open === true} : {c: b.c});
+}
+
 // 단계 잠금: 첫 단계는 늘 열림, 나머지는 바로 앞 단계를 깨야 열림
 export const isOpen = (stages, done, i) => i === 0 || done.has(stages[i - 1].id);

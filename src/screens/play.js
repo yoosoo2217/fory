@@ -1,7 +1,7 @@
 // 코딩 놀이터: 판, 블록 쌓기·고치기, 튜토리얼, 토끼 힌트, 걷기, 성공·실패
-import {DIR, count as countOf, expand as expandOf, step as stepOf, simulate, solve as solveOf} from '../engine.js';
+import {DIR, cleanProg, count as countOf, expand as expandOf, step as stepOf, simulate, solve as solveOf} from '../engine.js';
 import {B, M, S, pad} from '../data.js';
-import {done, kid, open, petals, save} from '../progress.js';
+import {done, draftOf, kid, open, petals, save, saveDraft, setLast} from '../progress.js';
 import {$, arrow, backBtn, br, bunny, call, closeOverlay, go, icon, nmi, onTap, overlay, petalFlower, pori, replay, show, topbar, use, wait} from '../ui.js';
 
 // ---------- 코딩 놀이터 (단계 수행) ----------
@@ -11,7 +11,7 @@ export const openRep = () => { const l = prog[prog.length - 1]; return l && l.c 
 
 go.play = i => {
   closeOverlay();
-  si = i; st = S[i]; prog = []; running = false; hintLv = 0; sel = null;
+  si = i; st = S[i]; prog = cleanProg(st, draftOf(st.id)); running = false; hintLv = 0; sel = null;
   tut = TUT[st.id] && !done.has(st.id) && !tutOff ? {steps: TUT[st.id], k: 0} : null;
   const c = M[st.mission];
   show(`<div class="scr">${topbar(`<div class="row">${backBtn('단계 고르기', 'go.stages', st.mission)}
@@ -28,6 +28,7 @@ go.play = i => {
     </div></div>`);
   resetGirl();
   side();
+  setLast(st.id);
 };
 
 export function board() {
@@ -146,6 +147,7 @@ export function progHTML() {
   }).join('');
 }
 export function side() {
+  saveDraft(st.id, prog); // 블록이 바뀌면 늘 side() 를 거치므로 여기서 중간 저장
   const lim = st.blockLimit, full = lim && count() >= lim, r = openRep();
   const blocks = st.blocks.map(c => {
     const dis = running || full || (c === 'REP' && (r || (sel && (sel.j !== undefined || prog[sel.i].c === 'REP'))));
@@ -323,7 +325,7 @@ export function celebrate() {
 export function win() {
   running = false;
   const first = !done.has(st.id), m = st.mission;
-  done.add(st.id); save();
+  done.add(st.id); save(); saveDraft(st.id, []); // 깬 단계는 다음에 빈 줄로 시작
   const k = petals(m);
   if (first && k === 4) return setTimeout(() => go.complete(m), 400);
   const nextI = si + 1 < S.length && S[si + 1].mission === m ? si + 1 : -1;

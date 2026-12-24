@@ -1,6 +1,6 @@
 // 화면 공통: 그림 조각, 글자 다듬기, 버튼, 덮개 창, 화면 전환(go)
 import {B, ITEMS, M, N, S, Z} from './data.js';
-import {bloomed, kid, petals, shop} from './progress.js';
+import {bloomed, kid, petals, setLast, shop} from './progress.js';
 
 export const $ = id => document.getElementById(id);
 // 문장마다 한 덩어리로 나누고, 덩어리 안에서 줄 길이를 고르게 (한 글자만 다음 줄로 떨어지는 것 방지)
@@ -43,7 +43,8 @@ export function topbar(left) {
     <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 12px;font-size:18px;font-weight:700">${bloomed()} / ${N}</span></div></button></div>`;
 }
 export const backBtn = (label, ...act) => `<button class="paper round" style="height:72px" ${onTap(...act)} aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
-export const show = html => { const t = $('tut'); if (t) t.remove(); $('screen').innerHTML = html; };
+// 화면이 바뀌면 '코딩 놀이터에서 닫음' 표시를 지움 (go.play 는 화면을 그린 뒤 다시 남김)
+export const show = html => { const t = $('tut'); if (t) t.remove(); setLast(null); $('screen').innerHTML = html; };
 export const overlay = html => { closeOverlay(); $('frame').insertAdjacentHTML('beforeend', `<div class="dim" id="dim">${html}</div>`); };
 export const closeOverlay = () => { const d = $('dim'); if (d) d.remove(); };
 

@@ -22,10 +22,20 @@ export const petals = m => S.filter(s => s.mission === m && done.has(s.id)).leng
 export const bloomed = () => MS.filter(m => petals(m) === 4).length;
 export const curIndex = () => { const i = S.findIndex(s => !done.has(s.id)); return i < 0 ? S.length - 1 : i; };
 export const missionOpen = m => open(S.findIndex(s => s.mission === m));
+// ---------- 중간 저장: 단계마다 쌓던 블록(pori-draft-v1), 코딩 놀이터에서 창을 닫았으면 그 단계(pori-last) ----------
+let drafts = {};
+try { const d = JSON.parse(localStorage.getItem('pori-draft-v1')); if (d && typeof d === 'object' && !Array.isArray(d)) drafts = d; } catch (e) {}
+export const draftOf = id => drafts[id];
+export function saveDraft(id, prog) {
+  if (prog.length) drafts[id] = prog; else delete drafts[id];
+  try { localStorage.setItem('pori-draft-v1', JSON.stringify(drafts)); } catch (e) {}
+}
+export function setLast(id) { try { if (id) localStorage.setItem('pori-last', id); else localStorage.removeItem('pori-last'); } catch (e) {} }
+export const lastStage = () => { try { return idx(localStorage.getItem('pori-last')); } catch (e) { return -1; } };
 export function setKid(v) {
   kid = v;
   try { localStorage.setItem('pori-name', kid); } catch (e) {}
 }
 export function resetProgress() {
-  done.clear(); save(); shop = {own: [], wear: []}; saveShop(); kid = null; try { localStorage.removeItem('pori-name'); } catch (e) {}
+  done.clear(); save(); shop = {own: [], wear: []}; saveShop(); kid = null; drafts = {}; try { ['pori-name', 'pori-draft-v1', 'pori-last'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
 }
