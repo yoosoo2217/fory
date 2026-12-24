@@ -13,7 +13,9 @@ export function askName(next) {
     <div style="display:flex;gap:14px;width:100%;height:76px">
       <button class="pill" style="width:200px" ${onTap('setName', '')}><div class="bg"></div><div class="in">건너뛰기</div></button>
       <button class="btn" style="flex:1;font-size:30px" ${onTap('nameOk')}><div class="bg"></div><div class="in">좋아!${arrow('#FFFFFF')}</div></button>
-    </div></div></div>`);
+    </div>
+    ${next === 'village' ? `<button class="ghost" style="height:46px;font-size:17px" ${onTap('go.code', '', 'name')}>다른 기기에서 하던 이어하기 코드가 있어</button>` : ''}
+  </div></div>`);
   $('kidname').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) setName(e.target.value); });
   setTimeout(() => $('kidname') && $('kidname').focus(), 50);
 }
