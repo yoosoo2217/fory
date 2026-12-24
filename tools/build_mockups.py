@@ -1,4 +1,4 @@
-"""화면 시안(정적 HTML)을 app.html의 꽃 정보(M)와 data/stages.json에 맞춰 다시 만든다.
+"""화면 시안(정적 HTML)을 data/stages.json(꽃 정보 missions, 단계 stages)에 맞춰 다시 만든다.
 
 다시 만드는 것: stages-01~11.html(stages-02.html 모양을 본뜸), map.html의 꽃 자리와 길,
 collection.html의 꽃 카드, complete.html의 스티커 줄, stage-sheet.html(전체 단계 설계도).
@@ -11,16 +11,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_stages import paths  # 같은 풀이기를 써서 설계도의 정답 줄을 만든다
 
-APP = (ROOT / "index.html").read_text(encoding="utf-8")
-STAGES = json.loads((ROOT / "data/stages.json").read_text(encoding="utf-8"))["stages"]
-K = dict(re.findall(r"'(\d+-\d+)': \[\"(.*?)\"", APP))
+# 그림 기호(index.html)와 숲 지도 자리(src/main.js)는 게임 코드에서 읽는다
+APP = "".join((ROOT / f).read_text(encoding="utf-8") for f in ("index.html", "src/main.js"))
+DATA = json.loads((ROOT / "data/stages.json").read_text(encoding="utf-8"))
+STAGES = DATA["stages"]
+K = {s["id"]: s["intro"] for s in STAGES}
 SYM = dict(re.findall(r'<symbol id="(\w+)" viewBox="0 0 64 64">(.*?)</symbol>', APP))
-M = {}
-for line in APP[APP.index("const M = {"):].split("\n")[1:]:
-    m = re.match(r"\s*(\d+):\s*\{(.*)\}", line)
-    if not m: break
-    M[int(m[1])] = dict(re.findall(r"(\w+):'([^']*)'", m[2]))
-    M[int(m[1])]["board"] = re.search(r"board:\['(#\w+)','(#\w+)'\]", m[2]).groups()
+M = {int(k): v for k, v in DATA["missions"].items()}
 N = len(M)
 assert N >= 2 and len(STAGES) == 4 * N, (N, len(STAGES))
 
@@ -48,7 +45,7 @@ def symbol(sid, as_id=None):
     return f'<symbol id="{as_id or sid}" viewBox="0 0 64 64">{SYM[sid]}</symbol>'
 
 def put_symbols(html, ids):
-    """defs 안의 꽃 기호를 app.html 것으로 바꾸거나 넣는다."""
+    """defs 안의 꽃 기호를 게임(index.html) 것으로 바꾸거나 넣는다."""
     for sid in ids:
         html = re.sub(rf'<symbol id="{sid}" viewBox="[^"]*">.*?</symbol>\n?', "", html, flags=re.S)
     return html.replace("<defs>\n", "<defs>\n" + "\n".join(symbol(s) for s in ids) + "\n", 1)
@@ -92,16 +89,16 @@ def stages_page(tpl, m):
 
 # ---------- 숲 지도 ----------
 SPOTS = {int(k): (int(x), int(y)) for k, x, y in re.findall(r"(\d+):\[(\d+),(\d+)\]", re.search(r"const SPOTS = \{(.*?)\};", APP)[1])}
-assert sorted(SPOTS) == list(M), "app.html의 SPOTS와 M의 꽃 수가 다름"
+assert sorted(SPOTS) == list(M), "src/main.js 의 SPOTS 와 stages.json 의 꽃 수가 다름"
 MAP_START = tuple(int(v) for v in re.search(r"const MAP_START = \[(\d+), (\d+)\]", APP).groups())
-# app.html 의 숲 지도 그림 위치(포리, 토끼, 모험 시작 버튼)를 읽어 시안에도 똑같이 둔다
+# 게임 코드의 숲 지도 그림 위치(포리, 토끼, 모험 시작 버튼)를 읽어 시안에도 똑같이 둔다
 MAP_GIRL = re.search(r"left:(\d+)px;top:(\d+)px\">\$\{pori\(84", APP).groups()
 MAP_RABBIT = re.search(r"left:(\d+)px;top:(\d+)px;transform:scaleX\(-1\)\">\$\{bunny\(58", APP).groups()
 MAP_BTN = re.search(r'class="btn" style="position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;font-size:(\d+)px', APP).groups()
 DECOR = [(1110, 250, 34), (60, 330, 30), (410, 425, 28), (700, 200, 30)]  # 시안의 꽃 장식: 길·이름표와 안 겹치는 자리
 
 def smooth_path(pts):
-    """app.html smoothPath()와 같은 캣멀-롬 곡선."""
+    """src/main.js smoothPath()와 같은 캣멀-롬 곡선."""
     d = f"M{pts[0][0]} {pts[0][1]}"
     f = lambda v: f"{v:g}"
     for i in range(len(pts) - 1):
@@ -112,7 +109,7 @@ def smooth_path(pts):
     return d
 
 def map_page(s):
-    d = smooth_path([MAP_START] + [SPOTS[m] for m in M])  # app.html go.map()과 같은 길
+    d = smooth_path([MAP_START] + [SPOTS[m] for m in M])  # src/main.js go.map()과 같은 길
     s = re.sub(r'(<svg width="1200" height="646"[^>]*><g filter="url\(#crayon\)">.*?)</g></svg>',
                lambda mm: re.sub(r' d="[^"]*"', f' d="{d}"', mm[1]) + "</g></svg>", s, count=1, flags=re.S)
     spots = []

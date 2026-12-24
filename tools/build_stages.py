@@ -1,4 +1,4 @@
-"""단계(퍼즐) 순서를 짜고, 모두 풀리는지 검사한 뒤 data/stages.json 과 index.html 의 S·K 를 다시 쓴다.
+"""단계(퍼즐) 순서를 짜고, 모두 풀리는지 검사한 뒤 data/stages.json 의 stages 를 다시 쓴다 (게임은 이 파일만 읽음).
 
 사용: python tools/build_stages.py          (검사만: --check)
 퍼즐을 고치려면 아래 ORDER 를 고친 뒤 다시 실행.
@@ -192,7 +192,7 @@ def build():
             assert s["start"] not in s["trees"] and s["goal"] not in s["trees"], sid
             print(f"{sid:5} {s['name']:12} 격자{s['grid']} 정답 {s['solutionBlocks']:2}블록 (제한 {s['blockLimit']}) 걸음 {s['steps']:2}  {''.join(short)}")
             keys = ["id", "mission", "name", "learn", "newBlock", "grid", "start", "dir", "goal", "trees", "blocks", "blockLimit", "solutionBlocks", "steps"]
-            S.append({key: s[key] for key in keys})
+            S.append({**{key: s[key] for key in keys}, "intro": K[sid][0], "hint": K[sid][1]})
     assert not bad, "\n".join(bad)
     return S, K
 
@@ -202,9 +202,4 @@ if __name__ == "__main__":
     data = json.loads((ROOT / "data/stages.json").read_text(encoding="utf-8"))
     data["version"], data["stages"] = "2.0", S
     (ROOT / "data/stages.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    app = (ROOT / "index.html").read_text(encoding="utf-8")
-    app = re.sub(r"^const S = .*;$", lambda _: "const S = " + json.dumps(S, ensure_ascii=False, separators=(",", ":")) + ";", app, count=1, flags=re.M)
-    kjs = "const K = {\n" + ",\n".join(f"  '{k}': {json.dumps(v, ensure_ascii=False)}" for k, v in K.items()) + "\n};"
-    app = re.sub(r"^const K = \{.*?^\};", lambda _: kjs, app, count=1, flags=re.M | re.S)
-    (ROOT / "index.html").write_text(app, encoding="utf-8")
-    print("data/stages.json, index.html 갱신")
+    print("data/stages.json 갱신")

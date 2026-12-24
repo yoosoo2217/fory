@@ -1,6 +1,195 @@
 {
   "version": "2.0",
   "note": "포리 단계 정의. dir 0=N 1=E 2=S 3=W. 좌표는 (col,row), row 0이 맨 위.",
+  "missions": {
+    "1": {
+      "name": "데이지",
+      "season": "봄",
+      "title": "데이지 들판의 첫 산책",
+      "img": "daisy.jpg",
+      "pos": "55% 55%",
+      "color": "#5E7A12",
+      "petal": "#FFF3B0",
+      "line": "#8A7A2A",
+      "flower": "daisy",
+      "board": [
+        "#A9DB86",
+        "#96CF70"
+      ],
+      "say": "데이지가 하얗게 피었어! 포리랑 첫 산책 가 보자!",
+      "goal": "데이지까지 포리를 데려가 줘!"
+    },
+    "2": {
+      "name": "튤립",
+      "season": "봄",
+      "title": "튤립 동산의 꺾인 길",
+      "img": "tulip.jpg",
+      "pos": "62% 50%",
+      "color": "#A8294A",
+      "petal": "#F28AA0",
+      "line": "#A8294A",
+      "flower": "tulip",
+      "board": [
+        "#A9DB86",
+        "#96CF70"
+      ],
+      "say": "튤립이 줄지어 피었어. 오른쪽으로 꺾어 볼까?",
+      "goal": "튤립까지 포리를 데려가 줘!"
+    },
+    "3": {
+      "name": "물망초",
+      "season": "봄",
+      "title": "물망초 꽃밭 산책",
+      "img": "forget.jpg",
+      "pos": "65% 60%",
+      "color": "#1F3E8C",
+      "petal": "#5B93E6",
+      "line": "#1F3E8C",
+      "flower": "forget",
+      "board": [
+        "#8ED16A",
+        "#79C458"
+      ],
+      "say": "이번엔 왼쪽으로도 돌 수 있어. 포리랑 가 보자!",
+      "goal": "물망초가 핀 곳까지 포리를 데려가 줘!"
+    },
+    "4": {
+      "name": "은방울꽃",
+      "season": "늦봄",
+      "title": "은방울꽃 숲의 숨은 길",
+      "img": "muguet.jpg",
+      "pos": "62% 58%",
+      "color": "#2A6E2A",
+      "petal": "#EAF6DF",
+      "line": "#2A7D3A",
+      "flower": "muguet",
+      "board": [
+        "#8ED16A",
+        "#79C458"
+      ],
+      "say": "은방울꽃이 딸랑딸랑! 나무 사이 빈 칸을 잘 찾아 봐.",
+      "goal": "은방울꽃까지 포리를 데려가 줘!"
+    },
+    "5": {
+      "name": "딸기 꽃",
+      "season": "초여름",
+      "title": "딸기 꽃밭의 작은 모험",
+      "img": "strawberry.jpg",
+      "pos": "62% 62%",
+      "color": "#A8294A",
+      "petal": "#F0697F",
+      "line": "#A8294A",
+      "flower": "berry",
+      "board": [
+        "#A9DB86",
+        "#96CF70"
+      ],
+      "say": "딸기가 주렁주렁! 같은 걸 여러 번 할 땐 반복 블록을 써 봐.",
+      "goal": "딸기 꽃까지 포리를 데려가 줘!"
+    },
+    "6": {
+      "name": "수국",
+      "season": "초여름",
+      "title": "수국 꽃길의 계단",
+      "img": "hydrangea.jpg",
+      "pos": "62% 65%",
+      "color": "#2A3E8F",
+      "petal": "#8C9BEA",
+      "line": "#2A3E8F",
+      "flower": "hydrangea",
+      "board": [
+        "#9DB7E0",
+        "#8AA6D4"
+      ],
+      "say": "수국이 알록달록 피었어! 블록 여러 개를 함께 반복해 볼까?",
+      "goal": "수국까지 포리를 데려가 줘!"
+    },
+    "7": {
+      "name": "라벤더",
+      "season": "여름",
+      "title": "라벤더 언덕의 좁은 길",
+      "img": "lavender.jpg",
+      "pos": "55% 50%",
+      "color": "#4A3270",
+      "petal": "#9B7FD0",
+      "line": "#4A3270",
+      "flower": "lavender",
+      "board": [
+        "#C9D7A8",
+        "#B9CA92"
+      ],
+      "say": "라벤더 향기가 솔솔~ 좁은 길과 짧은 길을 잘 골라 봐.",
+      "goal": "라벤더까지 포리를 데려가 줘!"
+    },
+    "8": {
+      "name": "해바라기",
+      "season": "여름",
+      "title": "해바라기 밭의 햇살 여행",
+      "img": "sunflower.jpg",
+      "pos": "55% 75%",
+      "color": "#7A5600",
+      "petal": "#F7C531",
+      "line": "#A86F00",
+      "flower": "sun",
+      "board": [
+        "#D7E98F",
+        "#C6E072"
+      ],
+      "say": "해바라기가 키가 커! 블록을 아껴서 가 보자.",
+      "goal": "큰 해바라기까지 포리를 데려가 줘!"
+    },
+    "9": {
+      "name": "백합",
+      "season": "한여름",
+      "title": "백합 정원의 큰 길",
+      "img": "lily.jpg",
+      "pos": "60% 50%",
+      "color": "#5E7A12",
+      "petal": "#FFFDE8",
+      "line": "#B0962A",
+      "flower": "lily",
+      "board": [
+        "#A9DB86",
+        "#96CF70"
+      ],
+      "say": "백합이 하얗게 활짝! 지금까지 배운 걸 모두 써 보자.",
+      "goal": "백합까지 포리를 데려가 줘!"
+    },
+    "10": {
+      "name": "백일홍",
+      "season": "늦여름",
+      "title": "백일홍 꽃밭의 긴 길",
+      "img": "zinnia.jpg",
+      "pos": "62% 52%",
+      "color": "#B4541A",
+      "petal": "#F59A3A",
+      "line": "#B4541A",
+      "flower": "zinnia",
+      "board": [
+        "#D7E98F",
+        "#C6E072"
+      ],
+      "say": "백일홍은 오래오래 핀대. 길이 길어도 포리랑 힘내자!",
+      "goal": "백일홍까지 포리를 데려가 줘!"
+    },
+    "11": {
+      "name": "금목서",
+      "season": "가을",
+      "title": "금목서 숲의 마지막 향기",
+      "img": "osmanthus.jpg",
+      "pos": "55% 75%",
+      "color": "#A8560C",
+      "petal": "#F2A33A",
+      "line": "#A8560C",
+      "flower": "osm",
+      "board": [
+        "#E6D88E",
+        "#D8C773"
+      ],
+      "say": "달콤한 꽃 냄새가 나! 마지막 꽃이야, 끝까지 힘내!",
+      "goal": "금목서 향기를 따라 포리를 데려가 줘!"
+    }
+  },
   "stages": [
     {
       "id": "1-1",
@@ -24,7 +213,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 3,
-      "steps": 3
+      "steps": 3,
+      "intro": "앞으로 블록만 써서 포리를 꽃까지 데려가 봐",
+      "hint": "꽃이 포리 바로 앞에 있어. 몇 칸 떨어져 있는지 세어 볼까?"
     },
     {
       "id": "1-2",
@@ -48,7 +239,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 4,
-      "steps": 4
+      "steps": 4,
+      "intro": "꽃까지 네 칸이야. 앞으로를 쌓아 봐",
+      "hint": "앞으로 블록 하나에 한 칸씩 가. 네 번 눌러 볼까?"
     },
     {
       "id": "1-3",
@@ -72,7 +265,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 5
+      "steps": 5,
+      "intro": "이번엔 꽃이 더 멀리 있어",
+      "hint": "칸을 하나씩 손가락으로 세어 봐. 센 만큼 앞으로 블록을 쌓으면 돼!"
     },
     {
       "id": "1-4",
@@ -96,7 +291,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 4,
-      "steps": 4
+      "steps": 4,
+      "intro": "포리가 옆을 보고 있어. 보는 쪽으로 가 보자",
+      "hint": "앞으로는 포리 얼굴이 향한 쪽이야. 화살표 쪽으로 몇 칸일까?"
     },
     {
       "id": "2-1",
@@ -121,7 +318,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 4
+      "steps": 4,
+      "intro": "오른쪽으로 도는 블록이 새로 나와",
+      "hint": "꽃이 오른쪽에 있지? 포리가 가다가 오른쪽으로 돌아야 해."
     },
     {
       "id": "2-2",
@@ -146,7 +345,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 6,
-      "steps": 5
+      "steps": 5,
+      "intro": "위로 가다가 오른쪽으로 꺾어 봐",
+      "hint": "먼저 위로 몇 칸, 돌고 나서 옆으로 몇 칸인지 따로 세어 봐!"
     },
     {
       "id": "2-3",
@@ -180,7 +381,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 8,
-      "steps": 7
+      "steps": 7,
+      "intro": "나무가 없는 줄에서 꺾어 봐",
+      "hint": "옆으로 가는 줄마다 나무가 있는지 봐. 나무가 없는 줄에서 오른쪽으로!"
     },
     {
       "id": "2-4",
@@ -214,7 +417,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 8,
-      "steps": 6
+      "steps": 6,
+      "intro": "나무 너머 꽃에게 빙 돌아가 봐",
+      "hint": "위로 올라가서, 오른쪽으로 가서, 다시 내려와야 해. 오른쪽 돌기가 두 번!"
     },
     {
       "id": "3-1",
@@ -239,7 +444,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 4
+      "steps": 4,
+      "intro": "왼쪽으로 도는 블록이 새로 나와",
+      "hint": "이번엔 꽃이 왼쪽에 있어. 왼쪽으로 돌기를 써 봐!"
     },
     {
       "id": "3-2",
@@ -264,7 +471,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 7,
-      "steps": 6
+      "steps": 6,
+      "intro": "위로 가다가 왼쪽으로 꺾어 봐",
+      "hint": "이번엔 왼쪽이야. 위로 몇 칸, 왼쪽으로 몇 칸인지 세어 봐!"
     },
     {
       "id": "3-3",
@@ -303,7 +512,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 8,
-      "steps": 6
+      "steps": 6,
+      "intro": "나무가 길을 막고 있어. 돌아서 가 보자",
+      "hint": "나무가 있는 칸으로는 못 가. 나무 옆으로 돌아가는 길을 찾아 봐!"
     },
     {
       "id": "3-4",
@@ -342,7 +553,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 8,
-      "steps": 5
+      "steps": 5,
+      "intro": "포리를 오른쪽, 왼쪽으로 번갈아 돌려 봐",
+      "hint": "돌기 전에 생각해 봐. 지금 포리는 어느 쪽을 보고 있지?"
     },
     {
       "id": "4-1",
@@ -381,7 +594,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 9,
-      "steps": 7
+      "steps": 7,
+      "intro": "나무 세 그루 사이로 길을 찾아 봐",
+      "hint": "나무와 나무 사이에 빈 칸이 있어. 포리를 그 길로 보내 봐!"
     },
     {
       "id": "4-2",
@@ -420,7 +635,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 9,
-      "steps": 6
+      "steps": 6,
+      "intro": "길이 두 갈래야. 어느 쪽이 맞을까?",
+      "hint": "한쪽 길은 막혀 있어. 손가락으로 먼저 따라가 보고 골라 봐!"
     },
     {
       "id": "4-3",
@@ -475,7 +692,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 11,
-      "steps": 8
+      "steps": 8,
+      "intro": "꼬불꼬불한 길을 따라가 봐",
+      "hint": "꺾이는 곳에서 포리가 어느 쪽을 보는지 먼저 생각해 봐!"
     },
     {
       "id": "4-4",
@@ -522,7 +741,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 11,
-      "steps": 8
+      "steps": 8,
+      "intro": "나무가 빽빽해. 빈 칸을 잘 찾아 봐",
+      "hint": "꽃 바로 아래는 막혀 있어. 옆으로 돌아서 위로 올라가 봐!"
     },
     {
       "id": "5-1",
@@ -547,7 +768,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 9,
-      "steps": 8
+      "steps": 8,
+      "intro": "같은 블록을 여러 번 쌓아 봐",
+      "hint": "앞으로를 여러 번 써야 해. 몇 번인지 세어 볼까?"
     },
     {
       "id": "5-2",
@@ -572,7 +795,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 2,
-      "steps": 4
+      "steps": 4,
+      "intro": "반복 블록이 새로 나와",
+      "hint": "반복 블록 안에 앞으로를 넣고, 횟수를 + 로 맞춰 봐!"
     },
     {
       "id": "5-3",
@@ -602,7 +827,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 2,
-      "steps": 3
+      "steps": 3,
+      "intro": "반복을 몇 번 할지 네가 정해 봐",
+      "hint": "꽃까지 몇 칸인지 세어서 반복 횟수를 + − 로 맞춰 봐."
     },
     {
       "id": "5-4",
@@ -628,7 +855,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 10
+      "steps": 10,
+      "intro": "반복 블록을 두 개 써 봐",
+      "hint": "위로 쭉, 오른쪽으로 쭉! 쭉 가는 곳마다 반복으로 묶어 봐."
     },
     {
       "id": "6-1",
@@ -668,7 +897,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 6
+      "steps": 6,
+      "intro": "블록 여러 개를 한꺼번에 반복해",
+      "hint": "계단 모양 길이야. \"앞으로, 돌기, 앞으로, 돌기\"를 반복해 볼까?"
     },
     {
       "id": "6-2",
@@ -720,7 +951,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 9
+      "steps": 9,
+      "intro": "나무 둘레를 빙 돌아 꽃까지 가 봐",
+      "hint": "\"앞으로 세 번, 오른쪽\"이 계속 되풀이돼. 반복 안에 넣어 봐!"
     },
     {
       "id": "6-3",
@@ -772,7 +1005,9 @@
       ],
       "blockLimit": 7,
       "solutionBlocks": 5,
-      "steps": 6
+      "steps": 6,
+      "intro": "이번엔 왼쪽으로 올라가는 계단이야",
+      "hint": "\"앞으로, 왼쪽, 앞으로, 오른쪽\"이 되풀이돼. 그걸 반복에 넣어 봐!"
     },
     {
       "id": "6-4",
@@ -812,7 +1047,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 4
+      "steps": 4,
+      "intro": "이번엔 돌기부터 되풀이돼",
+      "hint": "계단 한 칸을 오를 때 포리가 무엇부터 하지? 돌기부터일까, 앞으로부터일까?"
     },
     {
       "id": "7-1",
@@ -864,7 +1101,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "포리가 갈 길이 하나뿐이야. 잘 살펴봐",
+      "hint": "나무가 없는 길은 딱 하나야. 길이 꺾이는 곳에서 포리를 돌려 줘!"
     },
     {
       "id": "7-2",
@@ -920,7 +1159,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 8,
-      "steps": 10
+      "steps": 10,
+      "intro": "뱀처럼 구불구불한 길이야",
+      "hint": "올라가기, 옆으로, 내려가기. 세 토막으로 나눠서 쌓아 봐!"
     },
     {
       "id": "7-3",
@@ -960,7 +1201,9 @@
       ],
       "blockLimit": 9,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "더 짧은 길을 찾아 봐",
+      "hint": "길이 두 개야. 블록을 덜 쓰는 짧은 길을 골라 봐!"
     },
     {
       "id": "7-4",
@@ -1008,7 +1251,9 @@
       ],
       "blockLimit": 9,
       "solutionBlocks": 7,
-      "steps": 8
+      "steps": 8,
+      "intro": "길이 두 개야. 블록이 적게 드는 길로!",
+      "hint": "오른쪽 길은 나무가 많아 멀리 돌아가. 왼쪽 길을 따라가 볼까?"
     },
     {
       "id": "8-1",
@@ -1048,7 +1293,9 @@
       ],
       "blockLimit": 7,
       "solutionBlocks": 5,
-      "steps": 6
+      "steps": 6,
+      "intro": "블록을 아껴서 포리를 꽃까지 데려가 봐",
+      "hint": "블록이 모자라면 반복 블록으로 묶어서 아껴 봐!"
     },
     {
       "id": "8-2",
@@ -1084,7 +1331,9 @@
       ],
       "blockLimit": 6,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "블록 여섯 개로 꽃까지 가 봐",
+      "hint": "위로 쭉, 옆으로 쭉 가는 길이야. 반복 두 개면 충분해!"
     },
     {
       "id": "8-3",
@@ -1140,7 +1389,9 @@
       ],
       "blockLimit": 6,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "지그재그 길이야. 되풀이되는 모양을 찾아 봐",
+      "hint": "\"앞으로, 오른쪽, 앞으로, 왼쪽\"이 계속 돼. 반복으로 묶어 볼까?"
     },
     {
       "id": "8-4",
@@ -1192,7 +1443,9 @@
       ],
       "blockLimit": 7,
       "solutionBlocks": 7,
-      "steps": 10
+      "steps": 10,
+      "intro": "울타리를 따라가서 꽃까지 가 봐",
+      "hint": "옆으로 쭉 가고, 돌아서 위로 쭉! 반복 두 개를 돌기로 이어 봐."
     },
     {
       "id": "9-1",
@@ -1232,7 +1485,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "지금까지 배운 블록을 모두 써 봐",
+      "hint": "먼저 손가락으로 길을 그려 보고, 그다음에 블록을 쌓아 봐!"
     },
     {
       "id": "9-2",
@@ -1280,7 +1535,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 10,
-      "steps": 8
+      "steps": 8,
+      "intro": "백합 사이로 꽃까지 가 봐",
+      "hint": "손가락으로 먼저 길을 그려 봐. 그다음에 블록을 쌓자!"
     },
     {
       "id": "9-3",
@@ -1312,7 +1569,9 @@
       ],
       "blockLimit": null,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "꽃까지 가는 길이 여러 개야. 골라 봐",
+      "hint": "정답이 하나가 아니야. 마음에 드는 길로 포리를 데려가 봐!"
     },
     {
       "id": "9-4",
@@ -1360,7 +1619,9 @@
       ],
       "blockLimit": 10,
       "solutionBlocks": 8,
-      "steps": 10
+      "steps": 10,
+      "intro": "달팽이처럼 빙글 돌아 한가운데로 가 봐",
+      "hint": "쭉 가는 길이 점점 짧아져. 네 칸, 세 칸, 두 칸… 세어 봐!"
     },
     {
       "id": "10-1",
@@ -1400,7 +1661,9 @@
       ],
       "blockLimit": 8,
       "solutionBlocks": 5,
-      "steps": 10
+      "steps": 10,
+      "intro": "아주 긴 길이야. 반복이 꼭 필요해",
+      "hint": "길게 쭉 가는 곳은 반복으로 묶어야 블록이 모자라지 않아!"
     },
     {
       "id": "10-2",
@@ -1448,7 +1711,9 @@
       ],
       "blockLimit": 10,
       "solutionBlocks": 8,
-      "steps": 12
+      "steps": 12,
+      "intro": "끝까지 갔다가 돌아서 되돌아와 봐",
+      "hint": "오른쪽 끝까지 쭉, 위로 두 칸, 다시 왼쪽으로 쭉! 왼쪽 돌기가 두 번이야."
     },
     {
       "id": "10-3",
@@ -1508,7 +1773,9 @@
       ],
       "blockLimit": 13,
       "solutionBlocks": 10,
-      "steps": 10
+      "steps": 10,
+      "intro": "긴 오솔길을 따라 꽃까지 가 봐",
+      "hint": "한 번에 다 하지 말고 토막토막 쌓고 걸어 보며 고쳐 봐!"
     },
     {
       "id": "10-4",
@@ -1568,7 +1835,9 @@
       ],
       "blockLimit": 14,
       "solutionBlocks": 10,
-      "steps": 11
+      "steps": 11,
+      "intro": "세 번 꺾어서 꽃까지 가 봐",
+      "hint": "꺾이는 곳이 세 군데야. 손가락으로 짚어 가며 쌓아 봐!"
     },
     {
       "id": "11-1",
@@ -1616,7 +1885,9 @@
       ],
       "blockLimit": 9,
       "solutionBlocks": 7,
-      "steps": 10
+      "steps": 10,
+      "intro": "금목서 향기를 따라 꽃까지 가 봐",
+      "hint": "어디서 꺾을지 먼저 정하고, 쭉 가는 곳은 반복으로!"
     },
     {
       "id": "11-2",
@@ -1672,7 +1943,9 @@
       ],
       "blockLimit": 7,
       "solutionBlocks": 5,
-      "steps": 8
+      "steps": 8,
+      "intro": "큰 계단을 올라가 봐",
+      "hint": "계단 한 칸이 \"앞으로, 오른쪽, 앞으로, 왼쪽\"이야. 몇 번 되풀이할까?"
     },
     {
       "id": "11-3",
@@ -1728,7 +2001,9 @@
       ],
       "blockLimit": 10,
       "solutionBlocks": 8,
-      "steps": 10
+      "steps": 10,
+      "intro": "꽃까지 가는 가장 짧은 길을 찾아 봐",
+      "hint": "길이 여러 개야. 블록이 10개 안에 들어오는 길을 골라 봐!"
     },
     {
       "id": "11-4",
@@ -1776,7 +2051,9 @@
       ],
       "blockLimit": 14,
       "solutionBlocks": 6,
-      "steps": 9
+      "steps": 9,
+      "intro": "마지막 꽃이야. 끝까지 힘내!",
+      "hint": "길이 길어. 조금씩 쌓고 걸어 보면서 고쳐 나가 봐!"
     }
   ]
 }
