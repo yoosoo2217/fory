@@ -6,3 +6,6 @@ __pycache__/
 _old-assets-do-not-deploy/
 # 그림 초안 (13MB, 저장소에는 안 올림)
 drafts/
+
+# Claude 작업 설정 (저장소에 안 올림)
+.claude/
