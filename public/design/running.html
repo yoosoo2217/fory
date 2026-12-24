@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>포리 · 되돌리기</title>
+<title>포리 · 걷는 중</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -15,14 +15,11 @@ button{font-family:inherit}
 .btn{position:relative;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-family:'Jua',sans-serif}
 .btn>.bg{position:absolute;inset:0;border:4px solid #1D4D27;border-radius:999px;background:#2A7D3A;box-shadow:0 6px 0 #1D4D27;filter:url(#crayon)}
 .btn>.in{position:relative;display:flex;align-items:center;gap:12px}
-.blk{position:relative;flex:1;height:100px;border:none;background:none;padding:0;cursor:pointer;font-size:20px;font-weight:700}
-.blk>.bg{position:absolute;inset:0;border:4px solid #1F3E8C;border-radius:24px;box-shadow:0 5px 0 rgba(31,62,140,.3);filter:url(#crayon)}
-.blk>.in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%}
-.chip{position:relative;height:48px}
+.chip{position:relative;height:50px}
 .chip>.bg{position:absolute;inset:0;border:3px solid #1F3E8C;border-radius:16px;background:#EAF2FF;filter:url(#crayon)}
 .chip>.in{position:relative;height:100%;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:20px;font-weight:700}
 .num{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:2.5px solid #1F3E8C;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.pill{position:relative;display:flex;align-items:center;justify-content:center;color:#1E2B3C;font-size:21px;font-weight:700;cursor:pointer;border:none;background:none;padding:0}
+.pill{position:relative;display:flex;align-items:center;justify-content:center;color:#1E2B3C;font-size:20px;font-weight:700;cursor:pointer;border:none;background:none;padding:0}
 .pill>.bg{position:absolute;inset:0;border:4px solid #1F3E8C;border-radius:999px;background:#FFFDF4;box-shadow:0 5px 0 rgba(31,62,140,.25);filter:url(#crayon)}
 .pill>.in{position:relative;display:flex;align-items:center;gap:8px}
 
@@ -49,25 +46,17 @@ body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
 <div style="position: relative; box-sizing: border-box; height: 100%; padding: 32px 40px; display: flex; flex-direction: column; gap: 18px">
 
 <div style="display: flex; align-items: center; justify-content: space-between; height: 72px">
-<div style="display: flex; align-items: center; gap: 14px">
-<a href="story.html" aria-label="이야기로 돌아가기" class="paper" style="width: 72px; height: 72px; flex: none">
-<div class="bg" style="border-radius: 50%"></div>
-<div class="in" style="display: flex; align-items: center; justify-content: center">
-<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M17 5 L8 13 L17 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</div>
-</a>
 <div class="paper" style="height: 72px; flex: none">
 <div class="bg" style="border-radius: 999px"></div>
 <div class="in" style="display: flex; align-items: center; gap: 12px; padding: 0 28px; flex: none">
 <span style="font-size: 20px; font-weight: 700; color: #34507A">미션 01</span>
-<span style="font-family: 'Jua', sans-serif; font-size: 32px; color: #1F3E8C">데이지 들판의 첫 산책</span>
-</div>
+<span style="font-family: 'Jua', sans-serif; font-size: 32px; color: #1F3E8C">포리가 걷는 중</span>
 </div>
 </div>
 <a href="collection.html" class="paper" aria-label="포리의 꽃 도감 보기" style="height: 72px; flex: none">
 <div class="bg" style="border-radius: 999px"></div>
 <div class="in" style="display: flex; align-items: center; gap: 14px; padding: 0 26px 0 16px; flex: none">
-<img src="assets/avatar.svg" alt="포리" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 3px solid #1F3E8C">
+<img src="../assets/avatar.svg" alt="포리" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 3px solid #1F3E8C">
 <div style="font-family: 'Jua', sans-serif; font-size: 28px; color: #1F3E8C">포리의 모험</div>
 </div>
 </a>
@@ -80,7 +69,7 @@ body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
 <div class="in" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
 <div class="paper" style="height: 46px; flex: none">
 <div class="bg" style="border-radius: 999px; background: #FBE9A6; border-width: 3px; box-shadow: none"></div>
-<div class="in" style="display: flex; align-items: center; padding: 0 20px; font-size: 19px; font-weight: 700; flex: none">데이지가 핀 곳까지 가 보자!</div>
+<div class="in" style="display: flex; align-items: center; padding: 0 20px; font-size: 19px; font-weight: 700; flex: none">3번 명령 · 앞으로 한 칸</div>
 </div>
 <div style="position: relative; width: 450px; height: 450px">
 <div style="position: absolute; left: 0; top: 0; width: 450px; height: 450px; box-sizing: border-box; border: 4px solid #1F3E8C; border-radius: 22px; background: repeating-linear-gradient(35deg, rgba(255,255,255,0.22) 0 3px, transparent 3px 10px), conic-gradient(#A9DB86 25%, #96CF70 0 50%, #A9DB86 0 75%, #96CF70 0); background-size: auto, 180px 180px; filter: url(#crayon)"></div>
@@ -91,31 +80,23 @@ body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
 <svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 190px; top: 100px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
 <svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 100px; top: 190px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
 <svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 280px; top: 280px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
-<svg width="64" height="90" viewBox="0 0 80 112" style="position: absolute; left: 14px; top: 356px" role="img" aria-label="포리 (위쪽을 보고 있어요)"><use href="#girl" width="80" height="112"/></svg>
+<div style="position: absolute; left: 24px; top: 390px; width: 42px; height: 42px; box-sizing: border-box; border: 3px dashed #1F3E8C; border-radius: 50%" aria-label="출발한 자리" role="img"></div>
+<div style="position: absolute; left: 30px; top: 308px; width: 30px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.85); filter: url(#crayon)"></div>
+<div style="position: absolute; left: 30px; top: 218px; width: 30px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.85); filter: url(#crayon)"></div>
+<div style="position: absolute; left: 4px; top: 184px; width: 82px; height: 82px; box-sizing: border-box; border: 5px solid #F2C230; border-radius: 20px; filter: url(#crayon)"></div>
+<svg width="64" height="90" viewBox="0 0 80 112" style="position: absolute; left: 14px; top: 176px" role="img" aria-label="포리 (위쪽을 보고 있어요)"><use href="#girl" width="80" height="112"/></svg>
+<svg width="48" height="48" viewBox="0 0 52 52" style="position: absolute; left: 22px; top: 110px" aria-hidden="true"><path d="M26 44 V14 M12 26 L26 11 L40 26" fill="none" stroke="#F2A20B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)"/></svg>
 </div>
 </div>
 </div>
 
 <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
 
-<div class="paper" style="height: 182px">
-<div class="bg"></div>
-<div class="in" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px">
-<div style="font-family: 'Jua', sans-serif; font-size: 26px; color: #1F3E8C">명령 블록</div>
-<div style="display: flex; gap: 12px">
-<button type="button" class="blk" style="color: #FFFFFF">
-<div class="bg" style="background: #2A7D3A; border-color: #1D4D27"></div>
-<div class="in"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div>
-</button>
-<button type="button" class="blk" style="color: #FFFFFF">
-<div class="bg" style="background: #2F62B8; border-color: #1B3A78"></div>
-<div class="in"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M26 27 V16 H9 M15 9 L8 16 L15 23" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>왼쪽으로 돌기</div>
-</button>
-<button type="button" class="blk" style="color: #1E2B3C">
-<div class="bg" style="background: #F2C230; border-color: #8A6A00"></div>
-<div class="in"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 27 V16 H25 M19 9 L26 16 L19 23" fill="none" stroke="#1E2B3C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>오른쪽으로 돌기</div>
-</button>
-</div>
+<div class="paper" style="height: 138px">
+<div class="bg" style="background: #EAF2FF"></div>
+<div class="in" style="display: flex; align-items: center; gap: 16px; padding: 14px 20px">
+<img src="../assets/avatar.svg" alt="포리" style="width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 4px solid #1F3E8C; flex-shrink: 0">
+<p style="margin: 0; font-size: 25px; font-weight: 700; line-height: 1.45">지금 포리가 하는 건 3번 명령!<br>한 칸씩 같이 세어 볼까?</p>
 </div>
 </div>
 
@@ -124,33 +105,23 @@ body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
 <div class="in" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px">
 <div style="display: flex; align-items: baseline; justify-content: space-between">
 <div style="font-family: 'Jua', sans-serif; font-size: 26px; color: #1F3E8C">포리에게 줄 명령</div>
-<div style="display: flex; align-items: center; gap: 6px; background: #FBE9A6; border-radius: 999px; padding: 2px 14px; font-size: 20px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>마지막 명령을 뺐어</div>
+<div style="font-size: 17px; font-weight: 700; color: #34507A">6개 중 3번째</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px">
-<div class="chip"><div class="bg"></div><div class="in"><span class="num">1</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
-<div class="chip"><div class="bg"></div><div class="in"><span class="num">2</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
-<div class="chip"><div class="bg"></div><div class="in"><span class="num">3</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
-<div class="chip"><div class="bg" style="background: #FFF1C0"></div><div class="in"><span class="num">4</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 27 V16 H25 M19 9 L26 16 L19 23" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>오른쪽으로 돌기</div></div>
+<div class="chip" style="opacity: 0.55"><div class="bg"></div><div class="in"><span class="num">1</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<svg width="22" height="22" viewBox="0 0 28 28" style="margin-left: auto" aria-label="끝남" role="img"><circle cx="14" cy="14" r="12" fill="#2A7D3A"/><path d="M8 14.5 L12.5 19 L20 10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="chip" style="opacity: 0.55"><div class="bg"></div><div class="in"><span class="num">2</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<svg width="22" height="22" viewBox="0 0 28 28" style="margin-left: auto" aria-label="끝남" role="img"><circle cx="14" cy="14" r="12" fill="#2A7D3A"/><path d="M8 14.5 L12.5 19 L20 10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="chip" style="grid-column: 1 / -1; height: 62px"><div class="bg" style="background: #FFF1C0; border-width: 5px; border-color: #D79B00"></div><div class="in" style="font-size: 23px"><span class="num" style="width: 32px; height: 32px; font-size: 19px; border-color: #D79B00">3</span><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<span style="margin-left: auto; font-size: 18px; color: #7A5600">지금 이거!</span></div></div>
+<div class="chip"><div class="bg"></div><div class="in"><span class="num">4</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 27 V16 H25 M19 9 L26 16 L19 23" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>오른쪽으로 돌기</div></div>
 <div class="chip"><div class="bg"></div><div class="in"><span class="num">5</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
-<div class="chip" aria-label="6번 앞으로, 방금 뺐어요"><div class="bg" style="background: #FFFFFF; border: 3px dashed #9AAFD2"></div><div class="in" style="color: #4A5C7A"><span class="num" style="border: 2.5px dashed #9AAFD2; color: #4A5C7A">6</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#9AAFD2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><s>앞으로</s></div></div>
+<div class="chip" style="grid-column: 1 / -1"><div class="bg"></div><div class="in"><span class="num">6</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: center; height: 42px; border: 3px dashed #7C93C4; border-radius: 16px; font-size: 18px; font-weight: 500; color: #34507A">빠진 자리에 새 명령을 놓아 봐</div>
 </div>
 </div>
 
 <div style="display: flex; gap: 12px; height: 80px">
-<button type="button" class="pill" style="width: 152px">
-<div class="bg"></div>
-<div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>되돌리기</div>
-</button>
-<a href="playground.html" class="pill" style="width: 152px">
-<div class="bg"></div>
-<div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13 a8 8 0 1 1 -3 -6.2 M21 4 V9 H16" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 하기</div>
-</a>
-<a href="running.html" class="btn" style="flex: 1; font-size: 32px">
-<div class="bg"></div>
-<div class="in"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5 L24 15 L9 25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>걷기 시작!</div>
-</a>
+<a href="playground.html" class="pill" style="width: 168px"><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="6" y="5" width="5" height="16" rx="2" fill="#1F3E8C"/><rect x="15" y="5" width="5" height="16" rx="2" fill="#1F3E8C"/></svg>잠깐 멈추기</div></a>
+<a href="fix.html" class="pill" style="flex: 1"><div class="bg" style="background: #FAD9CF; border-color: #A8321E"></div><div class="in">앗, 막혔어</div></a>
+<a href="complete.html" class="btn" style="flex: 1; font-size: 28px"><div class="bg"></div><div class="in">꽃밭에 도착!</div></a>
 </div>
 
 </div>

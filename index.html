@@ -3,71 +3,923 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포리 · 화면 모음</title>
+<title>포리 FORY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:40px;background:#DCEAF7;font-family:'Noto Sans KR',sans-serif;color:#1E2B3C}
-.wrap{max-width:960px;margin:0 auto}
-h1{font-family:'Jua',sans-serif;font-weight:400;font-size:40px;color:#1F3E8C;margin:0 0 6px}
-p.lead{margin:0 0 28px;font-size:18px}
-h2{font-family:'Jua',sans-serif;font-weight:400;font-size:24px;color:#1F3E8C;margin:28px 0 12px}
-ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-a.card{display:flex;align-items:center;gap:12px;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:18px;
-       padding:14px 18px;text-decoration:none;color:#1E2B3C;font-size:19px;font-weight:700}
-a.card:hover{background:#F7D44C}
-a.card .n{width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-          background:#EAF2FF;border:2.5px solid #1F3E8C;border-radius:50%;font-family:'Jua',sans-serif;font-size:16px}
-.note{margin-top:32px;background:#FBE9A6;border-radius:18px;padding:16px 20px;font-size:17px;line-height:1.6}
-code{background:rgba(255,255,255,.6);padding:1px 6px;border-radius:5px;font-size:15px}
+html,body{margin:0;height:100%;overflow:hidden;background:repeating-linear-gradient(32deg,rgba(255,255,255,.5) 0 2px,transparent 2px 9px),#DCEAF7}
+body{display:flex;align-items:center;justify-content:center}
+button{font-family:inherit;color:inherit}
+#frame{position:relative;width:1280px;height:800px;flex-shrink:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;font-family:'Noto Sans KR',sans-serif;color:#1E2B3C;
+  background:repeating-linear-gradient(32deg,rgba(255,255,255,.5) 0 2px,transparent 2px 9px),#DCEAF7}
+#screen{height:100%}
+.scr{position:relative;box-sizing:border-box;height:100%;padding:32px 40px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;height:72px;flex-shrink:0}
+.row{display:flex;align-items:center;gap:14px}
+.jua{font-family:'Jua',sans-serif;font-weight:400}
+.paper{position:relative;display:flex;border:none;background:none;padding:0;text-align:left;font:inherit}
+.paper>.bg{position:absolute;inset:0;background:#FFFDF4;border:4px solid #1F3E8C;border-radius:30px;box-shadow:0 7px 0 rgba(31,62,140,.22);filter:url(#crayon)}
+.paper>.in{position:relative;flex:1;min-width:0}
+button.paper{cursor:pointer}
+.round>.bg{border-radius:999px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-family:'Jua',sans-serif;border:none;background:none;padding:0;cursor:pointer}
+.btn>.bg{position:absolute;inset:0;border:4px solid #1D4D27;border-radius:999px;background:#2A7D3A;box-shadow:0 6px 0 #1D4D27;filter:url(#crayon)}
+.btn>.in{position:relative;display:flex;align-items:center;gap:12px;color:#FFFFFF}
+.pill{position:relative;display:flex;align-items:center;justify-content:center;color:#1E2B3C;font-size:21px;font-weight:700;cursor:pointer;border:none;background:none;padding:0}
+.pill>.bg{position:absolute;inset:0;border:4px solid #1F3E8C;border-radius:999px;background:#FFFDF4;box-shadow:0 5px 0 rgba(31,62,140,.25);filter:url(#crayon)}
+.pill>.in{position:relative;display:flex;align-items:center;gap:8px}
+.blk{position:relative;flex:1;min-width:0;height:100px;border:none;background:none;padding:0;cursor:pointer;font-size:19px;font-weight:700;word-break:keep-all}
+.blk>.bg{position:absolute;inset:0;border:4px solid #1F3E8C;border-radius:24px;box-shadow:0 5px 0 rgba(31,62,140,.3);filter:url(#crayon)}
+.blk>.in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;padding:0 6px;text-align:center}
+.blk:active>.bg,.btn:active>.bg,.pill:active>.bg{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+.chip{position:relative;height:48px}
+.chip>.bg{position:absolute;inset:0;border:3px solid #1F3E8C;border-radius:16px;background:#EAF2FF;filter:url(#crayon)}
+.chip>.in{position:relative;height:100%;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:20px;font-weight:700}
+.chip.now>.bg{background:#F7D44C}
+button.chip{display:block;width:100%;border:none;background:none;padding:0;text-align:left;font:inherit;cursor:pointer}
+.chip.sel>.bg{background:#FFF1C0;border:4px solid #E0A800}
+.loop.sel>.bg{border-color:#E0A800;border-width:5px}
+.rephead{display:flex;align-items:center;gap:10px;border:none;background:none;padding:0;font:inherit;cursor:pointer}
+.edit{display:flex;gap:8px;flex-shrink:0}
+.edit .pill{height:48px;padding:0 14px;font-size:18px}
+#tut{position:absolute;inset:0;z-index:4;pointer-events:none}
+#tut .ring{position:absolute;border:5px solid #F2C230;border-radius:28px;box-shadow:0 0 0 6px rgba(242,194,48,.35);animation:ring 1.2s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(242,194,48,.15)}}
+#tut .tip{position:absolute;display:flex;align-items:center;gap:12px;background:#FFFDF4;border:4px solid #6B4C9A;border-radius:24px;padding:10px 16px;box-shadow:0 6px 0 rgba(74,50,112,.25);font-size:22px;font-weight:700;white-space:nowrap;pointer-events:auto}
+#tut .tip button{border:2px solid #9AAFD2;background:none;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:#4A5C7A;cursor:pointer}
+#tut .tri{position:absolute;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;animation:bob .8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 8px}}
+.num{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:2.5px solid #1F3E8C;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.loop{position:relative;display:flex;grid-column:1/-1}
+.loop>.bg{position:absolute;inset:0;border:4px solid #6B4C9A;border-radius:22px;background:#EFE9FA;filter:url(#crayon)}
+.loop.now>.bg{background:#E2D6F7}
+.rdots{display:flex;gap:5px;align-items:center;margin-left:4px}
+.rdots i{display:block;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:3px solid #6B4C9A;background:#FFFFFF;transition:transform .2s,background .2s}
+.rdots i.on{background:#B79BE0}
+.rdots i.cur{background:#6B4C9A;transform:scale(1.3)}
+.rit{font-family:'Jua',sans-serif;font-size:24px;color:#4A3270;white-space:nowrap}
+.loop>.in{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px 14px}
+.step{width:40px;height:40px;border:3px solid #6B4C9A;border-radius:50%;background:#FFFFFF;color:#4A3270;font-size:24px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.stage{position:relative;display:flex;min-width:0;flex:1}
+.stage>.bg{position:absolute;inset:0;background:#FFFDF4;border:4px solid #1F3E8C;border-radius:26px;box-shadow:0 6px 0 rgba(31,62,140,.2);filter:url(#crayon)}
+.stage>.in{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.stage.cur>.bg{background:#FFF8E2;border-width:5px}
+.stage.lock>.bg{background:#F2EFE2;border-style:dashed;box-shadow:none}
+.no{width:68px;height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:'Jua',sans-serif;font-size:25px}
+.ghost{display:flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border:3px solid #1F3E8C;border-radius:999px;background:#FFFDF4;font-size:19px;font-weight:700;cursor:pointer}
+.spot{position:absolute;display:block;border:none;background:none;padding:0;cursor:pointer}
+.spot .ring{position:absolute;inset:0;box-sizing:border-box;border:6px solid #1F3E8C;border-radius:50%;filter:url(#crayon)}
+.spot img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 35%}
+.spot .n{position:absolute;left:-8px;top:-8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:50%;font-family:'Jua',sans-serif;font-size:24px}
+.spot.locked{cursor:default}
+.spot.locked img{filter:grayscale(1) brightness(1.1);opacity:.6}
+.place{position:absolute;border:none;background:none;padding:0;cursor:pointer;border-radius:30px}
+.place:hover,.place:focus-visible{background:rgba(255,253,244,.18);outline:4px dashed #F2C230;outline-offset:-4px}
+.plabel{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:999px;padding:4px 16px;font-size:19px;font-weight:700;box-shadow:0 4px 0 rgba(31,62,140,.25)}
+.plabel.go{background:#2A7D3A;border-color:#1D4D27;color:#FFFFFF;font-size:22px;padding:6px 20px}
+.place:active .plabel{transform:translateX(-50%) translateY(3px);box-shadow:none}
+.tag{position:absolute;display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:16px;font-size:16px;font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:1px;align-items:flex-end}
+.dots i{width:11px;height:17px;box-sizing:border-box;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;border:2px solid #1F3E8C;display:block;transform-origin:50% 100%}
+.dots i:nth-child(1){transform:rotate(-22deg)}.dots i:nth-child(2){transform:rotate(-7deg)}.dots i:nth-child(3){transform:rotate(7deg)}.dots i:nth-child(4){transform:rotate(22deg)}
+.dots i.off{background:#FFFFFF!important;border-color:#9AAFD2;border-style:dashed}
+.board{position:relative;width:450px;height:450px;border-radius:20px;overflow:hidden}
+.boardline{position:absolute;inset:-4px;border:4px solid #1F3E8C;border-radius:22px;pointer-events:none;filter:url(#crayon)}
+#me{position:absolute;transition:left .45s ease,top .45s ease}
+#me .dir{position:absolute;right:-2px;top:-2px;width:30px;height:30px;border-radius:50%;background:#FFFDF4;border:3px solid #1F3E8C;display:flex;align-items:center;justify-content:center;transition:transform .4s}
+#me>:first-child{transform-origin:50% 100%}
+#me.hop>:first-child{animation:hop .52s ease-out}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}55%{transform:translateY(-18%) scale(.95,1.06)}85%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+#me.turn>:first-child{animation:turn .45s ease-in-out}
+@keyframes turn{50%{transform:scaleX(-1)}}
+#me.cheer>:first-child{animation:cheer 1.25s cubic-bezier(.3,.7,.4,1)}
+#me.cheer .dir{opacity:0;transition:opacity .2s}
+@keyframes cheer{0%{transform:none}14%{transform:scale(1.12,.84)}36%{transform:translateY(-36%) scale(.94,1.08)}54%{transform:translateY(0) scale(1.12,.86)}66%{transform:none}78%{transform:translateY(-10%)}90%,100%{transform:none}}
+.bloom{animation:bloom .9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes bloom{0%{transform:scale(1)}45%{transform:scale(1.4) rotate(-10deg)}100%{transform:scale(1.25) rotate(0)}}
+.burst i{position:absolute;left:50%;top:50%;width:14px;height:20px;margin:-10px 0 0 -7px;border:2px solid #1F3E8C;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0;animation:burst .95s ease-out forwards}
+@keyframes burst{0%{transform:rotate(var(--a)) translateY(-10px) scale(.3);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateY(-78px) scale(1);opacity:0}}
+.shopchip{display:inline-block;padding:4px 18px;border:3px solid #6E9BD6;border-radius:999px;background:#EAF2FC;color:#2D5A9A;font-family:'Jua',sans-serif;font-size:20px}
+.item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 12px;border-radius:22px;border:3px solid transparent}
+.item.on{background:#FFF4C9;border-color:#F2C230}
+.item .pic{height:122px;display:flex;align-items:center;justify-content:center}
+.item .pic img{max-height:112px;max-width:100%}
+.item .nm{font-size:19px;font-weight:700;color:#1E2B3C;white-space:nowrap}
+.item .pill,.item .btn{width:100%;max-width:132px;height:54px;font-size:15px}
+.item .pill[disabled]{opacity:.5;cursor:default}
+#kidname::placeholder{color:#9AAFD2;font-weight:500}
+@media (prefers-reduced-motion:reduce){.bloom,.burst i,#me.cheer>:first-child{animation:none}}
+.chip.new,.loop.new{animation:pop .4s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{0%{transform:scale(.4) translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
+.blk.press>.bg{animation:press .3s}
+@keyframes press{40%{transform:translateY(4px) scale(.96);box-shadow:none}}
+.dim{position:absolute;inset:0;z-index:5;background:rgba(30,43,60,.45);box-shadow:0 0 0 100vmax rgba(30,43,60,.45);display:flex;align-items:center;justify-content:center}
+.card{width:640px}
+.card>.in{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 40px;text-align:center}
+.say{font-size:26px;font-weight:700;line-height:1.45;word-break:keep-all}
+.hint{display:flex;align-items:center;gap:10px;background:#FBE9A6;border-radius:18px;padding:12px 18px;font-size:21px;font-weight:700;word-break:keep-all}
+.ln{display:block;text-wrap:balance}
+.tooth{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>포리 화면 모음</h1>
-<p class="lead">디자인 초안 24장. 각 화면은 1280&times;800 가로형이고, 파일을 그냥 브라우저로 열면 보여요.</p>
-<p class="lead"><a class="card" href="app.html" style="display:inline-flex">게임으로 해 보기 &rarr;</a></p>
-<h2>흐름</h2>
-<ul>
-<li><a class="card" href="map.html"><span class="n">1</span>숲 지도</a></li>
-<li><a class="card" href="stages-01.html"><span class="n">2</span>단계 고르기 · 미션 01 데이지</a></li>
-<li><a class="card" href="story.html"><span class="n">3</span>미션 이야기</a></li>
-<li><a class="card" href="playground.html"><span class="n">4</span>코딩 놀이터</a></li>
-<li><a class="card" href="undo.html"><span class="n">4+</span>되돌리기</a></li>
-<li><a class="card" href="running.html"><span class="n">5</span>걷는 중</a></li>
-<li><a class="card" href="fix.html"><span class="n">6</span>다시 생각해 보자</a></li>
-<li><a class="card" href="stage-clear.html"><span class="n">7</span>단계 완료</a></li>
-<li><a class="card" href="complete.html"><span class="n">8</span>모험 완료</a></li>
-<li><a class="card" href="collection.html"><span class="n">9</span>포리의 꽃 도감</a></li>
-</ul>
-<h2>단계 고르기</h2>
-<ul>
-<li><a class="card" href="stages-02.html"><span class="n">1</span>단계 고르기 · 미션 02 튤립</a></li>
-<li><a class="card" href="stages-03.html"><span class="n">2</span>단계 고르기 · 미션 03 물망초</a></li>
-<li><a class="card" href="stages-04.html"><span class="n">3</span>단계 고르기 · 미션 04 은방울꽃</a></li>
-<li><a class="card" href="stages-05.html"><span class="n">4</span>단계 고르기 · 미션 05 딸기 꽃</a></li>
-<li><a class="card" href="stages-06.html"><span class="n">5</span>단계 고르기 · 미션 06 수국</a></li>
-<li><a class="card" href="stages-07.html"><span class="n">6</span>단계 고르기 · 미션 07 라벤더</a></li>
-<li><a class="card" href="stages-08.html"><span class="n">7</span>단계 고르기 · 미션 08 해바라기</a></li>
-<li><a class="card" href="stages-09.html"><span class="n">8</span>단계 고르기 · 미션 09 백합</a></li>
-<li><a class="card" href="stages-10.html"><span class="n">9</span>단계 고르기 · 미션 10 백일홍</a></li>
-<li><a class="card" href="stages-11.html"><span class="n">10</span>단계 고르기 · 미션 11 금목서</a></li>
-</ul>
-<h2>단계 수행</h2>
-<ul>
-<li><a class="card" href="stage-1-1.html"><span class="n">1</span>단계 수행 · 1-1 첫 걸음</a></li>
-<li><a class="card" href="stage-5-2.html"><span class="n">2</span>단계 수행 · 5-2 반복 블록</a></li>
-<li><a class="card" href="stage-8-1.html"><span class="n">3</span>단계 수행 · 8-1 블록 제한</a></li>
-</ul>
-<h2>참고</h2>
-<ul>
-<li><a class="card" href="stage-sheet.html"><span class="n">1</span>44단계 설계도</a></li>
-</ul>
-<div class="note">
-<b>흐름</b>: 숲 지도 → 단계 고르기 → 미션 이야기 → 코딩 놀이터 → 걷는 중 → (막힘) 다시 생각해 보자 / (도착) 단계 완료 → 모험 완료 → 꽃 도감<br>
-화면 안의 버튼을 누르면 다음 화면으로 넘어가요. 정적 화면이라 실제 판정은 없어요.<br>
-44단계 맵 데이터: <code>data/stages.json</code> · 색과 글꼴 정리: <code>css/tokens.css</code>
+<div id="frame">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="crayon" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.9" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<symbol id="girl" viewBox="0 0 80 112"><g filter="url(#crayon)"><path d="M17 44 C12 12 68 12 63 44 C64 52 60 58 58 60 L22 60 C20 58 16 52 17 44 Z" fill="#2B2220"/><path d="M26 64 Q40 58 54 64 L63 100 Q40 107 17 100 Z" fill="#F7D44C" stroke="#C9961A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 68 L15 88 M54 68 L65 88" stroke="#FBD9C3" stroke-width="7" stroke-linecap="round"/><rect x="29" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><rect x="44" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><ellipse cx="40" cy="46" rx="18" ry="17" fill="#FBD9C3"/><path d="M21 42 C24 24 56 24 59 42 C50 34 30 34 21 42 Z" fill="#2B2220"/><circle cx="33" cy="48" r="2.4" fill="#2B2220"/><circle cx="47" cy="48" r="2.4" fill="#2B2220"/><circle cx="27" cy="54" r="4" fill="#F29C98" opacity="0.75"/><circle cx="53" cy="54" r="4" fill="#F29C98" opacity="0.75"/><path d="M36 55 Q40 58 44 55" fill="none" stroke="#7A4A3A" stroke-width="2" stroke-linecap="round"/></g></symbol>
+<symbol id="rabbit" viewBox="0 0 60 60"><g filter="url(#crayon)"><ellipse cx="15" cy="14" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="25" cy="13" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="33" cy="43" rx="18" ry="13" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="19" cy="32" r="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="16" cy="33" r="1.8" fill="#2B2220"/><circle cx="50" cy="40" r="4" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2"/></g></symbol>
+<symbol id="tree" viewBox="0 0 64 64"><g filter="url(#crayon)"><rect x="28" y="38" width="9" height="20" rx="3" fill="#A87A4A" stroke="#6B4620" stroke-width="2.5"/><circle cx="32" cy="26" r="18" fill="#5FAF55" stroke="#1D4D27" stroke-width="3"/><circle cx="20" cy="33" r="10" fill="#6FC063" stroke="#1D4D27" stroke-width="2.5"/><circle cx="44" cy="33" r="10" fill="#6FC063" stroke="#1D4D27" stroke-width="2.5"/></g></symbol>
+<symbol id="forget" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#5B93E6" stroke="#1F3E8C" stroke-width="2.5"><circle cx="32" cy="15" r="12"/><circle cx="48" cy="27" r="12"/><circle cx="42" cy="46" r="12"/><circle cx="22" cy="46" r="12"/><circle cx="16" cy="27" r="12"/></g><circle cx="32" cy="32" r="9" fill="#FFFFFF"/><circle cx="32" cy="32" r="5" fill="#F2C230"/></g></symbol>
+<symbol id="berry" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#FFFFFF" stroke="#C06A80" stroke-width="2.5"><ellipse cx="32" cy="16" rx="9" ry="12"/><ellipse cx="48" cy="28" rx="12" ry="9"/><ellipse cx="40" cy="47" rx="9" ry="12"/><ellipse cx="22" cy="47" rx="9" ry="12"/><ellipse cx="15" cy="28" rx="12" ry="9"/></g><circle cx="32" cy="32" r="8" fill="#F7D44C" stroke="#C06A80" stroke-width="2"/><path d="M52 50 C44 44 44 36 50 34 C56 36 58 46 52 50 Z" fill="#F0697F" stroke="#A8294A" stroke-width="2.5" stroke-linejoin="round"/></g></symbol>
+<symbol id="sun" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#F7D44C" stroke="#A87A12" stroke-width="2.2"><ellipse cx="32" cy="10" rx="6" ry="11"/><ellipse cx="32" cy="54" rx="6" ry="11"/><ellipse cx="10" cy="32" rx="11" ry="6"/><ellipse cx="54" cy="32" rx="11" ry="6"/><ellipse cx="16" cy="16" rx="6" ry="11" transform="rotate(-45 16 16)"/><ellipse cx="48" cy="48" rx="6" ry="11" transform="rotate(-45 48 48)"/><ellipse cx="48" cy="16" rx="6" ry="11" transform="rotate(45 48 16)"/><ellipse cx="16" cy="48" rx="6" ry="11" transform="rotate(45 16 48)"/></g><circle cx="32" cy="32" r="11" fill="#9A6321" stroke="#5E3B10" stroke-width="2.2"/></g></symbol>
+<symbol id="osm" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#F5A62E" stroke="#A8560C" stroke-width="2.5"><circle cx="20" cy="20" r="11"/><circle cx="43" cy="20" r="11"/><circle cx="32" cy="40" r="11"/><circle cx="15" cy="44" r="8"/><circle cx="49" cy="44" r="8"/></g><g fill="#FFF3C9"><circle cx="20" cy="20" r="4"/><circle cx="43" cy="20" r="4"/><circle cx="32" cy="40" r="4"/></g></g></symbol>
+<symbol id="daisy" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#FFFFFF" stroke="#9A8A5A" stroke-width="2"><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(0 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(30 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(90 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(120 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(150 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(180 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(210 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(240 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(270 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(300 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(330 32 32)"/></g><circle cx="32" cy="32" r="10" fill="#F7C531" stroke="#A86F00" stroke-width="2.2"/></g></symbol>
+<symbol id="tulip" viewBox="0 0 64 64"><g filter="url(#crayon)"><path d="M32 62 V36" stroke="#2A7D3A" stroke-width="4"/><path d="M32 56 C22 54 15 44 15 33 C26 37 31 45 32 56 Z" fill="#5FAE50" stroke="#1D4D27" stroke-width="2"/><path d="M17 12 L24 21 L32 8 L40 21 L47 12 C50 30 45 41 32 41 C19 41 14 30 17 12 Z" fill="#F28AA0" stroke="#A8294A" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 26 C23 32 26 36 30 37" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".7"/></g></symbol>
+<symbol id="muguet" viewBox="0 0 64 64"><g filter="url(#crayon)"><path d="M10 62 C3 44 9 28 22 22 C22 40 18 52 10 62 Z" fill="#6DBA4E" stroke="#1D4D27" stroke-width="2"/><path d="M14 60 C14 30 30 10 54 14" fill="none" stroke="#2A7D3A" stroke-width="3.5"/><path d="M24 24 V30" stroke="#2A7D3A" stroke-width="2"/><path d="M17 40 C17 30 31 30 31 40 L32 42 Q24 45 16 42 Z" fill="#FFFFFF" stroke="#6F8F5F" stroke-width="2" stroke-linejoin="round"/><path d="M36 14 V20" stroke="#2A7D3A" stroke-width="2"/><path d="M29 30 C29 20 43 20 43 30 L44 32 Q36 35 28 32 Z" fill="#FFFFFF" stroke="#6F8F5F" stroke-width="2" stroke-linejoin="round"/><path d="M50 16 V22" stroke="#2A7D3A" stroke-width="2"/><path d="M43 32 C43 22 57 22 57 32 L58 34 Q50 37 42 34 Z" fill="#FFFFFF" stroke="#6F8F5F" stroke-width="2" stroke-linejoin="round"/></g></symbol>
+<symbol id="hydrangea" viewBox="0 0 64 64"><g filter="url(#crayon)"><path d="M14 56 C20 46 28 46 32 50 C36 46 44 46 50 56" fill="#6DBA4E" stroke="#1D4D27" stroke-width="2"/><circle cx="32" cy="30" r="22" fill="#C9D2F7" stroke="#5A6AC8" stroke-width="2.5"/><g fill="#8C9BEA" stroke="#3A3592" stroke-width="1.4"><circle cx="22.0" cy="18.0" r="4.2"/><circle cx="26.0" cy="22.0" r="4.2"/><circle cx="22.0" cy="26.0" r="4.2"/><circle cx="18.0" cy="22.0" r="4.2"/></g><circle cx="22" cy="22" r="1.6" fill="#FFFFFF"/><g fill="#B49BE6" stroke="#3A3592" stroke-width="1.4"><circle cx="32.0" cy="12.0" r="4.2"/><circle cx="36.0" cy="16.0" r="4.2"/><circle cx="32.0" cy="20.0" r="4.2"/><circle cx="28.0" cy="16.0" r="4.2"/></g><circle cx="32" cy="16" r="1.6" fill="#FFFFFF"/><g fill="#8C9BEA" stroke="#3A3592" stroke-width="1.4"><circle cx="42.0" cy="18.0" r="4.2"/><circle cx="46.0" cy="22.0" r="4.2"/><circle cx="42.0" cy="26.0" r="4.2"/><circle cx="38.0" cy="22.0" r="4.2"/></g><circle cx="42" cy="22" r="1.6" fill="#FFFFFF"/><g fill="#B49BE6" stroke="#3A3592" stroke-width="1.4"><circle cx="18.0" cy="29.0" r="4.2"/><circle cx="22.0" cy="33.0" r="4.2"/><circle cx="18.0" cy="37.0" r="4.2"/><circle cx="14.0" cy="33.0" r="4.2"/></g><circle cx="18" cy="33" r="1.6" fill="#FFFFFF"/><g fill="#7F94E8" stroke="#3A3592" stroke-width="1.4"><circle cx="30.0" cy="25.0" r="4.2"/><circle cx="34.0" cy="29.0" r="4.2"/><circle cx="30.0" cy="33.0" r="4.2"/><circle cx="26.0" cy="29.0" r="4.2"/></g><circle cx="30" cy="29" r="1.6" fill="#FFFFFF"/><g fill="#B49BE6" stroke="#3A3592" stroke-width="1.4"><circle cx="42.0" cy="29.0" r="4.2"/><circle cx="46.0" cy="33.0" r="4.2"/><circle cx="42.0" cy="37.0" r="4.2"/><circle cx="38.0" cy="33.0" r="4.2"/></g><circle cx="42" cy="33" r="1.6" fill="#FFFFFF"/><g fill="#7F94E8" stroke="#3A3592" stroke-width="1.4"><circle cx="24.0" cy="38.0" r="4.2"/><circle cx="28.0" cy="42.0" r="4.2"/><circle cx="24.0" cy="46.0" r="4.2"/><circle cx="20.0" cy="42.0" r="4.2"/></g><circle cx="24" cy="42" r="1.6" fill="#FFFFFF"/><g fill="#B49BE6" stroke="#3A3592" stroke-width="1.4"><circle cx="36.0" cy="38.0" r="4.2"/><circle cx="40.0" cy="42.0" r="4.2"/><circle cx="36.0" cy="46.0" r="4.2"/><circle cx="32.0" cy="42.0" r="4.2"/></g><circle cx="36" cy="42" r="1.6" fill="#FFFFFF"/><g fill="#7F94E8" stroke="#3A3592" stroke-width="1.4"><circle cx="48.0" cy="26.0" r="4.2"/><circle cx="52.0" cy="30.0" r="4.2"/><circle cx="48.0" cy="34.0" r="4.2"/><circle cx="44.0" cy="30.0" r="4.2"/></g><circle cx="48" cy="30" r="1.6" fill="#FFFFFF"/></g></symbol>
+<symbol id="lavender" viewBox="0 0 64 64"><g filter="url(#crayon)"><path d="M32 62 Q26 40 22 8" fill="none" stroke="#4F8A3A" stroke-width="3"/><ellipse cx="18.9" cy="10" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="25.9" cy="10" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="19.5" cy="16" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="26.5" cy="16" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="20.1" cy="22" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="27.1" cy="22" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="20.7" cy="28" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="27.7" cy="28" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="21.3" cy="34" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="28.3" cy="34" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="21.9" cy="40" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="28.9" cy="40" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><path d="M32 62 Q38 40 42 8" fill="none" stroke="#4F8A3A" stroke-width="3"/><ellipse cx="38.1" cy="10" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="45.1" cy="10" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="37.5" cy="16" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="44.5" cy="16" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="36.9" cy="22" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="43.9" cy="22" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="36.3" cy="28" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="43.3" cy="28" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="35.7" cy="34" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="42.7" cy="34" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="35.1" cy="40" rx="3.6" ry="5" fill="#9B7FD0" stroke="#4A3270" stroke-width="1.5"/><ellipse cx="42.1" cy="40" rx="3.6" ry="5" fill="#B49BE6" stroke="#4A3270" stroke-width="1.5"/></g></symbol>
+<symbol id="lily" viewBox="0 0 64 64"><g filter="url(#crayon)"><path d="M32 62 V36" stroke="#2A7D3A" stroke-width="4"/><path d="M32 54 C42 52 48 44 50 36 C40 38 34 44 32 54 Z" fill="#6DBA4E" stroke="#1D4D27" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(0)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(60)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(120)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(180)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(240)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><path d="M0 0 C-7 -8 -6 -20 0 -27 C6 -20 7 -8 0 0 Z" transform="translate(32 30) rotate(300)" fill="#FFFDF0" stroke="#B0962A" stroke-width="2"/><circle cx="32" cy="30" r="5" fill="#F7E79A"/><path d="M32 30 L24.3 19.5" stroke="#7A9A3A" stroke-width="1.6"/><circle cx="24.3" cy="19.5" r="2.2" fill="#E07A14"/><path d="M32 30 L32.0 17.0" stroke="#7A9A3A" stroke-width="1.6"/><circle cx="32.0" cy="17.0" r="2.2" fill="#E07A14"/><path d="M32 30 L40.1 19.8" stroke="#7A9A3A" stroke-width="1.6"/><circle cx="40.1" cy="19.8" r="2.2" fill="#E07A14"/><path d="M32 30 L44.4 26.2" stroke="#7A9A3A" stroke-width="1.6"/><circle cx="44.4" cy="26.2" r="2.2" fill="#E07A14"/></g></symbol>
+<symbol id="zinnia" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#F59A3A" stroke="#B4541A" stroke-width="2"><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(0 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(30 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(90 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(120 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(150 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(180 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(210 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(240 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(270 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(300 32 32)"/><ellipse cx="32" cy="12" rx="7" ry="11" transform="rotate(330 32 32)"/></g><g fill="#FFB860" stroke="#C0661A" stroke-width="1.8"><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(22 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(67 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(112 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(157 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(202 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(247 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(292 32 32)"/><ellipse cx="32" cy="20" rx="5" ry="8" transform="rotate(337 32 32)"/></g><circle cx="32" cy="32" r="8" fill="#B4541A" stroke="#7A3510" stroke-width="2"/><circle cx="29" cy="30" r="1.8" fill="#F7D44C"/><circle cx="35" cy="31" r="1.8" fill="#F7D44C"/><circle cx="32" cy="35" r="1.8" fill="#F7D44C"/></g></symbol>
+<symbol id="lock" viewBox="0 0 64 64"><g filter="url(#crayon)"><rect x="16" y="28" width="32" height="24" rx="7" fill="#C8D2E8" stroke="#6C80A8" stroke-width="3"/><path d="M23 28 V21 a9 9 0 0 1 18 0 V28" fill="none" stroke="#6C80A8" stroke-width="4"/></g></symbol>
+<symbol id="tick" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#2A7D3A"/><path d="M8 14.5 L12.5 19 L20 10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div id="screen"></div>
 </div>
-</div>
+<svg class="tooth" aria-hidden="true"><filter id="tooth" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.30  0 0 0 0 0.20  0 0 0 -1.4 0.95"/></filter><rect width="100%" height="100%" filter="url(#tooth)" opacity="0.35"/></svg>
+<script>
+// data/stages.json 의 stages 를 그대로 넣음 (파일을 더블클릭해도 돌아가게). shortcut: stages.json 을 고치면 여기도 같이 고쳐야 함, 서버로만 띄울 거면 fetch 로 바꾸기
+const S = [{"id":"1-1","mission":1,"name":"첫 걸음","learn":"명령을 넣으면 움직인다","newBlock":null,"grid":4,"start":[0,3],"dir":0,"goal":[0,0],"trees":[],"blocks":["F"],"blockLimit":null,"solutionBlocks":3,"steps":3},{"id":"1-2","mission":1,"name":"네 칸 앞으로","learn":"블록을 더 많이 쌓는다","newBlock":null,"grid":5,"start":[2,4],"dir":0,"goal":[2,0],"trees":[],"blocks":["F"],"blockLimit":null,"solutionBlocks":4,"steps":4},{"id":"1-3","mission":1,"name":"더 멀리","learn":"명령은 순서대로 쌓인다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[0,0],"trees":[],"blocks":["F"],"blockLimit":null,"solutionBlocks":5,"steps":5},{"id":"1-4","mission":1,"name":"옆으로 걷기","learn":"포리가 보는 쪽으로 걷는다","newBlock":null,"grid":5,"start":[0,2],"dir":1,"goal":[4,2],"trees":[],"blocks":["F"],"blockLimit":null,"solutionBlocks":4,"steps":4},{"id":"2-1","mission":2,"name":"길이 꺾여요","learn":"방향을 바꿀 수 있다","newBlock":"오른쪽으로 돌기","grid":5,"start":[0,4],"dir":0,"goal":[2,2],"trees":[],"blocks":["F","R"],"blockLimit":null,"solutionBlocks":5,"steps":4},{"id":"2-2","mission":2,"name":"한 번 더 꺾기","learn":"돌고 나서 다시 칸을 센다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[3,2],"trees":[],"blocks":["F","R"],"blockLimit":null,"solutionBlocks":6,"steps":5},{"id":"2-3","mission":2,"name":"어디서 꺾을까","learn":"꺾을 곳을 골라야 한다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,1],"trees":[[1,3],[3,2]],"blocks":["F","R"],"blockLimit":null,"solutionBlocks":8,"steps":7},{"id":"2-4","mission":2,"name":"ㄷ자 길","learn":"오른쪽으로 두 번 돈다","newBlock":null,"grid":4,"start":[0,3],"dir":0,"goal":[2,3],"trees":[[1,3],[1,2]],"blocks":["F","R"],"blockLimit":null,"solutionBlocks":8,"steps":6},{"id":"3-1","mission":3,"name":"왼쪽으로","learn":"왼쪽 돌기","newBlock":"왼쪽으로 돌기","grid":5,"start":[4,4],"dir":0,"goal":[2,2],"trees":[],"blocks":["F","L"],"blockLimit":null,"solutionBlocks":5,"steps":4},{"id":"3-2","mission":3,"name":"왼쪽으로 꺾기","learn":"왼쪽으로 돌고 다시 센다","newBlock":null,"grid":5,"start":[4,4],"dir":0,"goal":[1,1],"trees":[],"blocks":["F","L"],"blockLimit":null,"solutionBlocks":7,"steps":6},{"id":"3-3","mission":3,"name":"나무를 피해서","learn":"막힌 칸은 돌아간다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[2,0],"trees":[[0,1],[3,2],[1,3]],"blocks":["F","R","L"],"blockLimit":null,"solutionBlocks":8,"steps":6},{"id":"3-4","mission":3,"name":"오른쪽? 왼쪽?","learn":"좌우를 번갈아 쓴다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[2,1],"trees":[[0,2],[2,3],[3,1]],"blocks":["F","L","R"],"blockLimit":null,"solutionBlocks":8,"steps":5},{"id":"4-1","mission":4,"name":"나무 사이로","learn":"장애물 여러 개를 피한다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[3,0],"trees":[[0,1],[2,1],[1,3]],"blocks":["F","L","R"],"blockLimit":null,"solutionBlocks":9,"steps":7},{"id":"4-2","mission":4,"name":"두 갈래 길","learn":"막힌 길과 열린 길을 가린다","newBlock":null,"grid":5,"start":[2,4],"dir":0,"goal":[2,0],"trees":[[2,2],[3,3],[3,1]],"blocks":["F","L","R"],"blockLimit":null,"solutionBlocks":9,"steps":6},{"id":"4-3","mission":4,"name":"꼬불꼬불 길","learn":"꺾이는 곳마다 방향을 고른다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[1,4],[1,3],[0,1],[2,1],[3,3],[3,2],[4,1]],"blocks":["F","R","L"],"blockLimit":null,"solutionBlocks":11,"steps":8},{"id":"4-4","mission":4,"name":"은방울 숲 지나기","learn":"막힌 길을 피해 돌아간다","newBlock":null,"grid":5,"start":[2,4],"dir":0,"goal":[2,0],"trees":[[2,3],[1,1],[2,1],[3,1],[0,3]],"blocks":["F","R","L"],"blockLimit":null,"solutionBlocks":11,"steps":8},{"id":"5-1","mission":5,"name":"여덟 번 앞으로","learn":"같은 명령을 여러 번 쓰면 번거롭다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[],"blocks":["F","R"],"blockLimit":null,"solutionBlocks":9,"steps":8},{"id":"5-2","mission":5,"name":"반복 블록","learn":"반복으로 묶으면 짧아진다","newBlock":"반복","grid":5,"start":[0,4],"dir":0,"goal":[0,0],"trees":[],"blocks":["F","REP"],"blockLimit":null,"solutionBlocks":2,"steps":4},{"id":"5-3","mission":5,"name":"몇 번 할까","learn":"반복 횟수를 스스로 정한다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[0,1],"trees":[[0,0]],"blocks":["F","REP"],"blockLimit":null,"solutionBlocks":2,"steps":3},{"id":"5-4","mission":5,"name":"반복 두 개","learn":"반복을 두 번 쓴다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[5,0],"trees":[],"blocks":["F","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":10},{"id":"6-1","mission":6,"name":"묶어서 반복","learn":"반복과 회전을 함께 쓴다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[3,1],"trees":[[0,2],[1,1],[2,0]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":6},{"id":"6-2","mission":6,"name":"네모 길","learn":"꺾이는 길도 반복으로 묶는다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[3,4],"trees":[[1,4],[1,3],[1,2],[2,2],[2,3],[2,4]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":9},{"id":"6-3","mission":6,"name":"왼쪽 계단","learn":"왼쪽 계단도 반복으로 묶는다","newBlock":null,"grid":5,"start":[4,4],"dir":0,"goal":[1,1],"trees":[[3,4],[2,3],[1,2],[4,2],[3,1],[2,0]],"blocks":["F","L","R","REP"],"blockLimit":7,"solutionBlocks":5,"steps":6},{"id":"6-4","mission":6,"name":"돌기부터 반복","learn":"반복 안에 여러 명령을 넣는다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[2,2],"trees":[[0,2],[0,1],[1,1]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":4},{"id":"7-1","mission":7,"name":"좁은 길","learn":"하나뿐인 길을 따라간다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[1,1],[1,2],[1,3],[2,1],[3,1],[4,1]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":8},{"id":"7-2","mission":7,"name":"뱀처럼 구불구불","learn":"긴 길을 나눠서 생각한다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[2,4],"trees":[[1,1],[1,2],[1,3],[1,4],[3,4],[3,3],[3,2]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":8,"steps":10},{"id":"7-3","mission":7,"name":"짧은 길 찾기","learn":"두 길 중 짧은 쪽을 고른다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[1,2],[2,2],[3,3]],"blocks":["F","L","R","REP"],"blockLimit":9,"solutionBlocks":5,"steps":8},{"id":"7-4","mission":7,"name":"가까운 길은 어디?","learn":"블록이 적게 드는 길을 고른다","newBlock":null,"grid":5,"start":[2,4],"dir":0,"goal":[2,0],"trees":[[2,2],[1,2],[3,0],[4,2],[3,3]],"blocks":["F","L","R","REP"],"blockLimit":9,"solutionBlocks":7,"steps":8},{"id":"8-1","mission":8,"name":"블록 일곱 개","learn":"정해진 개수 안에서 푼다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[3,1],"trees":[[1,2],[2,3],[4,2]],"blocks":["F","L","R","REP"],"blockLimit":7,"solutionBlocks":5,"steps":6},{"id":"8-2","mission":8,"name":"블록 여섯 개","learn":"반복으로 블록을 아낀다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[4,1],"trees":[[1,5],[0,0]],"blocks":["F","L","R","REP"],"blockLimit":6,"solutionBlocks":5,"steps":8},{"id":"8-3","mission":8,"name":"지그재그","learn":"되풀이되는 모양을 찾는다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[1,4],[2,3],[3,2],[4,1],[0,2],[1,1],[2,0]],"blocks":["F","L","R","REP"],"blockLimit":6,"solutionBlocks":5,"steps":8},{"id":"8-4","mission":8,"name":"해바라기 울타리","learn":"반복 뒤에 블록을 더 붙인다","newBlock":null,"grid":6,"start":[0,5],"dir":1,"goal":[5,0],"trees":[[0,4],[1,4],[2,4],[3,4],[5,5],[5,4]],"blocks":["F","L","R","REP"],"blockLimit":7,"solutionBlocks":7,"steps":10},{"id":"9-1","mission":9,"name":"백합 길의 첫걸음","learn":"배운 블록을 모두 쓴다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[1,3],[2,1],[3,3]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":8},{"id":"9-2","mission":9,"name":"백합 사이로","learn":"길을 먼저 그려 보고 쌓는다","newBlock":null,"grid":5,"start":[4,4],"dir":0,"goal":[0,0],"trees":[[3,3],[4,1],[2,2],[1,1],[0,3]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":10,"steps":8},{"id":"9-3","mission":9,"name":"골라 가는 길","learn":"답이 여러 개일 수 있다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[4,0],"trees":[[2,2]],"blocks":["F","L","R","REP"],"blockLimit":null,"solutionBlocks":5,"steps":8},{"id":"9-4","mission":9,"name":"달팽이 길","learn":"갈수록 짧아지는 길을 센다","newBlock":null,"grid":5,"start":[0,4],"dir":0,"goal":[2,2],"trees":[[1,1],[1,2],[1,3],[1,4],[2,1]],"blocks":["F","L","R","REP"],"blockLimit":10,"solutionBlocks":8,"steps":10},{"id":"10-1","mission":10,"name":"긴 길","learn":"길면 반복이 꼭 필요하다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[5,0],"trees":[[2,2],[3,4],[1,3]],"blocks":["F","L","R","REP"],"blockLimit":8,"solutionBlocks":5,"steps":10},{"id":"10-2","mission":10,"name":"ㄹ자 길","learn":"갔다가 되돌아오는 길","newBlock":null,"grid":6,"start":[0,5],"dir":1,"goal":[0,3],"trees":[[0,4],[1,4],[2,4],[3,4],[4,4]],"blocks":["F","L","R","REP"],"blockLimit":10,"solutionBlocks":8,"steps":12},{"id":"10-3","mission":10,"name":"백일홍 오솔길","learn":"긴 길을 토막으로 나눈다","newBlock":null,"grid":6,"start":[5,5],"dir":3,"goal":[0,0],"trees":[[5,4],[4,4],[3,4],[1,5],[1,4],[1,3],[2,1],[1,1]],"blocks":["F","L","R","REP"],"blockLimit":13,"solutionBlocks":10,"steps":10},{"id":"10-4","mission":10,"name":"세 번 꺾는 길","learn":"꺾이는 곳을 미리 센다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[5,5],"trees":[[1,5],[1,4],[1,3],[3,0],[3,1],[3,2],[4,4],[5,4]],"blocks":["F","L","R","REP"],"blockLimit":14,"solutionBlocks":10,"steps":11},{"id":"11-1","mission":11,"name":"금목서 향기 따라","learn":"처음 보는 길도 스스로 푼다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[5,0],"trees":[[1,0],[1,1],[1,2],[1,3],[5,3]],"blocks":["F","L","R","REP"],"blockLimit":9,"solutionBlocks":7,"steps":10},{"id":"11-2","mission":11,"name":"큰 계단","learn":"반복 안에 긴 토막을 넣는다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[4,1],"trees":[[1,5],[2,4],[3,3],[4,2],[0,2],[1,1],[2,0]],"blocks":["F","L","R","REP"],"blockLimit":7,"solutionBlocks":5,"steps":8},{"id":"11-3","mission":11,"name":"가장 짧은 길","learn":"여러 길 중 가장 짧은 길","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[5,0],"trees":[[0,2],[2,4],[2,3],[2,2],[4,1],[4,2],[3,5]],"blocks":["F","L","R","REP"],"blockLimit":10,"solutionBlocks":8,"steps":10},{"id":"11-4","mission":11,"name":"마지막 꽃까지","learn":"가장 긴 길을 계획한다","newBlock":null,"grid":6,"start":[0,5],"dir":0,"goal":[4,0],"trees":[[0,2],[2,0],[3,3],[1,1],[5,2]],"blocks":["F","L","R","REP"],"blockLimit":14,"solutionBlocks":6,"steps":9}];
+const M = {
+  1:  {name:'데이지', season:'봄', title:'데이지 들판의 첫 산책', img:'daisy.jpg', pos:'55% 55%', color:'#5E7A12', petal:'#FFF3B0', line:'#8A7A2A', flower:'daisy', board:['#A9DB86','#96CF70'], say:'데이지가 하얗게 피었어! 포리랑 첫 산책 가 보자!', goal:'데이지까지 포리를 데려가 줘!'},
+  2:  {name:'튤립', season:'봄', title:'튤립 동산의 꺾인 길', img:'tulip.jpg', pos:'62% 50%', color:'#A8294A', petal:'#F28AA0', line:'#A8294A', flower:'tulip', board:['#A9DB86','#96CF70'], say:'튤립이 줄지어 피었어. 오른쪽으로 꺾어 볼까?', goal:'튤립까지 포리를 데려가 줘!'},
+  3:  {name:'물망초', season:'봄', title:'물망초 꽃밭 산책', img:'forget.jpg', pos:'65% 60%', color:'#1F3E8C', petal:'#5B93E6', line:'#1F3E8C', flower:'forget', board:['#8ED16A','#79C458'], say:'이번엔 왼쪽으로도 돌 수 있어. 포리랑 가 보자!', goal:'물망초가 핀 곳까지 포리를 데려가 줘!'},
+  4:  {name:'은방울꽃', season:'늦봄', title:'은방울꽃 숲의 숨은 길', img:'muguet.jpg', pos:'62% 58%', color:'#2A6E2A', petal:'#EAF6DF', line:'#2A7D3A', flower:'muguet', board:['#8ED16A','#79C458'], say:'은방울꽃이 딸랑딸랑! 나무 사이 빈 칸을 잘 찾아 봐.', goal:'은방울꽃까지 포리를 데려가 줘!'},
+  5:  {name:'딸기 꽃', season:'초여름', title:'딸기 꽃밭의 작은 모험', img:'strawberry.jpg', pos:'62% 62%', color:'#A8294A', petal:'#F0697F', line:'#A8294A', flower:'berry', board:['#A9DB86','#96CF70'], say:'딸기가 주렁주렁! 같은 걸 여러 번 할 땐 반복 블록을 써 봐.', goal:'딸기 꽃까지 포리를 데려가 줘!'},
+  6:  {name:'수국', season:'초여름', title:'수국 꽃길의 계단', img:'hydrangea.jpg', pos:'62% 65%', color:'#2A3E8F', petal:'#8C9BEA', line:'#2A3E8F', flower:'hydrangea', board:['#9DB7E0','#8AA6D4'], say:'수국이 알록달록 피었어! 블록 여러 개를 함께 반복해 볼까?', goal:'수국까지 포리를 데려가 줘!'},
+  7:  {name:'라벤더', season:'여름', title:'라벤더 언덕의 좁은 길', img:'lavender.jpg', pos:'55% 50%', color:'#4A3270', petal:'#9B7FD0', line:'#4A3270', flower:'lavender', board:['#C9D7A8','#B9CA92'], say:'라벤더 향기가 솔솔~ 좁은 길과 짧은 길을 잘 골라 봐.', goal:'라벤더까지 포리를 데려가 줘!'},
+  8:  {name:'해바라기', season:'여름', title:'해바라기 밭의 햇살 여행', img:'sunflower.jpg', pos:'55% 75%', color:'#7A5600', petal:'#F7C531', line:'#A86F00', flower:'sun', board:['#D7E98F','#C6E072'], say:'해바라기가 키가 커! 블록을 아껴서 가 보자.', goal:'큰 해바라기까지 포리를 데려가 줘!'},
+  9:  {name:'백합', season:'한여름', title:'백합 정원의 큰 길', img:'lily.jpg', pos:'60% 50%', color:'#5E7A12', petal:'#FFFDE8', line:'#B0962A', flower:'lily', board:['#A9DB86','#96CF70'], say:'백합이 하얗게 활짝! 지금까지 배운 걸 모두 써 보자.', goal:'백합까지 포리를 데려가 줘!'},
+  10: {name:'백일홍', season:'늦여름', title:'백일홍 꽃밭의 긴 길', img:'zinnia.jpg', pos:'62% 52%', color:'#B4541A', petal:'#F59A3A', line:'#B4541A', flower:'zinnia', board:['#D7E98F','#C6E072'], say:'백일홍은 오래오래 핀대. 길이 길어도 포리랑 힘내자!', goal:'백일홍까지 포리를 데려가 줘!'},
+  11: {name:'금목서', season:'가을', title:'금목서 숲의 마지막 향기', img:'osmanthus.jpg', pos:'55% 75%', color:'#A8560C', petal:'#F2A33A', line:'#A8560C', flower:'osm', board:['#E6D88E','#D8C773'], say:'달콤한 꽃 냄새가 나! 마지막 꽃이야, 끝까지 힘내!', goal:'금목서 향기를 따라 포리를 데려가 줘!'}
+};
+const N = Object.keys(M).length, MS = Object.keys(M).map(Number);
+const pad = m => String(m).padStart(2, '0');
+const K = {
+  '1-1': ["앞으로 블록만 써서 포리를 꽃까지 데려가 봐", "꽃이 포리 바로 앞에 있어. 몇 칸 떨어져 있는지 세어 볼까?"],
+  '1-2': ["꽃까지 네 칸이야. 앞으로를 쌓아 봐", "앞으로 블록 하나에 한 칸씩 가. 네 번 눌러 볼까?"],
+  '1-3': ["이번엔 꽃이 더 멀리 있어", "칸을 하나씩 손가락으로 세어 봐. 센 만큼 앞으로 블록을 쌓으면 돼!"],
+  '1-4': ["포리가 옆을 보고 있어. 보는 쪽으로 가 보자", "앞으로는 포리 얼굴이 향한 쪽이야. 화살표 쪽으로 몇 칸일까?"],
+  '2-1': ["오른쪽으로 도는 블록이 새로 나와", "꽃이 오른쪽에 있지? 포리가 가다가 오른쪽으로 돌아야 해."],
+  '2-2': ["위로 가다가 오른쪽으로 꺾어 봐", "먼저 위로 몇 칸, 돌고 나서 옆으로 몇 칸인지 따로 세어 봐!"],
+  '2-3': ["나무가 없는 줄에서 꺾어 봐", "옆으로 가는 줄마다 나무가 있는지 봐. 나무가 없는 줄에서 오른쪽으로!"],
+  '2-4': ["나무 너머 꽃에게 빙 돌아가 봐", "위로 올라가서, 오른쪽으로 가서, 다시 내려와야 해. 오른쪽 돌기가 두 번!"],
+  '3-1': ["왼쪽으로 도는 블록이 새로 나와", "이번엔 꽃이 왼쪽에 있어. 왼쪽으로 돌기를 써 봐!"],
+  '3-2': ["위로 가다가 왼쪽으로 꺾어 봐", "이번엔 왼쪽이야. 위로 몇 칸, 왼쪽으로 몇 칸인지 세어 봐!"],
+  '3-3': ["나무가 길을 막고 있어. 돌아서 가 보자", "나무가 있는 칸으로는 못 가. 나무 옆으로 돌아가는 길을 찾아 봐!"],
+  '3-4': ["포리를 오른쪽, 왼쪽으로 번갈아 돌려 봐", "돌기 전에 생각해 봐. 지금 포리는 어느 쪽을 보고 있지?"],
+  '4-1': ["나무 세 그루 사이로 길을 찾아 봐", "나무와 나무 사이에 빈 칸이 있어. 포리를 그 길로 보내 봐!"],
+  '4-2': ["길이 두 갈래야. 어느 쪽이 맞을까?", "한쪽 길은 막혀 있어. 손가락으로 먼저 따라가 보고 골라 봐!"],
+  '4-3': ["꼬불꼬불한 길을 따라가 봐", "꺾이는 곳에서 포리가 어느 쪽을 보는지 먼저 생각해 봐!"],
+  '4-4': ["나무가 빽빽해. 빈 칸을 잘 찾아 봐", "꽃 바로 아래는 막혀 있어. 옆으로 돌아서 위로 올라가 봐!"],
+  '5-1': ["같은 블록을 여러 번 쌓아 봐", "앞으로를 여러 번 써야 해. 몇 번인지 세어 볼까?"],
+  '5-2': ["반복 블록이 새로 나와", "반복 블록 안에 앞으로를 넣고, 횟수를 + 로 맞춰 봐!"],
+  '5-3': ["반복을 몇 번 할지 네가 정해 봐", "꽃까지 몇 칸인지 세어서 반복 횟수를 + − 로 맞춰 봐."],
+  '5-4': ["반복 블록을 두 개 써 봐", "위로 쭉, 오른쪽으로 쭉! 쭉 가는 곳마다 반복으로 묶어 봐."],
+  '6-1': ["블록 여러 개를 한꺼번에 반복해", "계단 모양 길이야. \"앞으로, 돌기, 앞으로, 돌기\"를 반복해 볼까?"],
+  '6-2': ["나무 둘레를 빙 돌아 꽃까지 가 봐", "\"앞으로 세 번, 오른쪽\"이 계속 되풀이돼. 반복 안에 넣어 봐!"],
+  '6-3': ["이번엔 왼쪽으로 올라가는 계단이야", "\"앞으로, 왼쪽, 앞으로, 오른쪽\"이 되풀이돼. 그걸 반복에 넣어 봐!"],
+  '6-4': ["이번엔 돌기부터 되풀이돼", "계단 한 칸을 오를 때 포리가 무엇부터 하지? 돌기부터일까, 앞으로부터일까?"],
+  '7-1': ["포리가 갈 길이 하나뿐이야. 잘 살펴봐", "나무가 없는 길은 딱 하나야. 길이 꺾이는 곳에서 포리를 돌려 줘!"],
+  '7-2': ["뱀처럼 구불구불한 길이야", "올라가기, 옆으로, 내려가기. 세 토막으로 나눠서 쌓아 봐!"],
+  '7-3': ["더 짧은 길을 찾아 봐", "길이 두 개야. 블록을 덜 쓰는 짧은 길을 골라 봐!"],
+  '7-4': ["길이 두 개야. 블록이 적게 드는 길로!", "오른쪽 길은 나무가 많아 멀리 돌아가. 왼쪽 길을 따라가 볼까?"],
+  '8-1': ["블록을 아껴서 포리를 꽃까지 데려가 봐", "블록이 모자라면 반복 블록으로 묶어서 아껴 봐!"],
+  '8-2': ["블록 여섯 개로 꽃까지 가 봐", "위로 쭉, 옆으로 쭉 가는 길이야. 반복 두 개면 충분해!"],
+  '8-3': ["지그재그 길이야. 되풀이되는 모양을 찾아 봐", "\"앞으로, 오른쪽, 앞으로, 왼쪽\"이 계속 돼. 반복으로 묶어 볼까?"],
+  '8-4': ["울타리를 따라가서 꽃까지 가 봐", "옆으로 쭉 가고, 돌아서 위로 쭉! 반복 두 개를 돌기로 이어 봐."],
+  '9-1': ["지금까지 배운 블록을 모두 써 봐", "먼저 손가락으로 길을 그려 보고, 그다음에 블록을 쌓아 봐!"],
+  '9-2': ["백합 사이로 꽃까지 가 봐", "손가락으로 먼저 길을 그려 봐. 그다음에 블록을 쌓자!"],
+  '9-3': ["꽃까지 가는 길이 여러 개야. 골라 봐", "정답이 하나가 아니야. 마음에 드는 길로 포리를 데려가 봐!"],
+  '9-4': ["달팽이처럼 빙글 돌아 한가운데로 가 봐", "쭉 가는 길이 점점 짧아져. 네 칸, 세 칸, 두 칸… 세어 봐!"],
+  '10-1': ["아주 긴 길이야. 반복이 꼭 필요해", "길게 쭉 가는 곳은 반복으로 묶어야 블록이 모자라지 않아!"],
+  '10-2': ["끝까지 갔다가 돌아서 되돌아와 봐", "오른쪽 끝까지 쭉, 위로 두 칸, 다시 왼쪽으로 쭉! 왼쪽 돌기가 두 번이야."],
+  '10-3': ["긴 오솔길을 따라 꽃까지 가 봐", "한 번에 다 하지 말고 토막토막 쌓고 걸어 보며 고쳐 봐!"],
+  '10-4': ["세 번 꺾어서 꽃까지 가 봐", "꺾이는 곳이 세 군데야. 손가락으로 짚어 가며 쌓아 봐!"],
+  '11-1': ["금목서 향기를 따라 꽃까지 가 봐", "어디서 꺾을지 먼저 정하고, 쭉 가는 곳은 반복으로!"],
+  '11-2': ["큰 계단을 올라가 봐", "계단 한 칸이 \"앞으로, 오른쪽, 앞으로, 왼쪽\"이야. 몇 번 되풀이할까?"],
+  '11-3': ["꽃까지 가는 가장 짧은 길을 찾아 봐", "길이 여러 개야. 블록이 10개 안에 들어오는 길을 골라 봐!"],
+  '11-4': ["마지막 꽃이야. 끝까지 힘내!", "길이 길어. 조금씩 쌓고 걸어 보면서 고쳐 나가 봐!"]
+};
+const B = {
+  F:   {label:'앞으로', bg:'#2A7D3A', bd:'#1D4D27', fg:'#FFFFFF', d:'M17 28 V8 M8 16 L17 7 L26 16'},
+  L:   {label:'왼쪽으로 돌기', bg:'#2F62B8', bd:'#1B3A78', fg:'#FFFFFF', d:'M26 27 V16 H9 M15 9 L8 16 L15 23'},
+  R:   {label:'오른쪽으로 돌기', bg:'#F2C230', bd:'#8A6A00', fg:'#1E2B3C', d:'M8 27 V16 H25 M19 9 L26 16 L19 23'},
+  REP: {label:'반복', bg:'#7B5EA7', bd:'#4A3270', fg:'#FFFFFF', d:'M27 17 a10 10 0 1 1 -3 -7.1 M27 5 V11 H21'}
+};
+const DIR = [[0,-1],[1,0],[0,1],[-1,0]]; // N, E, S, W
+const $ = id => document.getElementById(id);
+// 문장마다 한 덩어리로 나누고, 덩어리 안에서 줄 길이를 고르게 (한 글자만 다음 줄로 떨어지는 것 방지)
+const br = t => t.split(/(?<=[.?!]) (?=\S)/).map(x => `<span class="ln">${x}</span>`).join('');
+const icon = (c, color, s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 34 34" aria-hidden="true"><path d="${B[c].d}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrow = (color='#1F3E8C', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14 H21 M14 7 L21 14 L14 21" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const back = `<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M17 5 L8 13 L17 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const use = (id, w, h=w, label) => `<svg width="${w}" height="${h}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#${id}" width="${w}" height="${h}"/></svg>`;
+
+// ---------- 진행 상태 (브라우저에 저장) ----------
+let done;
+// 2026-12 꽃 11개로 단계 번호가 바뀌어서 예전 기록(pori-done)은 안 읽음
+try { done = new Set(JSON.parse(localStorage.getItem('pori-done-v2') || '[]')); } catch (e) { done = new Set(); }
+const save = () => { try { localStorage.setItem('pori-done-v2', JSON.stringify([...done])); } catch (e) {} };
+const eul = w => (w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를';
+
+// ---------- 아이 이름: 포리와 토끼가 아이를 불러 줌 (이 기기에만 저장) ----------
+// null = 아직 안 물어봄, '' = 건너뜀
+let kid = null;
+try { kid = localStorage.getItem('pori-name'); } catch (e) {}
+const esc = t => t.replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+const hasBatchim = w => { const k = w.charCodeAt(w.length - 1) - 0xAC00; return k >= 0 && k < 11172 && k % 28 > 0; };
+const nm = () => kid ? esc(kid) : '';                                  // 민지
+const nmi = () => kid ? esc(kid) + (hasBatchim(kid) ? '이' : '') : '';  // 지민이 / 하나 (말할 때 부르는 꼴)
+const call = () => kid ? esc(kid) + (hasBatchim(kid) ? '아' : '야') : '친구야';   // 민지야 / 지민아 / 친구야
+let nameNext = null;
+function askName(next) {
+  nameNext = next;
+  overlay(`<div class="paper card" style="width:600px"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${br('안녕! 나는 포리의 토끼 친구야. 네 이름은 뭐야?')}</div></div>
+    <label for="kidname" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">내 이름</label>
+    <input id="kidname" maxlength="8" autocomplete="off" placeholder="이름을 써 줘" value="${kid ? esc(kid) : ''}"
+      onkeydown="if (event.key === 'Enter' && !event.isComposing) setName(this.value)"
+      style="width:100%;box-sizing:border-box;height:60px;border:3px solid #1F3E8C;border-radius:18px;background:#FFFFFF;font:inherit;font-size:22px;font-weight:700;text-align:center;color:#1E2B3C">
+    <div style="display:flex;gap:14px;width:100%;height:76px">
+      <button class="pill" style="width:200px" onclick="setName('')"><div class="bg"></div><div class="in">건너뛰기</div></button>
+      <button class="btn" style="flex:1;font-size:30px" onclick="setName($('kidname').value)"><div class="bg"></div><div class="in">좋아!${arrow('#FFFFFF')}</div></button>
+    </div></div></div>`);
+  setTimeout(() => $('kidname') && $('kidname').focus(), 50);
+}
+function setName(v) {
+  kid = v.replace(/\s+/g, ' ').trim().slice(0, 8);
+  try { localStorage.setItem('pori-name', kid); } catch (e) {}
+  closeOverlay(); (nameNext || go.village)();
+}
+const start = () => kid === null ? askName(go.village) : go.village();
+
+// ---------- 꽃 가게 물건: 포리(g)·토끼(r) 장식 ----------
+// at = 캐릭터 그림(viewBox) 안에서 [가운데 x, 가운데 y, 너비]. svg가 있으면 오린 그림 대신 몸에 맞게 그린 모양을 씀. 같은 slot은 하나만 입음
+const ITEMS = [
+  {id: 'g-ribbon', who: 'g', slot: 'head', name: '노란 리본', price: 3, v: '달아', at: [55, 26, 28]},
+  {id: 'g-hat', who: 'g', slot: 'head', name: '밀짚모자', price: 5, v: '씌워', at: [40, 21, 62]},
+  {id: 'g-scarf', who: 'g', slot: 'neck', name: '분홍 목도리', price: 4, v: '둘러', at: [40, 76, 32]},
+  {id: 'g-bag', who: 'g', slot: 'hand', name: '꽃 가방', price: 6, v: '들려', at: [66, 86, 22]},
+  {id: 'r-ribbon', who: 'r', slot: 'head', name: '분홍 리본', price: 3, v: '달아', at: [20, 21, 18]},
+  {id: 'r-crown', who: 'r', slot: 'head', name: '꽃 화관', price: 5, v: '씌워', at: [19, 22, 24]},
+  {id: 'r-scarf', who: 'r', slot: 'neck', name: '하늘 목도리', price: 4, v: '둘러', svg: '<g filter="url(#crayon)"><path d="M33 31.5 Q29.5 40 21.5 45.8" fill="none" stroke="#6F9FD0" stroke-width="8.4" stroke-linecap="round"/><path d="M33 31.5 Q29.5 40 21.5 45.8" fill="none" stroke="#B9DAF2" stroke-width="5.6" stroke-linecap="round"/><path d="M30.6 34.4 l1.8 1.2 M28.4 38.6 l1.9 1 M25.6 42 l1.6 1.4" stroke="#8DB8E2" stroke-width="1.1" stroke-linecap="round"/><path d="M23.6 44.2 L20.2 55 L26.2 55.4 L27.4 45.4 Z" fill="#B9DAF2" stroke="#6F9FD0" stroke-width="1.6" stroke-linejoin="round"/><path d="M20.9 55.2 v2.2 M22.7 55.3 v2.2 M24.5 55.4 v2.2 M26.1 55.4 v2" stroke="#6F9FD0" stroke-width="1.1" stroke-linecap="round"/><g fill="#FFFFFF" stroke="#6F9FD0" stroke-width=".5"><circle cx="23.6" cy="49.4" r="1.1"/><circle cx="25.2" cy="50.6" r="1.1"/><circle cx="24.6" cy="52.4" r="1.1"/><circle cx="22.6" cy="52.4" r="1.1"/><circle cx="22" cy="50.6" r="1.1"/></g><circle cx="23.6" cy="51" r=".85" fill="#F2C230"/></g>'},
+  {id: 'r-vest', who: 'r', slot: 'body', name: '노란 조끼', price: 6, v: '입혀', svg: '<defs><mask id="rvm"><ellipse cx="33" cy="43" rx="16.4" ry="11.4" fill="#fff"/><circle cx="19" cy="32" r="12.8" fill="#000"/></mask></defs><g filter="url(#crayon)"><g mask="url(#rvm)"><path d="M10 28 H39 Q44.5 43 40.5 58 H10 Z" fill="#F7D97A"/><path d="M39 28 Q44.5 43 40.5 58" fill="none" stroke="#C9961A" stroke-width="2.2"/><path d="M29.5 31 Q27.5 44 30 57" fill="none" stroke="#C9961A" stroke-width="1.5"/><path d="M10 51.5 Q25 55 41 51" fill="none" stroke="#E8BE52" stroke-width="2.4"/></g><circle cx="31.6" cy="38.5" r="1.5" fill="#A8741A"/><circle cx="32" cy="45" r="1.5" fill="#A8741A"/><g fill="#FFFFFF" stroke="#C9961A" stroke-width=".6"><circle cx="36.6" cy="46" r="1.3"/><circle cx="38.6" cy="47.4" r="1.3"/><circle cx="37.8" cy="49.6" r="1.3"/><circle cx="35.4" cy="49.6" r="1.3"/><circle cx="34.6" cy="47.4" r="1.3"/></g><circle cx="36.6" cy="48" r="1" fill="#F2C230"/></g>'}
+];
+const Z = {body: 0, neck: 1, hand: 2, head: 3};
+let shop = {own: [], wear: []};
+try { shop = {...shop, ...JSON.parse(localStorage.getItem('pori-shop-v1') || '{}')}; } catch (e) {}
+const saveShop = () => { try { localStorage.setItem('pori-shop-v1', JSON.stringify(shop)); } catch (e) {} };
+// 씨앗: 처음 깬 단계마다 1개, 산 물건 값만큼 줄어듦
+const seeds = () => Math.max(0, done.size - ITEMS.filter(t => shop.own.includes(t.id)).reduce((n, t) => n + t.price, 0));
+const seedIcon = (s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 C18 8 19 15 12 21 C5 15 6 8 12 3 Z" fill="#C98A4B" stroke="#7A4A22" stroke-width="2"/><path d="M12 7 Q14.5 12 12 17" stroke="#F3D3A6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+function dressed(sym, who, w, h, label) {
+  const vb = who === 'g' ? [80, 112] : [60, 60];
+  const on = ITEMS.filter(t => t.who === who && shop.wear.includes(t.id)).sort((a, b) => Z[a.slot] - Z[b.slot]);
+  if (!on.length) return use(sym, w, h, label);
+  return `<span role="img" aria-label="${label} (${on.map(t => t.name).join(', ')})" style="position:relative;display:inline-block;flex-shrink:0;width:${w}px;height:${h}px;line-height:0">${use(sym, w, h)}${on.map(t => t.svg ? `<svg viewBox="0 0 ${vb[0]} ${vb[1]}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible">${t.svg}</svg>` :
+    `<img src="assets/shop/${t.id}.png" alt="" style="position:absolute;left:${(t.at[0] - t.at[2] / 2) / vb[0] * 100}%;top:${t.at[1] / vb[1] * 100}%;width:${t.at[2] / vb[0] * 100}%;transform:translateY(-50%)">`).join('')}</span>`;
+}
+const pori = (w, h) => dressed('girl', 'g', w, h, '포리');
+const bunny = (w, h) => dressed('rabbit', 'r', w, h, '토끼 친구');
+const idx = id => S.findIndex(s => s.id === id);
+const open = i => i === 0 || done.has(S[i - 1].id);
+const petals = m => S.filter(s => s.mission === m && done.has(s.id)).length;
+const bloomed = () => MS.filter(m => petals(m) === 4).length;
+const curIndex = () => { const i = S.findIndex(s => !done.has(s.id)); return i < 0 ? S.length - 1 : i; };
+const missionOpen = m => open(S.findIndex(s => s.mission === m));
+
+function petalFlower(m, k, size) {
+  const P = [[48,22],[74,48],[48,74],[22,48]], c = M[m];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 96 96" role="img" aria-label="꽃잎 4장 중 ${k}장"><g filter="url(#crayon)">` +
+    P.map(([x,y], i) => i < k ? `<circle cx="${x}" cy="${y}" r="21" fill="${c.petal}" stroke="${c.line}" stroke-width="3"/>`
+                              : `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="#9AAFD2" stroke-width="3" stroke-dasharray="6 6"/>`).join('') +
+    `<circle cx="48" cy="48" r="14" fill="#FFFFFF" stroke="#1F3E8C" stroke-width="3"/><circle cx="48" cy="48" r="8" fill="#F2C230"/></g></svg>`;
+}
+const dots = m => `<span class="dots" role="img" aria-label="꽃잎 4장 중 ${petals(m)}장">${[0,1,2,3].map(i => `<i style="background:${M[m].petal}" class="${i < petals(m) ? '' : 'off'}"></i>`).join('')}</span>`;
+
+function topbar(left) {
+  return `<div class="top">${left}
+  <button class="paper round" style="height:72px" onclick="go.collection()"><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px">
+    ${use('forget', 34)}<span style="font-size:21px;font-weight:700">포리의 꽃 도감</span>
+    <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 12px;font-size:18px;font-weight:700">${bloomed()} / ${N}</span></div></button></div>`;
+}
+const backBtn = (onclick, label) => `<button class="paper round" style="height:72px" onclick="${onclick}" aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
+const show = html => { const t = $('tut'); if (t) t.remove(); $('screen').innerHTML = html; };
+const overlay = html => { closeOverlay(); $('frame').insertAdjacentHTML('beforeend', `<div class="dim" id="dim">${html}</div>`); };
+const closeOverlay = () => { const d = $('dim'); if (d) d.remove(); };
+
+const go = {};
+
+// ---------- 숲 지도 ----------
+// 숲 지도: 포리가 선 곳(MAP_START)에서 출발해 숲을 S자로 지나는 길. 아래 → 오른쪽으로 올라 → 가운데 → 왼쪽으로 올라 → 위
+const MAP_START = [165, 445];
+const SPOTS = {1:[255,440], 2:[430,455], 3:[605,437], 4:[780,453], 5:[985,365], 6:[800,280], 7:[625,265], 8:[450,280], 9:[255,195], 10:[480,115], 11:[790,105]};
+// 점들을 부드럽게 잇는 길 (캣멀-롬 곡선)
+function smoothPath(pts) {
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6}, ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6}, ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+const LOGO = `<div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="padding:0 28px">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#crayon)"><path d="M32 54 V28" stroke="#1D4D27" stroke-width="4" stroke-linecap="round"/><path d="M32 36 C18 36 12 24 16 12 C28 12 36 22 32 36 Z" fill="#4FB35A" stroke="#1D4D27" stroke-width="2.5"/><path d="M32 30 C44 30 52 20 50 8 C38 8 30 18 32 30 Z" fill="#7BD068" stroke="#1D4D27" stroke-width="2.5"/></g></svg>
+  <span class="jua" style="font-size:44px;line-height:1;color:#1F3E8C">포리</span><span style="display:flex;flex-direction:column;line-height:1.15"><span class="jua" style="font-size:16px;letter-spacing:3px;color:#2A7D3A">FORY</span><span style="font-size:18px;font-weight:700;color:#34507A">포리와 함께 걷는 코딩 숲길</span></span></div></div>`;
+go.map = () => {
+  closeOverlay();
+  const cur = S[curIndex()].mission;
+  const d = smoothPath([MAP_START, ...MS.map(m => SPOTS[m])]);
+  const spots = MS.map(m => {
+    const [cx, cy] = SPOTS[m], on = missionOpen(m), isCur = m === cur, size = isCur ? 112 : 96;
+    return `<button class="spot ${on ? '' : 'locked'}" ${on ? `onclick="go.stages(${m})"` : 'disabled'} aria-label="미션 ${pad(m)} ${M[m].title}${on ? '' : ' (잠겨 있어요)'}" style="left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px${on ? '' : ';opacity:1'}">
+      ${isCur ? `<div style="position:absolute;left:-10px;top:-10px;width:${size + 20}px;height:${size + 20}px;box-sizing:border-box;border:5px dashed #F2C230;border-radius:50%;filter:url(#crayon)"></div>` : ''}
+      <img src="assets/${M[m].img}" alt="" style="object-position:${M[m].pos}"><div class="ring" ${on ? '' : 'style="border-color:#9AAFD2;border-style:dashed"'}></div>
+      <div class="n" ${isCur ? 'style="background:#F7D44C"' : ''}>${on ? m : use('lock', 26)}</div></button>
+      <div class="tag" style="left:${cx}px;top:${cy + 60}px;transform:translateX(-50%);${isCur ? 'background:#F7D44C' : ''}">${M[m].name}${dots(m)}</div>`;
+  }).join('');
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn('go.village()', '마을')}${LOGO}</div>`)}
+    <div class="paper" style="flex:1;min-height:0"><div class="bg" style="background:repeating-linear-gradient(35deg,rgba(255,255,255,.22) 0 3px,transparent 3px 11px),#A5D97C"></div>
+    <div class="in" style="overflow:hidden;border-radius:30px">
+      <svg width="1200" height="646" style="position:absolute;left:0;top:0" aria-hidden="true"><g filter="url(#crayon)"><path d="${d}" fill="none" stroke="#B59456" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F8EBC0" stroke-width="24" stroke-linecap="round"/></g></svg>
+      <div style="position:absolute;left:30px;top:18px"><h1 class="jua" style="margin:0;font-size:38px;color:#1F3E8C">숲 지도</h1><div style="font-size:20px;font-weight:700;color:#1E3A24">${call()}, 포리랑 갈 곳을 골라 봐!</div></div>
+      <div style="position:absolute;left:92px;top:358px">${pori(84, 118)}</div>
+      <div style="position:absolute;left:32px;top:420px;transform:scaleX(-1)">${bunny(58, 58)}</div>
+      ${spots}
+      <button class="btn" style="position:absolute;left:960px;top:556px;width:210px;height:56px;font-size:26px" onclick="go.stages(${cur})"><div class="bg"></div><div class="in">모험 시작!${arrow('#FFFFFF')}</div></button>
+    </div></div></div>`);
+};
+
+// ---------- 첫 화면 ----------
+go.home = () => {
+  closeOverlay();
+  // FORY 글씨는 그림(landing.jpg) 안에 그려져 있음
+  show(`<div style="position:relative;height:100%;overflow:hidden">
+    <img src="assets/landing.jpg" alt="꽃이 가득한 숲길에 노란 원피스를 입은 포리와 토끼가 서 있어요" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0">포리 FORY</h1>
+    <div style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="position:relative;padding:12px 40px;background:#E8C48A;border:4px solid #8A5A30;border-radius:20px;box-shadow:0 6px 0 rgba(94,59,16,.3)">
+        <span class="jua" style="font-size:34px;color:#5E3B10">포리와 함께 걷는 코딩 숲길</span></div>
+      <div class="jua" style="font-size:26px;color:#1E3A24;text-align:center;line-height:1.35;margin-top:4px;text-shadow:0 0 8px #FFFDF4,0 0 4px #FFFDF4">작은 명령이 모여,<br>커다란 꽃을 피워요!</div>
+    </div>
+    <button class="btn" style="position:absolute;left:490px;top:500px;width:300px;height:86px;font-size:38px" onclick="start()"><div class="bg"></div><div class="in">${use('daisy', 44)}모험 시작!${arrow('#FFFFFF', 30)}</div></button>
+  </div>`);
+};
+
+// ---------- 포리의 마을 ----------
+// 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
+const PLACES = [
+  [184, 94, 255, 225, '포리의 집', 'go.house()'],
+  [711, 196, 157, 127, '꽃 도감 게시판', 'go.collection()'],
+  [984, 225, 229, 200, '꽃 가게', 'go.shop()'],
+  [580, 344, 153, 102, '반짝 분수', `go.say('분수 물이 반짝반짝! 오늘도 포리랑 힘내자!')`],
+  [984, 468, 246, 136, '숲으로 가는 다리', 'go.map()']
+];
+go.village = () => {
+  closeOverlay();
+  const spots = PLACES.map(([l, tp, w, h, name, act], k) => `<button class="place" onclick="${act}" aria-label="${name}" style="left:${l}px;top:${tp}px;width:${w}px;height:${h}px">
+      <span class="plabel ${k === 4 ? 'go' : ''}">${name}${k === 4 ? arrow('#FFFFFF', 22) : ''}</span></button>`).join('');
+  show(`<div style="position:relative;height:100%;overflow:hidden">
+    <img src="assets/village.jpg" alt="포리의 마을: 집, 분수, 게시판, 꽃 가게, 숲으로 가는 다리" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;left:40px;right:40px;top:24px">${topbar(backBtn('go.home()', '처음 화면'))}</div>
+    ${spots}
+    <div class="paper" style="position:absolute;left:40px;top:640px;width:420px"><div class="bg" style="border-radius:24px"></div><div class="in row" style="gap:12px;padding:12px 16px">${bunny(56, 56)}
+      <div style="font-size:20px;font-weight:700;line-height:1.35">${br(`${call()}, 여기는 포리의 마을이야. 다리를 건너면 꽃이 피는 숲이야!`)}</div></div></div>
+  </div>`);
+};
+// ---------- 꽃 가게 ----------
+go.shop = say => {
+  closeOverlay();
+  const n = seeds();
+  const card = t => {
+    const own = shop.own.includes(t.id), wear = shop.wear.includes(t.id), can = n >= t.price;
+    const b = own ? `<button class="${wear ? 'pill' : 'btn'}" onclick="shopTap('${t.id}')"><div class="bg"></div><div class="in">${wear ? '벗기' : '입히기'}</div></button>`
+      : `<button class="pill" ${can ? '' : 'disabled'} onclick="shopTap('${t.id}')" aria-label="${t.name}, 씨앗 ${t.price}개로 사기"><div class="bg"></div><div class="in">${seedIcon(20)}${t.price}개로 사기</div></button>`;
+    return `<div class="item ${wear ? 'on' : ''}"><div class="pic"><img src="assets/shop/${t.id}.png" alt=""></div><div class="nm">${t.name}</div>${b}</div>`;
+  };
+  const group = (who, title) => `<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><div><span class="shopchip">${title}</span></div>
+    <div style="display:flex;gap:4px">${ITEMS.filter(t => t.who === who).map(card).join('')}</div></div>`;
+  const text = say || (n ? `${call()}, 마음에 드는 걸 골라 봐!` + ' 씨앗은 단계를 처음 깰 때마다 하나씩 생겨.' : '씨앗은 단계를 처음 깰 때마다 하나씩 생겨. 숲에 가서 모아 오자!');
+  show(`<div class="scr">
+    <div class="top">${backBtn('go.village()', '마을')}
+      <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px" role="status">${seedIcon(30)}<span style="font-size:21px;font-weight:700">남은 씨앗</span>
+        <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 14px;font-size:20px;font-weight:700">${n}개</span></div></div></div>
+    <div class="paper" style="height:300px;flex-shrink:0"><div class="bg"></div><div class="in" style="overflow:hidden;border-radius:30px">
+      <img src="assets/shop.jpg" alt="숲속 꽃 가게: 파란 줄무늬 지붕 아래 나무 진열대" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%">
+      <h1 class="jua" style="position:absolute;left:28px;top:14px;margin:0;font-size:38px;color:#1F3E8C;text-shadow:0 0 6px #FFFDF4,0 0 3px #FFFDF4">꽃 가게</h1>
+      <div style="position:absolute;left:270px;bottom:8px">${pori(118, 165)}</div>
+      <div style="position:absolute;left:392px;bottom:10px">${bunny(86, 86)}</div>
+      <div class="paper" style="position:absolute;right:24px;bottom:18px;width:380px"><div class="bg" style="border-radius:22px"></div><div class="in" style="padding:12px 18px;font-size:19px;font-weight:700;line-height:1.4;word-break:keep-all" aria-live="polite">${text}</div></div>
+    </div></div>
+    <div class="paper" style="flex:1;min-height:0"><div class="bg"></div><div class="in" style="display:flex;gap:18px;padding:16px 20px">
+      ${group('g', '포리 꾸미기')}<div style="width:0;border-left:3px dashed #B8C6DE;margin:8px 0"></div>${group('r', '토끼 꾸미기')}
+    </div></div></div>`);
+};
+function shopTap(id) {
+  const t = ITEMS.find(x => x.id === id), who = t.who === 'g' ? '포리' : '토끼';
+  if (!shop.own.includes(id)) {
+    if (seeds() < t.price) return;
+    shop.own.push(id);
+  } else if (shop.wear.includes(id)) {
+    shop.wear = shop.wear.filter(x => x !== id); saveShop();
+    return go.shop(`${t.name}${eul(t.name)} 벗었어.`);
+  }
+  // 같은 자리(머리 등)에 있던 것은 벗고 새것을 입힘
+  shop.wear = shop.wear.filter(x => { const o = ITEMS.find(i => i.id === x); return !(o.who === t.who && o.slot === t.slot); }).concat(id);
+  saveShop();
+  go.shop(`${who}에게 ${t.name}${eul(t.name)} ${t.v} 줬어! 정말 잘 어울려.`);
+}
+go.say = text => overlay(`<div class="paper card" style="width:560px"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${br(text)}</div></div>
+    <button class="btn" style="width:100%;height:72px;font-size:28px" onclick="closeOverlay()"><div class="bg"></div><div class="in">알았어!</div></button></div></div>`);
+go.house = () => {
+  const b = bloomed(), cur = S[curIndex()].mission;
+  overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="jua" style="font-size:40px;color:#1F3E8C">포리의 집</div>
+    <div class="row" style="gap:20px">${pori(90, 126)}<div class="say" style="text-align:left">${kid ? `<span class="ln">${call()}, 어서 와!</span>` : ''}${b ? `꽃을 ${b}송이 피웠어!<br>` : ''}${br(b === N ? '숲의 꽃을 모두 피웠어. 정말 대단해!' : `다음은 ${M[cur].name} 꽃밭이야.`)}</div></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">${MS.map(m => petals(m) === 4 ? use(M[m].flower, 44, 44, M[m].name) : `<span style="width:44px;height:44px;box-sizing:border-box;border:3px dashed #9AAFD2;border-radius:50%"></span>`).join('')}</div>
+    <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" onclick="askName(go.house)">${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
+    <div style="display:flex;gap:14px;width:100%;height:76px">
+      <button class="pill" style="width:200px" onclick="closeOverlay()"><div class="bg"></div><div class="in">닫기</div></button>
+      <button class="btn" style="flex:1;font-size:28px" onclick="go.stages(${cur})"><div class="bg"></div><div class="in">이어서 모험하기${arrow('#FFFFFF')}</div></button>
+    </div></div></div>`);
+};
+
+// ---------- 단계 고르기 ----------
+go.stages = m => {
+  closeOverlay();
+  const c = M[m], k = petals(m), list = S.filter(s => s.mission === m);
+  const cards = list.map(s => {
+    const i = idx(s.id), d = done.has(s.id), o = open(i);
+    const state = d ? '' : o ? 'cur' : 'lock';
+    const no = d ? 'background:#E3F3DF;border:4px solid #2A7D3A;color:#1D4D27' : o ? 'background:#F7D44C;border:4px solid #1F3E8C' : 'background:#EDEADD;border:4px dashed #9AAFD2;color:#6C80A8';
+    const right = d ? `${use('tick', 30, 30, '꽃잎을 얻었어요')}<button class="ghost" onclick="go.play(${i})">다시 하기</button>`
+      : o ? `<button class="btn" style="width:192px;height:60px;font-size:24px" onclick="go.play(${i})"><div class="bg"></div><div class="in">지금 도전!${arrow('#FFFFFF', 24)}</div></button>`
+      : `${use('lock', 30, 30, '아직 잠겨 있어요')}<div class="ghost" style="border-style:dashed;border-color:#9AAFD2;color:#4A5C7A;cursor:default;background:none">${S[i - 1].id} 다음에 열려</div>`;
+    return `<div class="stage ${state}"><div class="bg"></div><div class="in"><div class="no" style="${no}">${s.id}</div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div class="jua" style="font-size:26px;color:${o ? '#1F3E8C' : '#6C80A8'}">${s.name}</div>
+      <div style="font-size:19px;font-weight:500;word-break:keep-all;${o ? '' : 'color:#4A5C7A'}">${K[s.id][0]}${s.blockLimit ? ` · 블록 ${s.blockLimit}개까지` : ''}</div></div>
+      <div class="row" style="margin-left:auto;gap:12px;flex-shrink:0">${right}</div></div></div>`;
+  }).join('');
+  show(`<div class="scr">${topbar(backBtn('go.map()', '숲 지도'))}
+    <div style="display:flex;gap:28px;flex:1;min-height:0">
+      <div class="paper" style="width:380px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:14px;padding:18px">
+        <div style="flex:1;min-height:180px;display:flex"><img src="assets/${c.img}" alt="${c.name} 꽃밭" style="width:100%;height:100%;object-fit:cover;object-position:${c.pos};border-radius:20px"></div>
+        <div><div style="font-size:18px;font-weight:700;color:#34507A">미션 ${pad(m)} · ${c.season}</div><div class="jua" style="font-size:30px;line-height:1.1;color:${c.color}">${c.title}</div></div>
+        <div class="row" style="gap:16px;background:#EAF2FF;border-radius:22px;padding:12px 16px">${petalFlower(m, k, 76)}
+          <div><div style="font-size:18px;font-weight:700;color:#34507A">꽃잎 ${k} / 4</div><div style="font-size:20px;font-weight:700;line-height:1.35;word-break:keep-all">${k === 4 ? `${c.name} 꽃이 활짝 폈어!` : k === 0 ? `네 단계를 모두 끝내면<br>${c.name} 꽃이 활짝 펴!` : `${4 - k}단계만 더 하면<br>${c.name} 꽃이 활짝 펴!`}</div></div></div>
+        <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 14px">${bunny(56, 56)}<div style="font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all">${br(c.say)}</div></div>
+      </div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:34px;color:#1F3E8C">단계 고르기</div><div style="font-size:19px;font-weight:700;color:#34507A">단계를 처음 끝낼 때마다 꽃잎 한 장과 씨앗 하나를 받아!</div></div>
+        ${cards}
+      </div></div></div>`);
+};
+
+// ---------- 코딩 놀이터 (단계 수행) ----------
+let st, si, prog, running = false, pos;
+const count = () => prog.reduce((n, b) => n + 1 + (b.body ? b.body.length : 0), 0);
+const openRep = () => { const l = prog[prog.length - 1]; return l && l.c === 'REP' && l.open ? l : null; };
+
+go.play = i => {
+  closeOverlay();
+  si = i; st = S[i]; prog = []; running = false; hintLv = 0; sel = null;
+  tut = TUT[st.id] && !done.has(st.id) && !tutOff ? {steps: TUT[st.id], k: 0} : null;
+  const c = M[st.mission];
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn(`go.stages(${st.mission})`, '단계 고르기')}
+      <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="gap:12px;padding:0 28px"><span style="font-size:20px;font-weight:700;color:#34507A">미션 ${pad(st.mission)} · ${st.id}</span><span class="jua" style="font-size:32px;color:#1F3E8C">${st.name}</span></div></div></div>`)}
+    <div style="display:flex;gap:28px;flex:1;min-height:0">
+      <div class="paper" style="width:516px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+        <div class="row" style="width:458px;gap:10px;align-items:stretch">
+          <div class="paper" style="flex:1;min-height:52px"><div class="bg" id="bannerbg" style="border-radius:22px;background:${st.newBlock ? '#EFE9FA' : '#FBE9A6'};border-width:3px;box-shadow:none"></div><div class="in row" id="banner" style="padding:6px 16px;font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all">${st.newBlock ? `${st.newBlock} 블록이 새로 나왔어!` : c.goal}</div></div>
+          <button class="pill" id="hintbtn" style="width:112px;flex-shrink:0" onclick="hint()"><div class="bg" style="border-radius:22px"></div><div class="in" style="font-size:19px">${use('rabbit', 30, 30)}힌트</div></button>
+        </div>
+        ${board()}
+      </div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-width:0" id="side"></div>
+    </div></div>`);
+  resetGirl();
+  side();
+};
+
+function board() {
+  const N = st.grid, cs = 450 / N, c = M[st.mission];
+  const cell = (x, y, inner, extra = '') => `<div style="position:absolute;left:${x * cs}px;top:${y * cs}px;width:${cs}px;height:${cs}px;${extra}">${inner}</div>`;
+  let h = '';
+  // 잔디 바탕과 체크무늬 칸을 크레용으로 칠한 것처럼(틈새로 종이가 비침)
+  h += `<div style="position:absolute;inset:0;background:${c.board[0]};filter:url(#crayon)"></div><div style="position:absolute;inset:0;filter:url(#crayon)">`;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x + y) % 2) h += cell(x, y, '', `background:${c.board[1]}`);
+  h += '</div>';
+  h += st.trees.map(([x, y]) => cell(x, y, use('tree', cs * .8, cs * .8, '나무'), 'display:flex;align-items:center;justify-content:center')).join('');
+  const [gx, gy] = st.goal;
+  h += cell(gx, gy, `<div style="position:absolute;inset:4px;border:5px solid #F2C230;border-radius:18px;filter:url(#crayon)"></div>
+    <div id="goalf" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${use(c.flower, cs * .72, cs * .72, `${c.name} (도착할 곳)`)}</div>
+    <div style="position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#F2C230;border:3px solid #1F3E8C;border-radius:999px;padding:0 9px;font-size:14px;font-weight:700;white-space:nowrap">도착</div>`);
+  h += `<div id="me" style="width:${cs}px;height:${cs}px">${pori(cs * .7, cs * .98)}<div class="dir" id="dir">${arrow('#1F3E8C', 18).replace('M6 14 H21 M14 7 L21 14 L14 21', 'M14 22 V6 M7 13 L14 6 L21 13')}</div></div>`;
+  return `<div class="board" style="background:#FFFDF4">${h}<div class="boardline"></div></div>`;
+}
+function placeGirl() {
+  const cs = 450 / st.grid, g = $('me');
+  g.style.left = pos.x * cs + 'px'; g.style.top = pos.y * cs + 'px';
+  Object.assign(g.firstElementChild.style, {position: 'absolute', left: cs * .15 + 'px', top: cs * .01 + 'px'});
+  $('dir').style.transform = `rotate(${pos.turn * 90}deg)`;
+}
+function resetGirl() { pos = {x: st.start[0], y: st.start[1], dir: st.dir, turn: st.dir}; placeGirl(); }
+
+// ---------- 튜토리얼: 처음 하는 단계에서 다음에 누를 곳을 반짝이며 알려 줌 ----------
+const TUT = {
+  '1-1': [
+    {at: '.blk[data-c="F"]', say: '포리를 걷게 하려면 초록색 앞으로 블록을 눌러 봐!', done: () => count() >= 1},
+    {at: '.blk[data-c="F"]', say: '꽃까지 세 칸이야. 두 번 더 눌러 봐!', done: () => count() >= 3},
+    {at: '#runbtn', say: '이제 걷기 시작!을 눌러 봐!', done: () => running}
+  ],
+  '5-2': [
+    {at: '.blk[data-c="REP"]', say: '새로 나온 반복 블록을 눌러 봐!', done: () => prog.some(b => b.c === 'REP')},
+    {at: '.blk[data-c="F"]', say: '앞으로를 눌러서 반복 안에 넣어 봐!', done: () => prog.some(b => b.c === 'REP' && b.body.length)},
+    {at: '.step[aria-label="반복 횟수 늘리기"]', say: '+ 버튼을 눌러서 4번으로 만들어 봐!', done: () => prog.some(b => b.c === 'REP' && b.n >= 4)},
+    {at: '#runbtn', say: '이제 걷기 시작!을 눌러 봐!', done: () => running}
+  ]
+};
+let tut = null, tutOff = false;
+function tutTick() {
+  const old = $('tut'); if (old) old.remove();
+  if (!tut) return;
+  while (tut.k < tut.steps.length && tut.steps[tut.k].done()) tut.k++;
+  if (tut.k >= tut.steps.length) { tut = null; return; }
+  if (running) return;
+  const t = tut.steps[tut.k], el = document.querySelector(t.at);
+  if (!el) return;
+  const f = $('frame').getBoundingClientRect(), k = f.width / 1280, r = el.getBoundingClientRect();
+  const x = (r.left - f.left) / k, y = (r.top - f.top) / k, w = r.width / k, h = r.height / k;
+  const above = y > 200, cx = x + w / 2;
+  $('frame').insertAdjacentHTML('beforeend', `<div id="tut">
+    <div class="ring" style="left:${x - 10}px;top:${y - 10}px;width:${w + 20}px;height:${h + 20}px"></div>
+    <div class="tri" style="left:${cx - 16}px;top:${above ? y - 34 : y + h + 16}px;${above ? 'border-top:20px solid #6B4C9A' : 'border-bottom:20px solid #6B4C9A'}"></div>
+    <div class="tip" id="tiptext" style="top:${above ? y - 104 : y + h + 38}px;left:0">${use('rabbit', 44, 44)}${t.say}<button onclick="tutOff=true;tut=null;tutTick()">건너뛰기</button></div>
+  </div>`);
+  const tip = $('tiptext'), tw = tip.offsetWidth;
+  tip.style.left = Math.max(16, Math.min(1264 - tw, cx - tw / 2)) + 'px';
+}
+
+// ---------- 토끼 힌트 ----------
+let hintLv = 0;
+// 꽃까지 가는 가장 짧은 명령 줄 (이 단계에서 쓸 수 있는 돌기만 씀)
+function solve() {
+  const k = (x, y, d) => x + ',' + y + ',' + d, q = [[st.start[0], st.start[1], st.dir, []]], seen = new Set([k(st.start[0], st.start[1], st.dir)]);
+  while (q.length) {
+    const [x, y, d, p] = q.shift();
+    for (const c of ['F', 'L', 'R'].filter(c => st.blocks.includes(c))) {
+      const n = step({x, y, dir: d, turn: 0}, c);
+      if (n.r === 'out' || n.r === 'tree') continue;
+      if (n.r === 'goal') return [...p, c];
+      if (!seen.has(k(n.x, n.y, n.dir))) { seen.add(k(n.x, n.y, n.dir)); q.push([n.x, n.y, n.dir, [...p, c]]); }
+    }
+  }
+  return [];
+}
+function hint() {
+  if (running) return;
+  hintLv = Math.min(3, hintLv + 1);
+  const path = solve();
+  let text;
+  if (hintLv === 1) text = K[st.id][1];
+  else if (hintLv === 2) {
+    let n = 0; while (path[n] === 'F') n++;
+    text = n ? `처음에는 포리를 앞으로 ${n}칸 보내 봐!` : `처음에는 ${B[path[0]].label}부터 넣어 봐!`;
+    if (st.blocks.includes('REP')) text += ' 같은 게 또 나오면 반복으로 묶어 봐!';
+  } else { text = '포리가 갈 발자국을 그려 놨어. 이대로 블록을 쌓아 봐!'; showTrail(path); }
+  $('banner').innerHTML = `<div><span style="color:#6B4C9A">토끼 힌트 ${hintLv}</span><br>${br(text)}</div>`;
+  $('bannerbg').style.background = '#EFE9FA';
+  $('banner').animate([{transform: 'scale(.94)'}, {transform: 'scale(1.03)'}, {transform: 'none'}], {duration: 400});
+  if (hintLv === 3) $('hintbtn').disabled = true;
+}
+function showTrail(path) {
+  hideTrail();
+  const cs = 450 / st.grid; let p = {x: st.start[0], y: st.start[1], dir: st.dir, turn: 0}, h = '', n = 0;
+  for (const c of path) {
+    p = step(p, c);
+    if (c === 'F') h += `<div style="position:absolute;left:${p.x * cs + cs * .3}px;top:${p.y * cs + cs * .3}px;width:${cs * .4}px;height:${cs * .4}px;border-radius:50%;background:rgba(255,253,244,.85);border:3px dashed #6B4C9A;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:${Math.round(cs * .18)}px;font-weight:700;color:#4A3270;animation:pop .4s ${n++ * .12}s both">${n}</div>`;
+  }
+  $('me').insertAdjacentHTML('beforebegin', `<div id="trail" style="position:absolute;inset:0;pointer-events:none">${h}</div>`);
+}
+function hideTrail() { const t = $('trail'); if (t) t.remove(); }
+
+function chip(c, n, id, i, j) {
+  const on = sel && sel.i === i && sel.j === j;
+  return `<button class="chip ${on ? 'sel' : ''}" id="${id}" onclick="pick(${i}${j === undefined ? '' : ',' + j})" ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><div class="bg"></div><div class="in"><span class="num">${n}</span>${icon(c, '#1F3E8C', 24)}${B[c].label}</div></button>`;
+}
+function progHTML() {
+  if (!prog.length) return `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;height:100px;border:3px dashed #7C93C4;border-radius:16px;font-size:20px;font-weight:700;color:#34507A">위에 있는 블록을 눌러서 여기에 쌓아 봐!</div>`;
+  let n = 0;
+  return prog.map((b, i) => {
+    n++;
+    if (b.c !== 'REP') return chip(b.c, n, 'b' + i, i);
+    const num = n;
+    const inner = b.body.map((x, j) => { n++; return chip(x.c, n, `b${i}-${j}`, i, j); }).join('');
+    const on = sel && sel.i === i && sel.j === undefined;
+    return `<div class="loop ${on ? 'sel' : ''}" id="b${i}"><div class="bg"></div><div class="in">
+      <div class="row" style="gap:10px"><button class="rephead" onclick="pick(${i})" ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><span class="num" style="border-color:#6B4C9A">${num}</span>${icon('REP', '#4A3270', 24)}<span style="font-size:21px;font-weight:700;color:#4A3270">반복</span></button>
+        <span class="rdots" id="b${i}-dots" role="img" aria-label="${b.n}번 되풀이">${'<i></i>'.repeat(b.n)}</span><span class="rit" id="b${i}-it" aria-live="polite"></span>
+        <div class="row" style="margin-left:auto;gap:8px"><button class="step" onclick="rep(${i},-1)" aria-label="반복 횟수 줄이기" ${running ? 'disabled' : ''}>−</button>
+        <span class="jua" style="font-size:28px;color:#4A3270;min-width:54px;text-align:center">${b.n}번</span>
+        <button class="step" onclick="rep(${i},1)" aria-label="반복 횟수 늘리기" ${running ? 'disabled' : ''}>+</button></div></div>
+      <div style="display:flex;gap:10px;padding-left:6px"><div style="width:8px;border-radius:999px;background:#7B5EA7;flex-shrink:0"></div>
+        <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${inner || `<div style="grid-column:1/-1;height:44px;display:flex;align-items:center;justify-content:center;border:3px dashed #7B5EA7;border-radius:14px;font-size:18px;font-weight:700;color:#4A3270">반복할 블록을 눌러서 넣어 봐</div>`}</div></div>
+      ${b.open && !running ? `<button class="pill" style="height:46px;align-self:flex-end;padding:0 18px" onclick="closeRep()"><div class="bg" style="border-color:#6B4C9A"></div><div class="in" style="font-size:19px;color:#4A3270">다 넣었어!</div></button>` : ''}
+    </div></div>`;
+  }).join('');
+}
+function side() {
+  const lim = st.blockLimit, full = lim && count() >= lim, r = openRep();
+  const blocks = st.blocks.map(c => {
+    const dis = running || full || (c === 'REP' && (r || (sel && (sel.j !== undefined || prog[sel.i].c === 'REP'))));
+    return `<button class="blk" data-c="${c}" style="color:${B[c].fg}" onclick="add('${c}')" ${dis ? 'disabled' : ''}><div class="bg" style="background:${B[c].bg};border-color:${B[c].bd}"></div><div class="in">${icon(c, B[c].fg, 34)}${B[c].label}</div>
+      ${c === 'REP' && st.newBlock === '반복' ? `<div style="position:absolute;right:-4px;top:-8px;background:#F7D44C;border:3px solid #1F3E8C;border-radius:999px;padding:1px 10px;font-size:15px;color:#1E2B3C">새 블록</div>` : ''}</button>`;
+  }).join('');
+  const msg = running ? '포리가 걸어가는 중!' : sel ? (sel.j === undefined && prog[sel.i].c === 'REP' ? '새 블록을 누르면 이 반복 안에 들어가' : '새 블록을 누르면 고른 블록 바로 뒤에 들어가') : r ? '이제 누르는 블록은 반복 안에 쏙!' : lim ? `블록 ${count()} / ${lim}개${full ? ' · 꽉 찼어!' : ''}` : prog.length > 1 ? '쌓은 블록을 누르면 고칠 수 있어' : '포리는 위에서부터 차례차례 걸어가';
+  $('side').innerHTML = `
+    <div class="paper" style="height:178px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:8px;padding:14px 20px">
+      <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:26px;color:#1F3E8C">명령 블록</div>${lim ? `<div style="font-size:18px;font-weight:700;color:#8E2F1C">블록은 ${lim}개까지만 쓸 수 있어!</div>` : ''}</div>
+      <div style="display:flex;gap:10px">${blocks}</div></div></div>
+    <div class="paper" style="flex:1;min-height:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:8px;padding:14px 20px;min-height:0">
+      <div class="row" style="align-items:baseline;justify-content:space-between"><div class="jua" style="font-size:26px;color:#1F3E8C">포리에게 줄 명령</div><div style="font-size:18px;font-weight:700;color:${full ? '#8E2F1C' : '#34507A'}">${msg}</div></div>
+      ${sel && !running ? editBar() : ''}
+      <div id="prog" style="flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;padding:2px 2px 6px">${progHTML()}</div>
+    </div></div>
+    <div style="display:flex;gap:12px;height:80px;flex-shrink:0">
+      <button class="pill" style="width:152px" onclick="undo()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>되돌리기</div></button>
+      <button class="pill" style="width:152px" onclick="clearProg()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13 a8 8 0 1 1 -3 -6.2 M21 4 V9 H16" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 하기</div></button>
+      <button class="btn" id="runbtn" style="flex:1;font-size:32px" onclick="run()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5 L24 15 L9 25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>걷기 시작!</div></button>
+    </div>`;
+  const p = $('prog');
+  if (sel) { const e = $(selId()); if (e) e.scrollIntoView({block: 'nearest'}); } else p.scrollTop = p.scrollHeight;
+  tutTick();
+}
+
+// ---------- 쌓은 블록 고치기: 눌러서 고르고, 먼저/나중에 옮기거나 빼기 ----------
+let sel = null; // {i} 맨 바깥 블록, {i, j} 반복 안 블록
+const selList = () => sel.j === undefined ? prog : prog[sel.i].body;
+const selIdx = () => sel.j === undefined ? sel.i : sel.j;
+const selId = () => sel.j === undefined ? 'b' + sel.i : `b${sel.i}-${sel.j}`;
+const setIdx = k => { if (sel.j === undefined) sel.i = k; else sel.j = k; };
+const closeAll = () => prog.forEach(b => { b.open = false; });
+function pick(i, j) {
+  if (running) return;
+  sel = sel && sel.i === i && sel.j === j ? null : {i, j};
+  side();
+}
+function editBar() {
+  const k = selIdx(), n = selList().length;
+  const arrowL = '<svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M16 5 L8 13 L16 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const arrowR = '<svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M10 5 L18 13 L10 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `<div class="edit">
+    <button class="pill" onclick="move(-1)" ${k === 0 ? 'disabled' : ''}><div class="bg"></div><div class="in">${arrowL}먼저 하기</div></button>
+    <button class="pill" onclick="move(1)" ${k === n - 1 ? 'disabled' : ''}><div class="bg"></div><div class="in">나중에 하기${arrowR}</div></button>
+    <button class="pill" onclick="del()"><div class="bg" style="background:#FAD9CF;border-color:#A8321E"></div><div class="in" style="color:#8E2F1C">빼기</div></button>
+    <button class="pill" style="margin-left:auto" onclick="pick(sel.i, sel.j)"><div class="bg"></div><div class="in">다 고쳤어</div></button>
+  </div>`;
+}
+function move(d) {
+  const L = selList(), k = selIdx(), t = k + d;
+  if (t < 0 || t >= L.length) return;
+  [L[k], L[t]] = [L[t], L[k]];
+  setIdx(t); closeAll(); side();
+  $(selId()).classList.add('new');
+}
+function del() {
+  const L = selList(), k = selIdx();
+  L.splice(k, 1);
+  sel = null; closeAll(); side();
+}
+function add(c) {
+  if (running || (st.blockLimit && count() >= st.blockLimit)) return;
+  const r = openRep();
+  let id;
+  if (sel) {
+    const target = sel.j === undefined ? prog[sel.i] : null;
+    if (target && target.c === 'REP') { if (c === 'REP') return; target.body.push({c}); id = `b${sel.i}-${target.body.length - 1}`; }
+    else {
+      if (c === 'REP' && sel.j !== undefined) return; // 반복 안에 반복은 안 넣음
+      const L = selList(), k = selIdx() + 1;
+      L.splice(k, 0, c === 'REP' ? {c, n: 2, body: [], open: false} : {c});
+      setIdx(k); id = selId();
+    }
+  }
+  else if (r) { if (c === 'REP') return; r.body.push({c}); id = `b${prog.length - 1}-${r.body.length - 1}`; }
+  else { prog.push(c === 'REP' ? {c, n: 2, body: [], open: true} : {c}); id = 'b' + (prog.length - 1); }
+  const before = plannedDir(id);
+  side();
+  $(id).classList.add('new');
+  const btn = document.querySelector(`.blk[data-c="${c}"]`); if (btn) { btn.classList.remove('press'); void btn.offsetWidth; btn.classList.add('press'); }
+  preview(c, before);
+}
+// 지금까지 쌓은 명령대로라면 마지막에 보고 있을 방향
+// (ref 를 주면 그 블록 바로 전까지)
+function plannedDir(ref) {
+  let d = st.dir;
+  for (const x of expand()) { if (x.ref === ref) break; d = x.c === 'L' ? (d + 3) % 4 : x.c === 'R' ? (d + 1) % 4 : d; }
+  return d;
+}
+function preview(c, d) {
+  const me = $('me'), cs = 450 / st.grid;
+  if (c === 'F') {
+    const [dx, dy] = DIR[d];
+    me.animate([{translate: '0 0'}, {translate: `${dx * cs * .28}px ${dy * cs * .28}px`, offset: .45}, {translate: '0 0'}], {duration: 520, easing: 'ease-out'});
+    replay(me, 'hop');
+  } else if (c === 'L' || c === 'R') {
+    const turn = pos.turn + ((d + (c === 'L' ? 3 : 1) - pos.dir + 4) % 4 === 3 ? -1 : (d + (c === 'L' ? 3 : 1) - pos.dir + 4) % 4);
+    const badge = $('dir');
+    badge.style.transform = `rotate(${turn * 90}deg) scale(1.3)`;
+    replay(me, 'turn');
+    clearTimeout(preview.t); preview.t = setTimeout(() => { badge.style.transform = `rotate(${pos.turn * 90}deg)`; }, 800);
+  }
+}
+const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+function rep(i, d) { const b = prog[i]; b.n = Math.min(9, Math.max(2, b.n + d)); side(); }
+function closeRep() { const r = openRep(); if (r) r.open = false; side(); }
+function undo() {
+  const l = prog[prog.length - 1];
+  if (!l) return;
+  if (l.c === 'REP' && l.body.length) { l.body.pop(); l.open = true; } else prog.pop();
+  sel = null; side();
+}
+function clearProg() { prog = []; sel = null; side(); }
+
+// 반복은 펼쳐서 한 줄로 만든 뒤 차례대로 실행
+function expand() {
+  const out = [];
+  prog.forEach((b, i) => {
+    if (b.c !== 'REP') return out.push({c: b.c, ref: 'b' + i});
+    for (let k = 0; k < b.n; k++) b.body.forEach((x, j) => out.push({c: x.c, ref: `b${i}-${j}`, loop: 'b' + i, it: k + 1}));
+  });
+  return out;
+}
+// 한 걸음 계산. 결과: 'ok' | 'out' | 'tree' | 'goal'
+function step(p, c) {
+  if (c === 'L') return {...p, dir: (p.dir + 3) % 4, turn: p.turn - 1, r: 'ok'};
+  if (c === 'R') return {...p, dir: (p.dir + 1) % 4, turn: p.turn + 1, r: 'ok'};
+  const x = p.x + DIR[p.dir][0], y = p.y + DIR[p.dir][1];
+  if (x < 0 || y < 0 || x >= st.grid || y >= st.grid) return {...p, r: 'out'};
+  if (st.trees.some(([a, b]) => a === x && b === y)) return {...p, r: 'tree'};
+  return {...p, x, y, r: x === st.goal[0] && y === st.goal[1] ? 'goal' : 'ok'};
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function run() {
+  if (running || !prog.length) return;
+  const r = openRep(); if (r) r.open = false;
+  running = true; sel = null; resetGirl(); side();
+  await wait(400);
+  const list = expand();
+  let n = 0, lastLoop = null;
+  for (const cmd of list) {
+    n++;
+    if (lastLoop && lastLoop !== cmd.loop) markLoop(lastLoop, Infinity);
+    if (cmd.loop) markLoop(cmd.loop, cmd.it);
+    lastLoop = cmd.loop;
+    document.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+    $(cmd.ref).classList.add('now'); if (cmd.loop) $(cmd.loop).classList.add('now');
+    $(cmd.ref).scrollIntoView({block: 'nearest'});
+    const next = step(pos, cmd.c);
+    if (next.r === 'out' || next.r === 'tree') {
+      const [dx, dy] = DIR[pos.dir], cs = 450 / st.grid;
+      $('me').animate([{translate: '0 0'}, {translate: `${dx * cs * .35}px ${dy * cs * .35}px`, offset: .35}, {translate: `${-dx * 6}px ${-dy * 6}px`, offset: .6}, {translate: '0 0'}], {duration: 620, easing: 'ease-out'});
+      await wait(800); return fail(next.r, cmd.ref);
+    }
+    pos = next; placeGirl(); replay($('me'), cmd.c === 'F' ? 'hop' : 'turn');
+    await wait(650);
+    if (next.r === 'goal') { celebrate(); await wait(1350); return win(); }
+  }
+  if (lastLoop) markLoop(lastLoop, Infinity);
+  fail('short');
+}
+// 반복 블록의 동그라미: 지난 번은 연하게, 지금 번은 진하게. it = Infinity 면 다 끝남
+function markLoop(id, it) {
+  const dots = $(id + '-dots'), label = $(id + '-it');
+  if (!dots) return;
+  [...dots.children].forEach((d, k) => d.className = k < it - 1 ? 'on' : k === it - 1 ? 'cur' : '');
+  label.textContent = it === Infinity ? '다 했어!' : `${it}번째`;
+}
+function fail(reason, ref) {
+  running = false;
+  const num = ref ? $(ref).querySelector('.num').textContent : '';
+  const T = {
+    out:   ['어이쿠, 여기서부터는 숲 끝이야!', `${num}번 블록에서 길이 없었어.`, '지금 포리는 어느 쪽을 보고 있을까? 돌기 블록이 필요할지도 몰라.'],
+    tree:  ['쿵! 포리가 나무에 막혔어.', `${num}번 블록에서 멈췄어.`, '나무가 없는 쪽으로 빙 돌아가 볼까?'],
+    short: ['포리가 아직 꽃까지 못 갔어!', '블록이 다 끝나 버렸어.', '꽃까지 몇 칸 남았는지 세어 볼까?']
+  }[reason];
+  overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="jua" style="font-size:38px;color:#6B4C9A">다시 생각해 보자!</div>
+    <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${T[0]}<br>${T[1]}<br><span style="font-size:21px;color:#2A7D3A">괜찮아, 틀려도 다시 하면 돼!</span></div></div>
+    <div class="hint" style="text-align:center;line-height:1.45"><div>${br(T[2])}</div></div>
+    <div style="display:flex;gap:14px;width:100%;height:76px">
+      ${hintLv < 3 ? `<button class="pill" style="width:230px" onclick="closeOverlay();resetGirl();side();hint()"><div class="bg"></div><div class="in">${use('rabbit', 30, 30)}힌트 볼래</div></button>` : ''}
+      <button class="btn" style="flex:1;font-size:30px" onclick="closeOverlay();resetGirl();side()"><div class="bg"></div><div class="in">다시 해 볼래!</div></button>
+    </div>
+  </div></div>`);
+}
+function celebrate() {
+  const f = $('goalf'), c = M[st.mission];
+  f.classList.add('bloom');
+  f.parentElement.insertAdjacentHTML('beforeend', `<div class="burst" aria-hidden="true">${[...Array(10)].map((_, k) => `<i style="--a:${k * 36}deg;animation-delay:${(k % 2) * .08}s;background:${k % 2 ? '#F2C230' : c.petal}"></i>`).join('')}</div>`);
+  replay($('me'), 'cheer');
+}
+function win() {
+  running = false;
+  const first = !done.has(st.id), m = st.mission;
+  done.add(st.id); save();
+  const k = petals(m);
+  if (first && k === 4) return setTimeout(() => go.complete(m), 400);
+  const nextI = si + 1 < S.length && S[si + 1].mission === m ? si + 1 : -1;
+  overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="jua" style="font-size:44px;color:${M[m].color}">포리가 해냈어!</div>
+    ${petalFlower(m, k, 150)}
+    <div class="say">${first ? `${kid ? nmi() + ' 덕분에 ' : ''}꽃잎 한 장이랑 씨앗 하나를 받았어!` : `${kid ? call() + ', ' : ''}이번에도 해냈어!`} <span style="color:#34507A">꽃잎 ${k} / 4</span></div>
+    <div style="display:flex;gap:14px;width:100%;height:80px">
+      <button class="pill" style="width:220px" onclick="go.stages(${m})"><div class="bg"></div><div class="in">단계 고르기</div></button>
+      ${nextI >= 0 && open(nextI) ? `<button class="btn" style="flex:1;font-size:30px" onclick="go.next(${nextI})"><div class="bg"></div><div class="in">다음 단계로${arrow('#FFFFFF')}</div></button>`
+        : `<button class="btn" style="flex:1;font-size:30px" onclick="go.map()"><div class="bg"></div><div class="in">숲 지도로${arrow('#FFFFFF')}</div></button>`}
+    </div></div></div>`);
+}
+
+// ---------- 같은 꽃밭 안에서 다음 단계로 넘어가는 화면 ----------
+go.next = i => {
+  closeOverlay();
+  const t = S[i], c = M[t.mission], list = S.filter(x => x.mission === t.mission);
+  const steps = list.map((x, k) => {
+    const isNext = x.id === t.id, d = done.has(x.id);
+    return `${k ? `<div style="width:46px;height:8px;border-radius:4px;background:${d || isNext ? '#B59456' : '#D9CFB4'};filter:url(#crayon)"></div>` : ''}
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px">
+        ${isNext ? `<div style="position:absolute;bottom:100%;margin-bottom:2px">${pori(46, 64)}</div>` : ''}
+        <div style="width:${isNext ? 74 : 60}px;height:${isNext ? 74 : 60}px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:4px ${d || isNext ? 'solid #1F3E8C' : 'dashed #9AAFD2'};background:${d ? `color-mix(in srgb, ${c.petal} 40%, #FFFFFF)` : isNext ? '#F7D44C' : '#FFFFFF'};font-family:'Jua',sans-serif;font-size:${isNext ? 26 : 21}px;color:#1F3E8C">${x.id}</div>
+      </div>`;
+  }).join('');
+  show(`<div class="scr" style="align-items:center;justify-content:center">
+    <div class="paper" style="width:760px"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;gap:20px;padding:30px 40px;text-align:center">
+      <div class="row" style="gap:14px"><img src="assets/${c.img}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:${c.pos};border:4px solid #1F3E8C"><div style="font-size:21px;font-weight:700;color:#34507A">미션 ${pad(t.mission)} · ${c.name} 꽃밭</div></div>
+      <div class="row" role="img" aria-label="${c.name} 꽃밭 네 단계 중 ${list.indexOf(t) + 1}번째" style="gap:0;align-items:center;padding-top:64px">${steps}</div>
+      <div><div style="font-size:22px;font-weight:700;color:#34507A">다음 단계</div><div class="jua" style="font-size:50px;color:${c.color};line-height:1.1">${t.id} ${t.name}</div></div>
+      <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 18px">${bunny(56, 56)}<div class="say" style="font-size:22px;text-align:left">${br(K[t.id][0] + (t.blockLimit ? ` 블록은 ${t.blockLimit}개까지야.` : ''))}</div></div>
+      <div style="display:flex;gap:14px;width:100%;height:80px">
+        <button class="pill" style="width:240px" onclick="go.stages(${t.mission})"><div class="bg"></div><div class="in">단계 고르기</div></button>
+        <button class="btn" style="flex:1;font-size:32px" onclick="go.play(${i})"><div class="bg"></div><div class="in">시작!${arrow('#FFFFFF')}</div></button>
+      </div></div></div></div>`);
+};
+
+// ---------- 모험 완료 ----------
+go.complete = m => {
+  closeOverlay();
+  const c = M[m];
+  show(`<div class="scr" style="align-items:center;justify-content:center;gap:22px">
+    <div class="paper" style="width:760px"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 40px;text-align:center">
+      <div style="font-size:20px;font-weight:700;color:#34507A">미션 ${pad(m)} · ${c.season} 모험 완료</div>
+      <div class="row" style="gap:24px"><img src="assets/${c.img}" alt="${c.name} 꽃밭" style="width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:${c.pos};border:6px solid #1F3E8C">${use(c.flower, 150, 150, c.name)}</div>
+      <div class="jua" style="font-size:48px;color:${c.color}">${c.name} 꽃이 피었어!</div>
+      <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 18px">${bunny(56, 56)}<div class="say" style="font-size:22px;text-align:left">${br(`${call()}, 네 단계를 다 해냈구나! 포리가 꽃 도감에 예쁘게 붙여 둘 거야.`)}</div></div>
+      <div style="display:flex;gap:14px;width:100%;height:80px">
+        <button class="pill" style="width:240px" onclick="go.collection()"><div class="bg"></div><div class="in">포리의 꽃 도감</div></button>
+        <button class="btn" style="flex:1;font-size:30px" onclick="${m < N ? `go.stages(${m + 1})` : 'go.map()'}"><div class="bg"></div><div class="in">${m < N ? `다음 모험: ${M[m + 1].name}` : '숲 지도로'}${arrow('#FFFFFF')}</div></button>
+      </div></div></div></div>`);
+};
+
+// ---------- 포리의 꽃 도감 ----------
+let resetAsk = false;
+go.collection = () => {
+  closeOverlay(); resetAsk = false;
+  const cards = MS.map(m => {
+    const c = M[m], k = petals(m), b = k === 4, on = missionOpen(m);
+    return `<div class="paper"><div class="bg" style="${b ? '' : 'background:#F2EFE2;border-style:dashed;box-shadow:none'}"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;text-align:center">
+      <div style="position:relative;width:104px;height:104px"><img src="assets/${c.img}" alt="" style="width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:${c.pos};border:4px solid ${b ? '#1F3E8C' : '#9AAFD2'};box-sizing:border-box;${b ? '' : 'filter:grayscale(1);opacity:.5'}">
+        <div style="position:absolute;right:-10px;bottom:-6px">${b ? use(c.flower, 48, 48, c.name) : petalFlower(m, k, 48)}</div></div>
+      <div class="jua" style="font-size:24px;color:${b ? c.color : '#6C80A8'}">${b ? c.name : '아직 비밀'}</div>
+      <div style="font-size:15px;font-weight:700;color:#34507A">${c.season} · 꽃잎 ${k} / 4</div>
+      ${on ? `<button class="ghost" style="margin-top:auto;height:40px;padding:0 14px;font-size:16px" onclick="go.stages(${m})">${b ? '다시 보러 가기' : '모으러 가기'}</button>` : `<div style="margin-top:auto">${use('lock', 34, 34, '아직 잠겨 있어요')}</div>`}
+    </div></div>`;
+  }).join('');
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn('go.village()', '마을')}${backBtn('go.map()', '숲 지도')}</div>`)}
+    <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:38px;color:#1F3E8C">포리의 꽃 도감</div><div style="font-size:20px;font-weight:700;color:#34507A">피운 꽃 ${bloomed()} / ${N}</div>
+      <button class="ghost" id="reset" style="margin-left:auto;height:46px;font-size:17px" onclick="resetAll()">처음부터 다시 하기</button></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:14px;flex:1;min-height:0;padding-bottom:8px">${cards}</div></div>`);
+};
+function resetAll() {
+  if (!resetAsk) { resetAsk = true; $('reset').textContent = '정말 처음부터 할까? 한 번 더 누르면 다 지워져'; return; }
+  done.clear(); save(); shop = {own: [], wear: []}; saveShop(); kid = null; try { localStorage.removeItem('pori-name'); } catch (e) {} go.map();
+}
+
+// ---------- 창 크기에 맞추기 ----------
+function fit() { $('frame').style.transform = `scale(${Math.min(innerWidth / 1280, innerHeight / 800)})`; }
+addEventListener('resize', () => { fit(); tutTick(); }); fit();
+go.home();
+</script>
 </body>
 </html>

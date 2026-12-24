@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_stages import paths  # 같은 풀이기를 써서 설계도의 정답 줄을 만든다
 
-APP = (ROOT / "app.html").read_text(encoding="utf-8")
+APP = (ROOT / "index.html").read_text(encoding="utf-8")
 STAGES = json.loads((ROOT / "data/stages.json").read_text(encoding="utf-8"))["stages"]
 K = dict(re.findall(r"'(\d+-\d+)': \[\"(.*?)\"", APP))
 SYM = dict(re.findall(r'<symbol id="(\w+)" viewBox="0 0 64 64">(.*?)</symbol>', APP))
@@ -24,8 +24,9 @@ for line in APP[APP.index("const M = {"):].split("\n")[1:]:
 N = len(M)
 assert N >= 2 and len(STAGES) == 4 * N, (N, len(STAGES))
 
-def read(name): return (ROOT / name).read_text(encoding="utf-8")
-def write(name, s): (ROOT / name).write_text(s, encoding="utf-8"); print("  ", name)
+DESIGN = ROOT / "public/design"
+def read(name): return (DESIGN / name).read_text(encoding="utf-8")
+def write(name, s): (DESIGN / name).write_text(s, encoding="utf-8"); print("  ", name)
 def pad(m): return f"{m:02d}"
 def sub1(pat, rep, s, flags=0):
     out, n = re.subn(pat, rep, s, count=1, flags=flags)
@@ -65,8 +66,8 @@ DEMO[1] = 1  # 숲 지도 시안과 맞춤
 
 def stages_page(tpl, m):
     d, done = M[m], DEMO[m]
-    s = sub1(r'<img src="assets/[a-z]+\.jpg" alt="[^"]*" style="([^"]*?)object-position: [^;]*;',
-             f'<img src="assets/{d["img"]}" alt="{d["name"]} 꽃밭" style="\\1object-position: {d["pos"]};', tpl)
+    s = sub1(r'<img src="../assets/[a-z]+\.jpg" alt="[^"]*" style="([^"]*?)object-position: [^;]*;',
+             f'<img src="../assets/{d["img"]}" alt="{d["name"]} 꽃밭" style="\\1object-position: {d["pos"]};', tpl)
     s = sub1(r'(color: #34507A">)미션 \d+ · [^<]*', rf"\g<1>미션 {pad(m)} · {d['season']}", s)
     s = sub1(r"(font-size: 30px; line-height: 1.1; color: )#\w+\">[^<]*", f'\\g<1>{d["color"]}">{d["title"]}', s)
     s = sub1(r'<symbol id="petalflower".*?</symbol>', petalflower(done, d["petal"], d["line"]), s, re.S)
@@ -94,8 +95,8 @@ SPOTS = {int(k): (int(x), int(y)) for k, x, y in re.findall(r"(\d+):\[(\d+),(\d+
 assert sorted(SPOTS) == list(M), "app.html의 SPOTS와 M의 꽃 수가 다름"
 MAP_START = tuple(int(v) for v in re.search(r"const MAP_START = \[(\d+), (\d+)\]", APP).groups())
 # app.html 의 숲 지도 그림 위치(포리, 토끼, 모험 시작 버튼)를 읽어 시안에도 똑같이 둔다
-MAP_GIRL = re.search(r"left:(\d+)px;top:(\d+)px\">\$\{use\('girl', 84", APP).groups()
-MAP_RABBIT = re.search(r"left:(\d+)px;top:(\d+)px;transform:scaleX\(-1\)\">\$\{use\('rabbit', 58", APP).groups()
+MAP_GIRL = re.search(r"left:(\d+)px;top:(\d+)px\">\$\{pori\(84", APP).groups()
+MAP_RABBIT = re.search(r"left:(\d+)px;top:(\d+)px;transform:scaleX\(-1\)\">\$\{bunny\(58", APP).groups()
 MAP_BTN = re.search(r'class="btn" style="position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;font-size:(\d+)px', APP).groups()
 DECOR = [(1110, 250, 34), (60, 330, 30), (410, 425, 28), (700, 200, 30)]  # 시안의 꽃 장식: 길·이름표와 안 겹치는 자리
 
@@ -126,7 +127,7 @@ def map_page(s):
         spots.append(
             f'<a href="stages-{pad(m)}.html" class="spot" aria-label="미션 {pad(m)} {M[m]["title"]}, 단계 고르기" '
             f'style="left: {cx - size // 2}px; top: {cy - size // 2}px; width: {size}px; height: {size}px">\n{ring}'
-            f'<img src="assets/{M[m]["img"]}" alt="{M[m]["name"]} 꽃밭" style="object-position: {M[m]["pos"]}">\n<div class="ring"></div>\n'
+            f'<img src="../assets/{M[m]["img"]}" alt="{M[m]["name"]} 꽃밭" style="object-position: {M[m]["pos"]}">\n<div class="ring"></div>\n'
             f'<div class="no"{no_style}>{m}</div>\n</a>\n'
             f'<div class="tag" style="left: {cx}px; top: {cy + 60}px; transform: translateX(-50%){tag_bg}">'
             f'{M[m]["name"]}<span class="petals" role="img" aria-label="꽃잎 4장 중 {on}장">{dots}</span></div>\n')
