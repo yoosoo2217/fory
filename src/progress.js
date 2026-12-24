@@ -1,0 +1,31 @@
+// 진행 상황: 깬 단계, 아이 이름, 꽃 가게 (이 기기 브라우저에만 저장)
+import {isOpen} from './engine.js';
+import {ITEMS, MS, S} from './data.js';
+
+// ---------- 진행 상태 (브라우저에 저장) ----------
+export let done;
+// 2026-12 꽃 11개로 단계 번호가 바뀌어서 예전 기록(pori-done)은 안 읽음
+try { done = new Set(JSON.parse(localStorage.getItem('pori-done-v2') || '[]')); } catch (e) { done = new Set(); }
+export const save = () => { try { localStorage.setItem('pori-done-v2', JSON.stringify([...done])); } catch (e) {} };
+// ---------- 아이 이름: 포리와 토끼가 아이를 불러 줌 (이 기기에만 저장) ----------
+// null = 아직 안 물어봄, '' = 건너뜀
+export let kid = null;
+try { kid = localStorage.getItem('pori-name'); } catch (e) {}
+export let shop = {own: [], wear: []};
+try { shop = {...shop, ...JSON.parse(localStorage.getItem('pori-shop-v1') || '{}')}; } catch (e) {}
+export const saveShop = () => { try { localStorage.setItem('pori-shop-v1', JSON.stringify(shop)); } catch (e) {} };
+// 씨앗: 처음 깬 단계마다 1개, 산 물건 값만큼 줄어듦
+export const seeds = () => Math.max(0, done.size - ITEMS.filter(t => shop.own.includes(t.id)).reduce((n, t) => n + t.price, 0));
+export const idx = id => S.findIndex(s => s.id === id);
+export const open = i => isOpen(S, done, i);
+export const petals = m => S.filter(s => s.mission === m && done.has(s.id)).length;
+export const bloomed = () => MS.filter(m => petals(m) === 4).length;
+export const curIndex = () => { const i = S.findIndex(s => !done.has(s.id)); return i < 0 ? S.length - 1 : i; };
+export const missionOpen = m => open(S.findIndex(s => s.mission === m));
+export function setKid(v) {
+  kid = v;
+  try { localStorage.setItem('pori-name', kid); } catch (e) {}
+}
+export function resetProgress() {
+  done.clear(); save(); shop = {own: [], wear: []}; saveShop(); kid = null; try { localStorage.removeItem('pori-name'); } catch (e) {}
+}

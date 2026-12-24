@@ -38,8 +38,12 @@ Vite + 순수 JavaScript 입니다. 처음 한 번 `npm install` 을 하고:
 ```
 codeforest-design/
 ├─ index.html              게임 (SVG 그림 정의 + CSS)
-├─ src/main.js             화면과 조작
+├─ src/main.js             시작점: 화면을 불러오고, 버튼 클릭(data-on)을 한곳에서 받음
 ├─ src/engine.js           게임 규칙 (이동·충돌 판정, 반복 펼치기, 블록 수, 힌트 길찾기, 단계 잠금)
+├─ src/data.js             stages.json 읽기, 블록 모양, 꽃 가게 물건
+├─ src/progress.js         진행 저장 (깬 단계·아이 이름·꽃 가게, localStorage)
+├─ src/ui.js               화면 공통 조각 (버튼, 덮개 창, 포리·토끼 그림, 화면 전환 go)
+├─ src/screens/            화면별: home, village, shop, map, stages, play(코딩 놀이터), collection
 ├─ tests/engine.test.js    규칙 자동 검사 (npm test)
 ├─ data/stages.json        꽃 11송이 정보 + 44단계 맵 데이터 (단일 관리)
 ├─ public/assets/          배경 일러스트, 꽃 가게 장식 그림

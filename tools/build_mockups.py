@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_stages import paths  # 같은 풀이기를 써서 설계도의 정답 줄을 만든다
 
-# 그림 기호(index.html)와 숲 지도 자리(src/main.js)는 게임 코드에서 읽는다
-APP = "".join((ROOT / f).read_text(encoding="utf-8") for f in ("index.html", "src/main.js"))
+# 그림 기호(index.html)와 숲 지도 자리(src/screens/map.js)는 게임 코드에서 읽는다
+APP = "".join(f.read_text(encoding="utf-8") for f in [ROOT / "index.html", *sorted((ROOT / "src").rglob("*.js"))])
+MAPJS = (ROOT / "src/screens/map.js").read_text(encoding="utf-8")  # 숲 지도 자리·포리·버튼 위치
 DATA = json.loads((ROOT / "data/stages.json").read_text(encoding="utf-8"))
 STAGES = DATA["stages"]
 K = {s["id"]: s["intro"] for s in STAGES}
@@ -88,17 +89,17 @@ def stages_page(tpl, m):
     return s[:i] + "\n".join(new) + s[j:]
 
 # ---------- 숲 지도 ----------
-SPOTS = {int(k): (int(x), int(y)) for k, x, y in re.findall(r"(\d+):\[(\d+),(\d+)\]", re.search(r"const SPOTS = \{(.*?)\};", APP)[1])}
-assert sorted(SPOTS) == list(M), "src/main.js 의 SPOTS 와 stages.json 의 꽃 수가 다름"
-MAP_START = tuple(int(v) for v in re.search(r"const MAP_START = \[(\d+), (\d+)\]", APP).groups())
+SPOTS = {int(k): (int(x), int(y)) for k, x, y in re.findall(r"(\d+):\[(\d+),(\d+)\]", re.search(r"const SPOTS = \{(.*?)\};", MAPJS)[1])}
+assert sorted(SPOTS) == list(M), "src/screens/map.js 의 SPOTS 와 stages.json 의 꽃 수가 다름"
+MAP_START = tuple(int(v) for v in re.search(r"const MAP_START = \[(\d+), (\d+)\]", MAPJS).groups())
 # 게임 코드의 숲 지도 그림 위치(포리, 토끼, 모험 시작 버튼)를 읽어 시안에도 똑같이 둔다
-MAP_GIRL = re.search(r"left:(\d+)px;top:(\d+)px\">\$\{pori\(84", APP).groups()
-MAP_RABBIT = re.search(r"left:(\d+)px;top:(\d+)px;transform:scaleX\(-1\)\">\$\{bunny\(58", APP).groups()
-MAP_BTN = re.search(r'class="btn" style="position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;font-size:(\d+)px', APP).groups()
+MAP_GIRL = re.search(r"left:(\d+)px;top:(\d+)px\">\$\{pori\(84", MAPJS).groups()
+MAP_RABBIT = re.search(r"left:(\d+)px;top:(\d+)px;transform:scaleX\(-1\)\">\$\{bunny\(58", MAPJS).groups()
+MAP_BTN = re.search(r'class="btn" style="position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;font-size:(\d+)px', MAPJS).groups()
 DECOR = [(1110, 250, 34), (60, 330, 30), (410, 425, 28), (700, 200, 30)]  # 시안의 꽃 장식: 길·이름표와 안 겹치는 자리
 
 def smooth_path(pts):
-    """src/main.js smoothPath()와 같은 캣멀-롬 곡선."""
+    """src/screens/map.js smoothPath()와 같은 캣멀-롬 곡선."""
     d = f"M{pts[0][0]} {pts[0][1]}"
     f = lambda v: f"{v:g}"
     for i in range(len(pts) - 1):
@@ -109,7 +110,7 @@ def smooth_path(pts):
     return d
 
 def map_page(s):
-    d = smooth_path([MAP_START] + [SPOTS[m] for m in M])  # src/main.js go.map()과 같은 길
+    d = smooth_path([MAP_START] + [SPOTS[m] for m in M])  # src/screens/map.js go.map()과 같은 길
     s = re.sub(r'(<svg width="1200" height="646"[^>]*><g filter="url\(#crayon\)">.*?)</g></svg>',
                lambda mm: re.sub(r' d="[^"]*"', f' d="{d}"', mm[1]) + "</g></svg>", s, count=1, flags=re.S)
     spots = []
