@@ -58,8 +58,12 @@ go.home = () => {
     <img src="assets/landing.jpg" alt="꽃이 가득한 숲길에 노란 원피스를 입은 포리와 토끼가 서 있어요" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
     <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0">포리 FORY</h1>
     <div style="position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;gap:10px">
-      <div style="position:relative;padding:12px 40px;background:#E8C48A;border:4px solid #8A5A30;border-radius:20px;box-shadow:0 6px 0 rgba(94,59,16,.3)">
-        <span class="jua" style="font-size:34px;color:#5E3B10">포리와 함께 걷는 코딩 숲길</span></div>
+      <!-- 크레용으로 그린 나무 팻말: 나뭇결 + 못 두 개 + 크레용 필터, 살짝 기울임 -->
+      <div style="position:relative;padding:14px 50px 12px;transform:rotate(-1.5deg)">
+        <div style="position:absolute;inset:0;border:4px solid #8A5A30;border-radius:22px 30px 24px 28px/26px 20px 30px 22px;background:repeating-linear-gradient(176deg,rgba(138,90,48,0) 0 9px,rgba(138,90,48,.18) 9px 11px,rgba(138,90,48,0) 11px 19px),linear-gradient(180deg,#F2D29C,#E2B676);box-shadow:0 4px 10px rgba(94,59,16,.25);filter:url(#crayon)"></div>
+        <i style="position:absolute;left:18px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#7A4A22;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)"></i>
+        <i style="position:absolute;right:18px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#7A4A22;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)"></i>
+        <span class="jua" style="position:relative;font-size:34px;color:#5E3B10;text-shadow:0 1px 0 rgba(255,240,210,.7)">포리와 함께 걷는 코딩 숲길</span></div>
       <div class="jua" style="font-size:26px;color:#1E3A24;text-align:center;line-height:1.35;margin-top:4px;text-shadow:0 0 8px #FFFDF4,0 0 4px #FFFDF4">작은 명령이 모여,<br>커다란 꽃을 피워요!</div>
     </div>
     <button class="btn" style="position:absolute;left:490px;top:500px;width:300px;height:86px;font-size:38px" ${onTap('start')}><div class="bg"></div><div class="in">${use('daisy', 44)}모험 시작!${arrow('#FFFFFF', 30)}</div></button>
