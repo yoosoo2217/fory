@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" width="300" height="300">
+<!-- app.html 의 girl / rabbit 심볼과 같은 그림 (팔만 들어 올림) -->
+<defs>
+<filter id="crayon" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="b"><feGaussianBlur stdDeviation="20"/></filter>
+<radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#A9DC80"/><stop offset="1" stop-color="#5FAE45"/></radialGradient>
+<symbol id="girl" viewBox="0 0 80 112"><g filter="url(#crayon)"><path d="M17 44 C12 12 68 12 63 44 C64 52 60 58 58 60 L22 60 C20 58 16 52 17 44 Z" fill="#2B2220"/><path d="M26 64 Q40 58 54 64 L63 100 Q40 107 17 100 Z" fill="#F7D44C" stroke="#C9961A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 68 L10 54 M54 68 L70 54" stroke="#FBD9C3" stroke-width="7" stroke-linecap="round"/><rect x="29" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><rect x="44" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><ellipse cx="40" cy="46" rx="18" ry="17" fill="#FBD9C3"/><path d="M21 42 C24 24 56 24 59 42 C50 34 30 34 21 42 Z" fill="#2B2220"/><path d="M30 48 Q33 45 36 48 M44 48 Q47 45 50 48" fill="none" stroke="#2B2220" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="54" r="4" fill="#F29C98" opacity="0.75"/><circle cx="53" cy="54" r="4" fill="#F29C98" opacity="0.75"/><path d="M36 55 Q40 58 44 55" fill="none" stroke="#7A4A3A" stroke-width="2" stroke-linecap="round"/></g></symbol>
+<symbol id="rabbit" viewBox="0 0 60 60"><g filter="url(#crayon)"><ellipse cx="15" cy="14" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="25" cy="13" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="33" cy="43" rx="18" ry="13" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="19" cy="32" r="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="16" cy="33" r="1.8" fill="#2B2220"/><circle cx="50" cy="40" r="4" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2"/></g></symbol>
+</defs>
+<rect width="300" height="300" fill="url(#bg)"/>
+<ellipse cx="150" cy="150" rx="110" ry="100" fill="#C4E8A0" opacity=".7" filter="url(#b)"/>
+<g stroke="#4E9A38" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7">
+<path d="M20 250 q4 -12 0 -24 M40 280 q-4 -12 2 -22 M262 240 q4 -12 -2 -24 M280 270 q-3 -10 2 -20 M30 60 q4 -10 0 -20 M268 70 q-4 -10 2 -20"/>
+</g>
+<g fill="#6A9BE8" stroke="#2F5FB8" stroke-width="2"><circle cx="34" cy="120" r="7"/><circle cx="46" cy="126" r="7"/><circle cx="40" cy="138" r="7"/><circle cx="28" cy="135" r="7"/></g>
+<g fill="#6A9BE8" stroke="#2F5FB8" stroke-width="2"><circle cx="262" cy="150" r="7"/><circle cx="274" cy="156" r="7"/><circle cx="268" cy="168" r="7"/><circle cx="256" cy="165" r="7"/></g>
+<use href="#girl" xlink:href="#girl" x="55" y="30" width="190" height="266"/>
+<use href="#rabbit" xlink:href="#rabbit" x="190" y="200" width="95" height="95"/>
+</svg>

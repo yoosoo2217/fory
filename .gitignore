@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+.claude/settings.local.json
+# 외부 그림일 수 있는 예전 파일 (배포·공개 금지)
+_old-assets-do-not-deploy/
+# 그림 초안 (13MB, 저장소에는 안 올림)
+drafts/

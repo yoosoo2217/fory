@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포리 · 걷는 중</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+button{font-family:inherit}
+.paper{position:relative;display:flex}
+.paper>.bg{position:absolute;inset:0;background:#FFFDF4;border:4px solid #1F3E8C;border-radius:30px;box-shadow:0 7px 0 rgba(31,62,140,.22);filter:url(#crayon)}
+.paper>.in{position:relative;flex:1;min-width:0}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-family:'Jua',sans-serif}
+.btn>.bg{position:absolute;inset:0;border:4px solid #1D4D27;border-radius:999px;background:#2A7D3A;box-shadow:0 6px 0 #1D4D27;filter:url(#crayon)}
+.btn>.in{position:relative;display:flex;align-items:center;gap:12px}
+.chip{position:relative;height:50px}
+.chip>.bg{position:absolute;inset:0;border:3px solid #1F3E8C;border-radius:16px;background:#EAF2FF;filter:url(#crayon)}
+.chip>.in{position:relative;height:100%;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:20px;font-weight:700}
+.num{width:28px;height:28px;border-radius:50%;background:#FFFFFF;border:2.5px solid #1F3E8C;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.pill{position:relative;display:flex;align-items:center;justify-content:center;color:#1E2B3C;font-size:20px;font-weight:700;cursor:pointer;border:none;background:none;padding:0}
+.pill>.bg{position:absolute;inset:0;border:4px solid #1F3E8C;border-radius:999px;background:#FFFDF4;box-shadow:0 5px 0 rgba(31,62,140,.25);filter:url(#crayon)}
+.pill>.in{position:relative;display:flex;align-items:center;gap:8px}
+
+/* --- 정적으로 내보내며 추가한 부분 --- */
+html{background:#aab8cc}
+body{margin:0;display:flex;justify-content:center;align-items:flex-start;padding:24px;
+     min-height:100vh;box-sizing:border-box}
+body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif; color: #1E2B3C; background: #DCEAF7">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<filter id="crayon" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.9" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<symbol id="girl" viewBox="0 0 80 112"><g filter="url(#crayon)"><path d="M17 44 C12 12 68 12 63 44 C64 52 60 58 58 60 L22 60 C20 58 16 52 17 44 Z" fill="#2B2220"/><path d="M26 64 Q40 58 54 64 L63 100 Q40 107 17 100 Z" fill="#F7D44C" stroke="#C9961A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 68 L15 88 M54 68 L65 88" stroke="#FBD9C3" stroke-width="7" stroke-linecap="round"/><rect x="29" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><rect x="44" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><ellipse cx="40" cy="46" rx="18" ry="17" fill="#FBD9C3"/><path d="M21 42 C24 24 56 24 59 42 C50 34 30 34 21 42 Z" fill="#2B2220"/><circle cx="33" cy="48" r="2.4" fill="#2B2220"/><circle cx="47" cy="48" r="2.4" fill="#2B2220"/><circle cx="27" cy="54" r="4" fill="#F29C98" opacity="0.75"/><circle cx="53" cy="54" r="4" fill="#F29C98" opacity="0.75"/><path d="M36 55 Q40 58 44 55" fill="none" stroke="#7A4A3A" stroke-width="2" stroke-linecap="round"/></g></symbol>
+<symbol id="rabbit" viewBox="0 0 60 60"><g filter="url(#crayon)"><ellipse cx="15" cy="14" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="25" cy="13" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="33" cy="43" rx="18" ry="13" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="19" cy="32" r="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="16" cy="33" r="1.8" fill="#2B2220"/><circle cx="50" cy="40" r="4" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2"/></g></symbol>
+<symbol id="tree" viewBox="0 0 64 64"><g filter="url(#crayon)"><rect x="28" y="38" width="9" height="20" rx="3" fill="#A87A4A" stroke="#6B4620" stroke-width="2.5"/><circle cx="32" cy="26" r="18" fill="#5FAF55" stroke="#1D4D27" stroke-width="3"/><circle cx="20" cy="33" r="10" fill="#6FC063" stroke="#1D4D27" stroke-width="2.5"/><circle cx="44" cy="33" r="10" fill="#6FC063" stroke="#1D4D27" stroke-width="2.5"/></g></symbol>
+<symbol id="goal" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#FFFFFF" stroke="#9A8A5A" stroke-width="2"><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(0 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(30 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(90 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(120 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(150 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(180 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(210 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(240 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(270 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(300 32 32)"/><ellipse cx="32" cy="14" rx="5" ry="12" transform="rotate(330 32 32)"/></g><circle cx="32" cy="32" r="10" fill="#F7C531" stroke="#A86F00" stroke-width="2.2"/></g></symbol>
+</defs></svg>
+
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: repeating-linear-gradient(32deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 9px), #DCEAF7"></div>
+
+<div style="position: relative; box-sizing: border-box; height: 100%; padding: 32px 40px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 72px">
+<div class="paper" style="height: 72px; flex: none">
+<div class="bg" style="border-radius: 999px"></div>
+<div class="in" style="display: flex; align-items: center; gap: 12px; padding: 0 28px; flex: none">
+<span style="font-size: 20px; font-weight: 700; color: #34507A">미션 01</span>
+<span style="font-family: 'Jua', sans-serif; font-size: 32px; color: #1F3E8C">포리가 걷는 중</span>
+</div>
+</div>
+<a href="collection.html" class="paper" aria-label="포리의 꽃 도감 보기" style="height: 72px; flex: none">
+<div class="bg" style="border-radius: 999px"></div>
+<div class="in" style="display: flex; align-items: center; gap: 14px; padding: 0 26px 0 16px; flex: none">
+<img src="assets/avatar.svg" alt="포리" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 3px solid #1F3E8C">
+<div style="font-family: 'Jua', sans-serif; font-size: 28px; color: #1F3E8C">포리의 모험</div>
+</div>
+</a>
+</div>
+
+<div style="display: flex; gap: 28px; flex: 1; min-height: 0">
+
+<div class="paper" style="width: 516px; flex-shrink: 0">
+<div class="bg"></div>
+<div class="in" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<div class="paper" style="height: 46px; flex: none">
+<div class="bg" style="border-radius: 999px; background: #FBE9A6; border-width: 3px; box-shadow: none"></div>
+<div class="in" style="display: flex; align-items: center; padding: 0 20px; font-size: 19px; font-weight: 700; flex: none">3번 명령 · 앞으로 한 칸</div>
+</div>
+<div style="position: relative; width: 450px; height: 450px">
+<div style="position: absolute; left: 0; top: 0; width: 450px; height: 450px; box-sizing: border-box; border: 4px solid #1F3E8C; border-radius: 22px; background: repeating-linear-gradient(35deg, rgba(255,255,255,0.22) 0 3px, transparent 3px 10px), conic-gradient(#A9DB86 25%, #96CF70 0 50%, #A9DB86 0 75%, #96CF70 0); background-size: auto, 180px 180px; filter: url(#crayon)"></div>
+<div style="position: absolute; left: 365px; top: 5px; width: 80px; height: 80px; box-sizing: border-box; border: 5px solid #F2C230; border-radius: 20px; filter: url(#crayon)"></div>
+<svg width="78" height="78" viewBox="0 0 92 92" style="position: absolute; left: 366px; top: 10px" role="img" aria-label="데이지 들판 (도착할 곳)"><use href="#goal" width="92" height="92"/></svg>
+<div style="position: absolute; left: 381px; top: 90px; background: #F2C230; border: 3px solid #1F3E8C; border-radius: 999px; padding: 1px 11px; font-size: 15px; font-weight: 700">도착</div>
+<svg width="50" height="50" viewBox="0 0 60 60" style="position: absolute; left: 294px; top: 24px" role="img" aria-label="토끼 친구"><use href="#rabbit" width="60" height="60"/></svg>
+<svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 190px; top: 100px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
+<svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 100px; top: 190px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
+<svg width="70" height="70" viewBox="0 0 64 64" style="position: absolute; left: 280px; top: 280px" role="img" aria-label="나무"><use href="#tree" width="64" height="64"/></svg>
+<div style="position: absolute; left: 24px; top: 390px; width: 42px; height: 42px; box-sizing: border-box; border: 3px dashed #1F3E8C; border-radius: 50%" aria-label="출발한 자리" role="img"></div>
+<div style="position: absolute; left: 30px; top: 308px; width: 30px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.85); filter: url(#crayon)"></div>
+<div style="position: absolute; left: 30px; top: 218px; width: 30px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.85); filter: url(#crayon)"></div>
+<div style="position: absolute; left: 4px; top: 184px; width: 82px; height: 82px; box-sizing: border-box; border: 5px solid #F2C230; border-radius: 20px; filter: url(#crayon)"></div>
+<svg width="64" height="90" viewBox="0 0 80 112" style="position: absolute; left: 14px; top: 176px" role="img" aria-label="포리 (위쪽을 보고 있어요)"><use href="#girl" width="80" height="112"/></svg>
+<svg width="48" height="48" viewBox="0 0 52 52" style="position: absolute; left: 22px; top: 110px" aria-hidden="true"><path d="M26 44 V14 M12 26 L26 11 L40 26" fill="none" stroke="#F2A20B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)"/></svg>
+</div>
+</div>
+</div>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+
+<div class="paper" style="height: 138px">
+<div class="bg" style="background: #EAF2FF"></div>
+<div class="in" style="display: flex; align-items: center; gap: 16px; padding: 14px 20px">
+<img src="assets/avatar.svg" alt="포리" style="width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 4px solid #1F3E8C; flex-shrink: 0">
+<p style="margin: 0; font-size: 25px; font-weight: 700; line-height: 1.45">지금 포리가 하는 건 3번 명령!<br>한 칸씩 같이 세어 볼까?</p>
+</div>
+</div>
+
+<div class="paper" style="flex: 1; min-height: 0">
+<div class="bg"></div>
+<div class="in" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<div style="font-family: 'Jua', sans-serif; font-size: 26px; color: #1F3E8C">포리에게 줄 명령</div>
+<div style="font-size: 17px; font-weight: 700; color: #34507A">6개 중 3번째</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px">
+<div class="chip" style="opacity: 0.55"><div class="bg"></div><div class="in"><span class="num">1</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<svg width="22" height="22" viewBox="0 0 28 28" style="margin-left: auto" aria-label="끝남" role="img"><circle cx="14" cy="14" r="12" fill="#2A7D3A"/><path d="M8 14.5 L12.5 19 L20 10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="chip" style="opacity: 0.55"><div class="bg"></div><div class="in"><span class="num">2</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<svg width="22" height="22" viewBox="0 0 28 28" style="margin-left: auto" aria-label="끝남" role="img"><circle cx="14" cy="14" r="12" fill="#2A7D3A"/><path d="M8 14.5 L12.5 19 L20 10" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="chip" style="grid-column: 1 / -1; height: 62px"><div class="bg" style="background: #FFF1C0; border-width: 5px; border-color: #D79B00"></div><div class="in" style="font-size: 23px"><span class="num" style="width: 32px; height: 32px; font-size: 19px; border-color: #D79B00">3</span><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로<span style="margin-left: auto; font-size: 18px; color: #7A5600">지금 이거!</span></div></div>
+<div class="chip"><div class="bg"></div><div class="in"><span class="num">4</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 27 V16 H25 M19 9 L26 16 L19 23" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>오른쪽으로 돌기</div></div>
+<div class="chip"><div class="bg"></div><div class="in"><span class="num">5</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
+<div class="chip" style="grid-column: 1 / -1"><div class="bg"></div><div class="in"><span class="num">6</span><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 28 V8 M8 16 L17 7 L26 16" fill="none" stroke="#1F3E8C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>앞으로</div></div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 12px; height: 80px">
+<a href="playground.html" class="pill" style="width: 168px"><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="6" y="5" width="5" height="16" rx="2" fill="#1F3E8C"/><rect x="15" y="5" width="5" height="16" rx="2" fill="#1F3E8C"/></svg>잠깐 멈추기</div></a>
+<a href="fix.html" class="pill" style="flex: 1"><div class="bg" style="background: #FAD9CF; border-color: #A8321E"></div><div class="in">앗, 막혔어</div></a>
+<a href="complete.html" class="btn" style="flex: 1; font-size: 28px"><div class="bg"></div><div class="in">꽃밭에 도착!</div></a>
+</div>
+
+</div>
+</div>
+</div>
+
+<svg width="1280" height="800" style="position: absolute; left: 0; top: 0; pointer-events: none" aria-hidden="true"><filter id="tooth" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.30  0 0 0 0 0.20  0 0 0 -1.4 0.95"/></filter><rect width="1280" height="800" filter="url(#tooth)" opacity="0.35"/></svg>
+
+</div>
+</body>
+</html>

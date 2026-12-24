@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포리 · 숲 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}
+.paper{position:relative;display:flex}
+.paper>.bg{position:absolute;inset:0;background:#FFFDF4;border:4px solid #1F3E8C;border-radius:30px;box-shadow:0 7px 0 rgba(31,62,140,.22);filter:url(#crayon)}
+.paper>.in{position:relative;flex:1;min-width:0}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-family:'Jua',sans-serif}
+.btn>.bg{position:absolute;inset:0;border:4px solid #1D4D27;border-radius:999px;background:#2A7D3A;box-shadow:0 6px 0 #1D4D27;filter:url(#crayon)}
+.btn>.in{position:relative;display:flex;align-items:center;gap:12px}
+.spot{position:absolute;display:block}
+.spot .ring{position:absolute;inset:0;box-sizing:border-box;border:6px solid #1F3E8C;border-radius:50%;filter:url(#crayon)}
+.spot img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 35%}
+.spot .no{position:absolute;left:-8px;top:-8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:50%;font-family:'Jua',sans-serif;font-size:24px}
+.tag{position:absolute;display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;background:#FFFDF4;border:3px solid #1F3E8C;border-radius:14px;font-size:16px;font-weight:700;white-space:nowrap;filter:none}
+.petals{display:flex;gap:1px;align-items:flex-end}
+.petals i{width:11px;height:17px;box-sizing:border-box;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;border:2px solid #1F3E8C;display:block;transform-origin:50% 100%}
+.petals i:nth-child(1){transform:rotate(-22deg)}.petals i:nth-child(2){transform:rotate(-7deg)}.petals i:nth-child(3){transform:rotate(7deg)}.petals i:nth-child(4){transform:rotate(22deg)}
+.petals i.off{background:#FFFFFF;border-color:#9AAFD2;border-style:dashed}
+
+/* --- 정적으로 내보내며 추가한 부분 --- */
+html{background:#aab8cc}
+body{margin:0;display:flex;justify-content:center;align-items:flex-start;padding:24px;
+     min-height:100vh;box-sizing:border-box}
+body>div{flex-shrink:0;box-shadow:0 10px 40px rgba(20,35,70,.3)}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 1280px; height: 800px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif; color: #1E2B3C; background: #DCEAF7">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<filter id="crayon" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.9" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<symbol id="girl" viewBox="0 0 80 112"><g filter="url(#crayon)"><path d="M17 44 C12 12 68 12 63 44 C64 52 60 58 58 60 L22 60 C20 58 16 52 17 44 Z" fill="#2B2220"/><path d="M26 64 Q40 58 54 64 L63 100 Q40 107 17 100 Z" fill="#F7D44C" stroke="#C9961A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 68 L15 88 M54 68 L65 88" stroke="#FBD9C3" stroke-width="7" stroke-linecap="round"/><rect x="29" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><rect x="44" y="100" width="7" height="9" rx="3" fill="#FBD9C3"/><ellipse cx="40" cy="46" rx="18" ry="17" fill="#FBD9C3"/><path d="M21 42 C24 24 56 24 59 42 C50 34 30 34 21 42 Z" fill="#2B2220"/><circle cx="33" cy="48" r="2.4" fill="#2B2220"/><circle cx="47" cy="48" r="2.4" fill="#2B2220"/><circle cx="27" cy="54" r="4" fill="#F29C98" opacity="0.75"/><circle cx="53" cy="54" r="4" fill="#F29C98" opacity="0.75"/><path d="M36 55 Q40 58 44 55" fill="none" stroke="#7A4A3A" stroke-width="2" stroke-linecap="round"/></g></symbol>
+<symbol id="rabbit" viewBox="0 0 60 60"><g filter="url(#crayon)"><ellipse cx="15" cy="14" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="25" cy="13" rx="4" ry="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><ellipse cx="33" cy="43" rx="18" ry="13" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="19" cy="32" r="11" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2.5"/><circle cx="16" cy="33" r="1.8" fill="#2B2220"/><circle cx="50" cy="40" r="4" fill="#FFFFFF" stroke="#8AA0C8" stroke-width="2"/></g></symbol>
+<symbol id="flower" viewBox="0 0 64 64"><g filter="url(#crayon)"><g fill="#5B93E6" stroke="#1F3E8C" stroke-width="2.5"><circle cx="32" cy="15" r="12"/><circle cx="48" cy="27" r="12"/><circle cx="42" cy="46" r="12"/><circle cx="22" cy="46" r="12"/><circle cx="16" cy="27" r="12"/></g><circle cx="32" cy="32" r="9" fill="#FFFFFF"/><circle cx="32" cy="32" r="5" fill="#F2C230"/></g></symbol>
+</defs></svg>
+
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: repeating-linear-gradient(32deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 9px), #DCEAF7"></div>
+
+<div style="position: relative; box-sizing: border-box; height: 100%; padding: 32px 40px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; height: 72px">
+<div class="paper" style="height: 72px; flex: none">
+<div class="bg" style="border-radius: 999px"></div>
+<div class="in" style="display: flex; align-items: center; gap: 14px; padding: 0 28px; flex: none">
+<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#crayon)"><path d="M32 54 V28" stroke="#1D4D27" stroke-width="4" stroke-linecap="round"/><path d="M32 36 C18 36 12 24 16 12 C28 12 36 22 32 36 Z" fill="#4FB35A" stroke="#1D4D27" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 30 C44 30 52 20 50 8 C38 8 30 18 32 30 Z" fill="#7BD068" stroke="#1D4D27" stroke-width="2.5" stroke-linejoin="round"/></g></svg>
+<div style="font-family: 'Jua', sans-serif; font-size: 42px; line-height: 1; color: #1F3E8C">포리</div>
+<div style="font-size: 18px; font-weight: 700; color: #34507A">포리와 함께 걷는 코딩 숲길</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="collection.html" class="paper" style="height: 72px; flex: none; color: #1E2B3C">
+<div class="bg" style="border-radius: 999px"></div>
+<div class="in" style="display: flex; align-items: center; gap: 10px; padding: 0 24px; flex: none">
+<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#flower" width="64" height="64"/></svg>
+<div style="font-size: 21px; font-weight: 700">포리의 꽃 도감</div>
+<div style="background: #F7D44C; border: 2.5px solid #1F3E8C; border-radius: 999px; padding: 1px 12px; font-size: 18px; font-weight: 700">1 / 11</div>
+</div>
+</a>
+<a href="collection.html" class="paper" aria-label="포리의 꽃 도감 보기" style="height: 72px; flex: none">
+<div class="bg" style="border-radius: 999px"></div>
+<div class="in" style="display: flex; align-items: center; gap: 14px; padding: 0 26px 0 16px; flex: none">
+<img src="assets/avatar.svg" alt="포리" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 3px solid #1F3E8C">
+<div style="font-family: 'Jua', sans-serif; font-size: 28px; color: #1F3E8C">포리의 모험</div>
+</div>
+</a>
+</div>
+</div>
+
+<div class="paper" style="flex: 1; min-height: 0">
+<div class="bg" style="background: repeating-linear-gradient(35deg, rgba(255,255,255,0.22) 0 3px, transparent 3px 11px), #A5D97C"></div>
+<div class="in" style="overflow: hidden; border-radius: 30px">
+
+<svg width="1200" height="646" viewBox="0 0 1200 646" style="position: absolute; left: 0; top: 0" aria-hidden="true"><g filter="url(#crayon)"><path d="M165 445 C180 444.167, 210.833 438.333, 255 440 C299.167 441.667, 371.667 455.5, 430 455 C488.333 454.5, 546.667 437.333, 605 437 C663.333 436.667, 716.667 465, 780 453 C843.333 441, 981.667 393.833, 985 365 C988.333 336.167, 860 296.667, 800 280 C740 263.333, 683.333 265, 625 265 C566.667 265, 511.667 291.667, 450 280 C388.333 268.333, 250 222.5, 255 195 C260 167.5, 390.833 130, 480 115 C569.167 100, 738.333 106.667, 790 105" fill="none" stroke="#B59456" stroke-width="38" stroke-linecap="round"/><path d="M165 445 C180 444.167, 210.833 438.333, 255 440 C299.167 441.667, 371.667 455.5, 430 455 C488.333 454.5, 546.667 437.333, 605 437 C663.333 436.667, 716.667 465, 780 453 C843.333 441, 981.667 393.833, 985 365 C988.333 336.167, 860 296.667, 800 280 C740 263.333, 683.333 265, 625 265 C566.667 265, 511.667 291.667, 450 280 C388.333 268.333, 250 222.5, 255 195 C260 167.5, 390.833 130, 480 115 C569.167 100, 738.333 106.667, 790 105" fill="none" stroke="#F8EBC0" stroke-width="28" stroke-linecap="round"/></g></svg>
+
+<svg width="34" height="34" style="position: absolute; left: 1110px; top: 250px" aria-hidden="true"><use href="#flower" width="34" height="34"/></svg>
+<svg width="30" height="30" style="position: absolute; left: 60px; top: 330px" aria-hidden="true"><use href="#flower" width="30" height="30"/></svg>
+<svg width="28" height="28" style="position: absolute; left: 410px; top: 425px" aria-hidden="true"><use href="#flower" width="28" height="28"/></svg>
+<svg width="30" height="30" style="position: absolute; left: 700px; top: 200px" aria-hidden="true"><use href="#flower" width="30" height="30"/></svg>
+
+<div style="position: absolute; left: 30px; top: 20px; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-size: 38px; font-weight: 400; color: #1F3E8C">숲 지도</h1>
+<div style="font-size: 20px; font-weight: 700; color: #1E3A24">포리랑 갈 곳을 골라 봐!</div>
+</div>
+
+<svg width="84" height="118" viewBox="0 0 80 112" style="position: absolute; left: 92px; top: 358px" role="img" aria-label="포리"><use href="#girl" width="80" height="112"/></svg>
+<svg width="58" height="58" viewBox="0 0 60 60" style="position: absolute; left: 32px; top: 420px; transform: scaleX(-1)" role="img" aria-label="토끼 친구"><use href="#rabbit" width="60" height="60"/></svg>
+
+<a href="stages-01.html" class="spot" aria-label="미션 01 데이지 들판의 첫 산책, 단계 고르기" style="left: 199px; top: 384px; width: 112px; height: 112px">
+<div style="position: absolute; left: -10px; top: -10px; width: 132px; height: 132px; box-sizing: border-box; border: 5px dashed #F2C230; border-radius: 50%; filter: url(#crayon)"></div>
+<img src="assets/daisy.jpg" alt="데이지 꽃밭" style="object-position: 55% 55%">
+<div class="ring"></div>
+<div class="no" style="background: #F7D44C">1</div>
+</a>
+<div class="tag" style="left: 255px; top: 500px; transform: translateX(-50%); background: #F7D44C">데이지<span class="petals" role="img" aria-label="꽃잎 4장 중 1장"><i style="background: #FFF3B0"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-02.html" class="spot" aria-label="미션 02 튤립 동산의 꺾인 길, 단계 고르기" style="left: 382px; top: 407px; width: 96px; height: 96px">
+<img src="assets/tulip.jpg" alt="튤립 꽃밭" style="object-position: 62% 50%">
+<div class="ring"></div>
+<div class="no">2</div>
+</a>
+<div class="tag" style="left: 430px; top: 515px; transform: translateX(-50%)">튤립<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-03.html" class="spot" aria-label="미션 03 물망초 꽃밭 산책, 단계 고르기" style="left: 557px; top: 389px; width: 96px; height: 96px">
+<img src="assets/forget.jpg" alt="물망초 꽃밭" style="object-position: 65% 60%">
+<div class="ring"></div>
+<div class="no">3</div>
+</a>
+<div class="tag" style="left: 605px; top: 497px; transform: translateX(-50%)">물망초<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-04.html" class="spot" aria-label="미션 04 은방울꽃 숲의 숨은 길, 단계 고르기" style="left: 732px; top: 405px; width: 96px; height: 96px">
+<img src="assets/muguet.jpg" alt="은방울꽃 꽃밭" style="object-position: 62% 58%">
+<div class="ring"></div>
+<div class="no">4</div>
+</a>
+<div class="tag" style="left: 780px; top: 513px; transform: translateX(-50%)">은방울꽃<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-05.html" class="spot" aria-label="미션 05 딸기 꽃밭의 작은 모험, 단계 고르기" style="left: 937px; top: 317px; width: 96px; height: 96px">
+<img src="assets/strawberry.jpg" alt="딸기 꽃 꽃밭" style="object-position: 62% 62%">
+<div class="ring"></div>
+<div class="no">5</div>
+</a>
+<div class="tag" style="left: 985px; top: 425px; transform: translateX(-50%)">딸기 꽃<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-06.html" class="spot" aria-label="미션 06 수국 꽃길의 계단, 단계 고르기" style="left: 752px; top: 232px; width: 96px; height: 96px">
+<img src="assets/hydrangea.jpg" alt="수국 꽃밭" style="object-position: 62% 65%">
+<div class="ring"></div>
+<div class="no">6</div>
+</a>
+<div class="tag" style="left: 800px; top: 340px; transform: translateX(-50%)">수국<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-07.html" class="spot" aria-label="미션 07 라벤더 언덕의 좁은 길, 단계 고르기" style="left: 577px; top: 217px; width: 96px; height: 96px">
+<img src="assets/lavender.jpg" alt="라벤더 꽃밭" style="object-position: 55% 50%">
+<div class="ring"></div>
+<div class="no">7</div>
+</a>
+<div class="tag" style="left: 625px; top: 325px; transform: translateX(-50%)">라벤더<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-08.html" class="spot" aria-label="미션 08 해바라기 밭의 햇살 여행, 단계 고르기" style="left: 402px; top: 232px; width: 96px; height: 96px">
+<img src="assets/sunflower.jpg" alt="해바라기 꽃밭" style="object-position: 55% 75%">
+<div class="ring"></div>
+<div class="no">8</div>
+</a>
+<div class="tag" style="left: 450px; top: 340px; transform: translateX(-50%)">해바라기<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-09.html" class="spot" aria-label="미션 09 백합 정원의 큰 길, 단계 고르기" style="left: 207px; top: 147px; width: 96px; height: 96px">
+<img src="assets/lily.jpg" alt="백합 꽃밭" style="object-position: 60% 50%">
+<div class="ring"></div>
+<div class="no">9</div>
+</a>
+<div class="tag" style="left: 255px; top: 255px; transform: translateX(-50%)">백합<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-10.html" class="spot" aria-label="미션 10 백일홍 꽃밭의 긴 길, 단계 고르기" style="left: 432px; top: 67px; width: 96px; height: 96px">
+<img src="assets/zinnia.jpg" alt="백일홍 꽃밭" style="object-position: 62% 52%">
+<div class="ring"></div>
+<div class="no">10</div>
+</a>
+<div class="tag" style="left: 480px; top: 175px; transform: translateX(-50%)">백일홍<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-11.html" class="spot" aria-label="미션 11 금목서 숲의 마지막 향기, 단계 고르기" style="left: 742px; top: 57px; width: 96px; height: 96px">
+<img src="assets/osmanthus.jpg" alt="금목서 꽃밭" style="object-position: 55% 75%">
+<div class="ring"></div>
+<div class="no">11</div>
+</a>
+<div class="tag" style="left: 790px; top: 165px; transform: translateX(-50%)">금목서<span class="petals" role="img" aria-label="꽃잎 4장 중 0장"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+
+<a href="stages-01.html" class="btn" style="position: absolute; left: 960px; top: 556px; width: 210px; height: 56px; font-size: 26px">
+<div class="bg"></div>
+<div class="in">모험 시작!
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14 H21 M14 7 L21 14 L14 21" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</a>
+
+</div>
+</div>
+</div>
+
+<svg width="1280" height="800" style="position: absolute; left: 0; top: 0; pointer-events: none" aria-hidden="true"><filter id="tooth" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.30  0 0 0 0 0.20  0 0 0 -1.4 0.95"/></filter><rect width="1280" height="800" filter="url(#tooth)" opacity="0.35"/></svg>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root{
+  /* 바탕과 종이 */
+  --bg:            #DCEAF7;  /* 화면 바탕 (연한 하늘색) */
+  --paper:         #FFFDF4;  /* 카드 */
+  --line:          #1F3E8C;  /* 모든 테두리와 제목 */
+  --text:          #1E2B3C;  /* 본문 */
+  --text-sub:      #34507A;  /* 보조 글자 */
+
+  /* 맵 */
+  --grass-1:       #8ED16A;
+  --grass-2:       #79C458;
+  --goal-ring:     #F2C230;  /* 도착 칸 테두리 */
+
+  /* 명령 블록 (계절이 바뀌어도 고정) */
+  --blk-forward:   #2A7D3A;  --blk-forward-line: #1D4D27;
+  --blk-left:      #2F62B8;  --blk-left-line:    #1B3A78;
+  --blk-right:     #F2C230;  --blk-right-line:   #8A6A00;
+  --blk-repeat:    #7B5EA7;  --blk-repeat-line:  #4A3270;
+
+  /* 상태 */
+  --accent:        #F7D44C;  /* 지금 도전, 배지 */
+  --hint:          #FBE9A6;  /* 힌트 상자 */
+  --chip:          #EAF2FF;  /* 명령 칩 */
+  --done:          #E3F3DF;  /* 완료 */
+  --error-bg:      #FAD9CF;  --error-line: #A8321E;  --error-text: #8E2F1C;
+  --locked-bg:     #F2EFE2;  --locked-line: #9AAFD2; --locked-text: #4A5C7A;
+
+  /* 계절별 땅 색 */
+  --spring-1:#8ED16A;  --spring-2:#79C458;
+  --berry-1: #FBD3DA;  --berry-2: #F6C2CB;
+  --summer-1:#D7E98F;  --summer-2:#C6E072;
+  --autumn-1:#FBE3B4;  --autumn-2:#F8D79A;
+  --night-1: #30479B;  --night-2: #273B87;
+
+  /* 모양 */
+  --r-card: 30px;  --r-chip: 16px;  --r-block: 24px;
+  --bw: 4px;                         /* 기본 테두리 두께 */
+  --shadow-card: 0 7px 0 rgba(31,62,140,.22);
+  --shadow-btn:  0 6px 0 #1D4D27;
+
+  /* 글자 */
+  --font-title: 'Jua', sans-serif;
+  --font-body:  'Noto Sans KR', sans-serif;
+  --fs-h1: 44px; --fs-h2: 32px; --fs-lead: 24px; --fs-body: 20px; --fs-sub: 17px;
+}
+
+/* 크레용 질감 필터. 각 화면의 <svg><defs>에 같은 내용이 들어 있다.
+   테두리와 면에만 걸고 글자에는 걸지 않는다 (글씨가 번진다). */
