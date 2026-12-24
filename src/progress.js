@@ -36,6 +36,7 @@ export const lastStage = () => { try { return idx(localStorage.getItem('pori-las
 export function applyCode(r) {
   r.done.forEach(id => done.add(id)); save();
   shop.own = [...new Set([...shop.own, ...r.own])]; shop.wear = r.wear; saveShop();
+  if (r.name) setKid(r.name);
 }
 export function setKid(v) {
   kid = v;

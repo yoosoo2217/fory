@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../data/stages.json' with { type: 'json' };
-import { makeCode, readCode } from '../src/savecode.js';
+import { makeCode, readCode, splitName } from '../src/savecode.js';
 
 const S = data.stages;
 const ITEMS = ['g-ribbon', 'g-hat', 'g-scarf', 'g-bag', 'r-ribbon', 'r-crown', 'r-scarf', 'r-vest'].map(id => ({id}));
@@ -41,4 +41,13 @@ test('이상한 코드는 null', () => {
 test('앞에서부터 깬 단계만 담는다 (중간이 빠지면 거기까지)', () => {
   const done = first(5); done.add(S[9].id);
   assert.deepEqual(readCode(makeCode(S, done, ITEMS, [], []), S, ITEMS).done, S.slice(0, 5).map(s => s.id));
+});
+
+test('이름이 앞에 붙어도 코드와 이름을 나눠 읽는다', () => {
+  assert.deepEqual(splitName('지민 8RH-05V'), {name: '지민', code: '8RH-05V'});
+  assert.deepEqual(splitName('  하 나  8rh 05v '), {name: '하 나', code: '8rh 05v'});
+  assert.deepEqual(splitName('Amy8RH05V'), {name: 'Amy', code: '8RH05V'});
+  assert.deepEqual(splitName('8RH-05V'), {name: '', code: '8RH-05V'});
+  assert.equal(splitName('아주아주긴이름입니다요 8RH-05V').name.length, 8);
+  assert.equal(splitName('지민').name, '');
 });

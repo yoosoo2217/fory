@@ -1,8 +1,8 @@
 // 포리의 마을, 포리의 집, 토끼 한마디
-import {makeCode, readCode} from '../savecode.js';
+import {makeCode, readCode, splitName} from '../savecode.js';
 import {ITEMS, M, MS, N, S} from '../data.js';
 import {applyCode, bloomed, curIndex, done, kid, petals, shop} from '../progress.js';
-import {$, arrow, backBtn, br, bunny, call, closeOverlay, go, nm, onTap, overlay, pori, show, topbar, use} from '../ui.js';
+import {$, arrow, backBtn, br, bunny, call, closeOverlay, esc, go, nm, onTap, overlay, pori, show, topbar, use} from '../ui.js';
 
 // ---------- 포리의 마을 ----------
 // 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
@@ -47,12 +47,12 @@ go.code = msg => {
   const code = makeCode(S, done, ITEMS, shop.own, shop.wear);
   overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
     <div class="jua" style="font-size:40px;color:#1F3E8C">이어하기 코드</div>
-    <div class="say">${br('다른 기기에서 이 코드를 넣으면 꽃잎이랑 장식을 그대로 이어서 할 수 있어.')}</div>
-    <div class="jua" role="img" aria-label="이어하기 코드 ${code.split('').join(' ')}" style="font-size:60px;letter-spacing:8px;color:#2A7D3A;background:#EAF2FF;border-radius:22px;padding:4px 30px">${code}</div>
+    <div class="say">${br(kid ? '다른 기기에서 이름이랑 코드를 같이 넣으면 이름, 꽃잎, 장식을 그대로 이어서 할 수 있어.' : '다른 기기에서 이 코드를 넣으면 꽃잎이랑 장식을 그대로 이어서 할 수 있어.')}</div>
+    <div class="jua" role="img" aria-label="이어하기 코드 ${kid ? esc(kid) + ', ' : ''}${code.split('').join(' ')}" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:24px;font-size:56px;color:#2A7D3A;background:#EAF2FF;border-radius:22px;padding:4px 30px">${kid ? `<span style="color:#1F3E8C">${esc(kid)}</span>` : ''}<span style="letter-spacing:8px">${code}</span></div>
     <div style="width:100%;border-top:3px dashed #B8C6DE"></div>
-    <label for="codein" style="font-size:19px;font-weight:700;color:#34507A">다른 기기에서 받은 코드가 있으면 여기에 넣어 줘</label>
+    <label for="codein" style="font-size:19px;font-weight:700;color:#34507A">다른 기기에서 받은 이름이랑 코드가 있으면 여기에 넣어 줘</label>
     <div style="display:flex;gap:12px;width:100%;height:64px">
-      <input id="codein" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: ${code}"
+      <input id="codein" maxlength="20" autocomplete="off" spellcheck="false" placeholder="예: ${kid ? esc(kid) + ' ' : ''}${code}"
         style="flex:1;min-width:0;box-sizing:border-box;border:3px solid #1F3E8C;border-radius:18px;background:#FFFFFF;font:inherit;font-size:26px;font-weight:700;letter-spacing:4px;text-align:center;color:#1E2B3C">
       <button class="pill" style="width:150px" ${onTap('loadCode')}><div class="bg"></div><div class="in">불러오기</div></button>
     </div>
@@ -62,9 +62,10 @@ go.code = msg => {
   $('codein').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) loadCode(); });
 };
 export function loadCode() {
-  const r = readCode($('codein').value, S, ITEMS);
-  if (!r) return go.code('코드를 다시 확인해 줘. 글자 6개야!');
-  applyCode(r);
-  go.village(); // 위쪽 꽃 수를 새로 그림
-  go.say(`이어하기 코드를 불러왔어! 꽃잎 ${r.done.length}장이 그대로야. 이어서 모험하자!`);
+  const {name, code} = splitName($('codein').value);
+  const r = readCode(code, S, ITEMS);
+  if (!r) return go.code('코드를 다시 확인해 줘. 코드는 글자 6개야!');
+  applyCode({...r, name});
+  go.village(); // 위쪽 꽃 수·이름을 새로 그림
+  go.say(`${name ? call() + ', ' : ''}이어하기 코드를 불러왔어! 꽃잎 ${r.done.length}장이 그대로야. 이어서 모험하자!`);
 }
