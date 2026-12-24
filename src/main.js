@@ -1,5 +1,6 @@
 // 포리 게임. 단계·꽃 데이터는 data/stages.json 한 곳에서만 관리한다
 import data from '../data/stages.json';
+import {DIR, count as countOf, expand as expandOf, step as stepOf, simulate, solve as solveOf, isOpen} from './engine.js';
 
 const S = data.stages, M = data.missions;
 const N = Object.keys(M).length, MS = Object.keys(M).map(Number);
@@ -10,7 +11,6 @@ const B = {
   R:   {label:'오른쪽으로 돌기', bg:'#F2C230', bd:'#8A6A00', fg:'#1E2B3C', d:'M8 27 V16 H25 M19 9 L26 16 L19 23'},
   REP: {label:'반복', bg:'#7B5EA7', bd:'#4A3270', fg:'#FFFFFF', d:'M27 17 a10 10 0 1 1 -3 -7.1 M27 5 V11 H21'}
 };
-const DIR = [[0,-1],[1,0],[0,1],[-1,0]]; // N, E, S, W
 const $ = id => document.getElementById(id);
 // 문장마다 한 덩어리로 나누고, 덩어리 안에서 줄 길이를 고르게 (한 글자만 다음 줄로 떨어지는 것 방지)
 const br = t => t.split(/(?<=[.?!]) (?=\S)/).map(x => `<span class="ln">${x}</span>`).join('');
@@ -86,7 +86,7 @@ function dressed(sym, who, w, h, label) {
 const pori = (w, h) => dressed('girl', 'g', w, h, '포리');
 const bunny = (w, h) => dressed('rabbit', 'r', w, h, '토끼 친구');
 const idx = id => S.findIndex(s => s.id === id);
-const open = i => i === 0 || done.has(S[i - 1].id);
+const open = i => isOpen(S, done, i);
 const petals = m => S.filter(s => s.mission === m && done.has(s.id)).length;
 const bloomed = () => MS.filter(m => petals(m) === 4).length;
 const curIndex = () => { const i = S.findIndex(s => !done.has(s.id)); return i < 0 ? S.length - 1 : i; };
@@ -282,7 +282,7 @@ go.stages = m => {
 
 // ---------- 코딩 놀이터 (단계 수행) ----------
 let st, si, prog, running = false, pos;
-const count = () => prog.reduce((n, b) => n + 1 + (b.body ? b.body.length : 0), 0);
+const count = () => countOf(prog);
 const openRep = () => { const l = prog[prog.length - 1]; return l && l.c === 'REP' && l.open ? l : null; };
 
 go.play = i => {
@@ -368,20 +368,7 @@ function tutTick() {
 
 // ---------- 토끼 힌트 ----------
 let hintLv = 0;
-// 꽃까지 가는 가장 짧은 명령 줄 (이 단계에서 쓸 수 있는 돌기만 씀)
-function solve() {
-  const k = (x, y, d) => x + ',' + y + ',' + d, q = [[st.start[0], st.start[1], st.dir, []]], seen = new Set([k(st.start[0], st.start[1], st.dir)]);
-  while (q.length) {
-    const [x, y, d, p] = q.shift();
-    for (const c of ['F', 'L', 'R'].filter(c => st.blocks.includes(c))) {
-      const n = step({x, y, dir: d, turn: 0}, c);
-      if (n.r === 'out' || n.r === 'tree') continue;
-      if (n.r === 'goal') return [...p, c];
-      if (!seen.has(k(n.x, n.y, n.dir))) { seen.add(k(n.x, n.y, n.dir)); q.push([n.x, n.y, n.dir, [...p, c]]); }
-    }
-  }
-  return [];
-}
+const solve = () => solveOf(st);
 function hint() {
   if (running) return;
   hintLv = Math.min(3, hintLv + 1);
@@ -550,41 +537,22 @@ function undo() {
 }
 function clearProg() { prog = []; sel = null; side(); }
 
-// 반복은 펼쳐서 한 줄로 만든 뒤 차례대로 실행
-function expand() {
-  const out = [];
-  prog.forEach((b, i) => {
-    if (b.c !== 'REP') return out.push({c: b.c, ref: 'b' + i});
-    for (let k = 0; k < b.n; k++) b.body.forEach((x, j) => out.push({c: x.c, ref: `b${i}-${j}`, loop: 'b' + i, it: k + 1}));
-  });
-  return out;
-}
-// 한 걸음 계산. 결과: 'ok' | 'out' | 'tree' | 'goal'
-function step(p, c) {
-  if (c === 'L') return {...p, dir: (p.dir + 3) % 4, turn: p.turn - 1, r: 'ok'};
-  if (c === 'R') return {...p, dir: (p.dir + 1) % 4, turn: p.turn + 1, r: 'ok'};
-  const x = p.x + DIR[p.dir][0], y = p.y + DIR[p.dir][1];
-  if (x < 0 || y < 0 || x >= st.grid || y >= st.grid) return {...p, r: 'out'};
-  if (st.trees.some(([a, b]) => a === x && b === y)) return {...p, r: 'tree'};
-  return {...p, x, y, r: x === st.goal[0] && y === st.goal[1] ? 'goal' : 'ok'};
-}
+const expand = () => expandOf(prog);
+const step = (p, c) => stepOf(st, p, c);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
   if (running || !prog.length) return;
   const r = openRep(); if (r) r.open = false;
   running = true; sel = null; resetGirl(); side();
   await wait(400);
-  const list = expand();
-  let n = 0, lastLoop = null;
-  for (const cmd of list) {
-    n++;
+  let lastLoop = null;
+  for (const {cmd, next} of simulate(st, pos, prog)) {
     if (lastLoop && lastLoop !== cmd.loop) markLoop(lastLoop, Infinity);
     if (cmd.loop) markLoop(cmd.loop, cmd.it);
     lastLoop = cmd.loop;
     document.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
     $(cmd.ref).classList.add('now'); if (cmd.loop) $(cmd.loop).classList.add('now');
     $(cmd.ref).scrollIntoView({block: 'nearest'});
-    const next = step(pos, cmd.c);
     if (next.r === 'out' || next.r === 'tree') {
       const [dx, dy] = DIR[pos.dir], cs = 450 / st.grid;
       $('me').animate([{translate: '0 0'}, {translate: `${dx * cs * .35}px ${dy * cs * .35}px`, offset: .35}, {translate: `${-dx * 6}px ${-dy * 6}px`, offset: .6}, {translate: '0 0'}], {duration: 620, easing: 'ease-out'});

@@ -16,38 +16,52 @@
 
 ## 바로 열어 보기
 
-`app.html`을 열면 실제로 플레이할 수 있는 게임이 열립니다. 첫 화면 → 포리의 마을(집·게시판=꽃 도감·꽃 가게·분수·다리=숲 지도) → 숲 지도 → 단계 고르기 → 코딩 놀이터(블록 쌓기·되돌리기·반복·걷기) → 성공/다시 생각해 보자 → 단계 완료 → 모험 완료 → 꽃 도감까지 꽃 11송이 × 4단계 = 44단계가 `data/stages.json` 기준으로 이어지고, 진행 상황은 브라우저에 저장됩니다(키 `pori-done-v2`, 꽃 도감의 "처음부터 다시 하기"로 지움). 꽃 가게에서는 단계를 처음 깰 때마다 받는 씨앗(1단계에 1개)으로 포리·토끼 장식 8가지를 사서 입힐 수 있고, 입힌 장식은 숲 지도·단계 판·집 등 포리와 토끼가 나오는 모든 화면에 보입니다(키 `pori-shop-v1`, 물건과 값은 app.html 의 `ITEMS`). 처음 모험을 시작할 때 아이 이름을 묻고(건너뛸 수 있음, 키 `pori-name`, 이 기기에만 저장), 토끼와 포리가 "지민아"처럼 아이를 불러 줍니다. 이름은 포리의 집에서 바꿀 수 있고, "처음부터 다시 하기"를 누르면 이름도 지워집니다.
-단계는 `tools/build_stages.py` 의 `ORDER` 에서 고치고 `python tools/build_stages.py` 를 실행하세요. 모든 단계가 블록 제한 안에서 풀리는지 검사한 뒤 `data/stages.json` 과 `app.html` 의 `S`·`K` 를 함께 고칩니다.
-화면 시안 파일도 11송이·44단계 기준입니다. 꽃(`app.html` 의 `M`)이나 단계를 바꾼 뒤 `python tools/build_mockups.py` 를 실행하면 `stages-01~11.html`, `map.html` 의 꽃 자리, `collection.html` 카드, `complete.html` 스티커 줄, `stage-sheet.html` 을 다시 만듭니다. 미션 01 흐름 시안(이야기~모험 완료)은 데이지 기준입니다. 첫 화면과 마을은 시안 없이 `app.html` 에만 있습니다.
-`index.html`은 화면 파일 목록입니다.
-VS Code에서는 **Live Server** 확장을 쓰면 편합니다. 설치 후 `index.html`에서 우클릭 → *Open with Live Server*.
+`npm run dev` 로 띄운 주소(보통 http://localhost:5173)를 열면 실제로 플레이할 수 있는 게임이 열립니다. 첫 화면 → 포리의 마을(집·게시판=꽃 도감·꽃 가게·분수·다리=숲 지도) → 숲 지도 → 단계 고르기 → 코딩 놀이터(블록 쌓기·되돌리기·반복·걷기) → 성공/다시 생각해 보자 → 단계 완료 → 모험 완료 → 꽃 도감까지 꽃 11송이 × 4단계 = 44단계가 `data/stages.json` 기준으로 이어지고, 진행 상황은 브라우저에 저장됩니다(키 `pori-done-v2`, 꽃 도감의 "처음부터 다시 하기"로 지움). 꽃 가게에서는 단계를 처음 깰 때마다 받는 씨앗(1단계에 1개)으로 포리·토끼 장식 8가지를 사서 입힐 수 있고, 입힌 장식은 숲 지도·단계 판·집 등 포리와 토끼가 나오는 모든 화면에 보입니다(키 `pori-shop-v1`, 물건과 값은 src/main.js 의 `ITEMS`). 처음 모험을 시작할 때 아이 이름을 묻고(건너뛸 수 있음, 키 `pori-name`, 이 기기에만 저장), 토끼와 포리가 "지민아"처럼 아이를 불러 줍니다. 이름은 포리의 집에서 바꿀 수 있고, "처음부터 다시 하기"를 누르면 이름도 지워집니다.
+단계는 `tools/build_stages.py` 의 `ORDER` 에서 고치고 `python tools/build_stages.py` 를 실행하세요. 모든 단계가 블록 제한 안에서 풀리는지 검사한 뒤 `data/stages.json` 을 다시 씁니다. 게임은 이 파일 하나만 읽습니다(꽃 정보는 `missions`, 단계 설명·토끼 힌트 1은 각 단계의 `intro`·`hint`).
+화면 시안 파일도 11송이·44단계 기준입니다. 꽃(`data/stages.json` 의 `missions`)이나 단계를 바꾼 뒤 `python tools/build_mockups.py` 를 실행하면 `stages-01~11.html`, `map.html` 의 꽃 자리(위치는 src/main.js 의 `SPOTS`), `collection.html` 카드, `complete.html` 스티커 줄, `stage-sheet.html` 을 다시 만듭니다. 미션 01 흐름 시안(이야기~모험 완료)은 데이지 기준입니다. 첫 화면과 마을은 시안 없이 게임에만 있습니다.
+화면 시안 목록은 `public/design/index.html` 입니다(게임 주소 뒤에 `design/` 을 붙이면 열림).
 
-빌드 과정은 없습니다. 순수 HTML + CSS + 인라인 SVG라 그냥 열면 보입니다.
+## 실행과 검사
+
+Vite + 순수 JavaScript 입니다. 처음 한 번 `npm install` 을 하고:
+
+| 명령 | 하는 일 |
+|---|---|
+| `npm run dev` | 개발용으로 띄우기 (고치면 바로 반영) |
+| `npm test` | 게임 규칙 자동 검사 (44단계가 모두 풀리는지, 숲 밖·나무 판정, 반복 횟수, 블록 개수, 꽃 도착 후 멈춤, 단계 잠금) |
+| `npm run build` | 배포용 파일을 `dist/` 에 만들기 (`npm run preview` 로 미리 보기) |
+
+파일을 더블클릭해서는 열리지 않습니다(모듈 스크립트라 서버로 띄워야 함). 그림 경로는 상대 경로(`base: './'`)라 GitHub Pages 의 하위 주소에서도 그대로 보입니다.
 
 ## 폴더 구조
 
 ```
 codeforest-design/
-├─ app.html                플레이할 수 있는 게임 (여기서 시작)
-├─ index.html              화면 목록
-├─ map.html                1. 숲 지도
-├─ stages-01.html          2. 단계 고르기 (미션 01)
-├─ story.html              3. 미션 이야기
-├─ playground.html         4. 코딩 놀이터
-├─ undo.html               4+. 되돌리기 (마지막 명령을 뺀 상태)
-├─ running.html            5. 걷는 중 (현재 명령 강조)
-├─ fix.html                6. 다시 생각해 보자 (실패)
-├─ stage-clear.html        7. 단계 완료 (꽃잎 1장)
-├─ complete.html           8. 모험 완료 (미션 전체)
-├─ collection.html         9. 나의 꽃 도감
-├─ stages-02~11.html       단계 고르기 (미션 02~11, 진행 상태별)
-├─ stage-1-1.html          단계 수행 · 가장 쉬운 단계
-├─ stage-5-2.html          단계 수행 · 반복 블록이 나오는 단계
-├─ stage-8-1.html          단계 수행 · 블록 개수가 제한되는 단계
-├─ stage-sheet.html        44단계 설계도 (한눈에 보기)
-├─ assets/                 배경 일러스트, 프로필 사진
-├─ css/tokens.css          색·글꼴·모양 정리
-└─ data/stages.json        44단계 맵 데이터
+├─ index.html              게임 (SVG 그림 정의 + CSS)
+├─ src/main.js             화면과 조작
+├─ src/engine.js           게임 규칙 (이동·충돌 판정, 반복 펼치기, 블록 수, 힌트 길찾기, 단계 잠금)
+├─ tests/engine.test.js    규칙 자동 검사 (npm test)
+├─ data/stages.json        꽃 11송이 정보 + 44단계 맵 데이터 (단일 관리)
+├─ public/assets/          배경 일러스트, 꽃 가게 장식 그림
+├─ public/design/          화면 시안 (정적 HTML, 아래 목록)
+│  ├─ index.html           화면 목록
+│  ├─ map.html             1. 숲 지도
+│  ├─ stages-01.html       2. 단계 고르기 (미션 01)
+│  ├─ story.html           3. 미션 이야기
+│  ├─ playground.html      4. 코딩 놀이터
+│  ├─ undo.html            4+. 되돌리기 (마지막 명령을 뺀 상태)
+│  ├─ running.html         5. 걷는 중 (현재 명령 강조)
+│  ├─ fix.html             6. 다시 생각해 보자 (실패)
+│  ├─ stage-clear.html     7. 단계 완료 (꽃잎 1장)
+│  ├─ complete.html        8. 모험 완료 (미션 전체)
+│  ├─ collection.html      9. 나의 꽃 도감
+│  ├─ stages-02~11.html    단계 고르기 (미션 02~11, 진행 상태별)
+│  ├─ stage-1-1.html       단계 수행 · 가장 쉬운 단계
+│  ├─ stage-5-2.html       단계 수행 · 반복 블록이 나오는 단계
+│  ├─ stage-8-1.html       단계 수행 · 블록 개수가 제한되는 단계
+│  ├─ stage-sheet.html     44단계 설계도 (한눈에 보기)
+│  └─ css/tokens.css    색·글꼴·모양 정리
+└─ tools/                  단계 생성·검사(build_stages.py), 시안 다시 만들기(build_mockups.py)
 ```
 
 ## 화면 흐름
@@ -140,6 +154,6 @@ function step(state, cmd) {
 ## 알아 두실 점
 
 - **캐릭터 그림은 임시입니다.** 포리·토끼·꽃·나무는 코드로 그린 SVG라 그림책 느낌이 원본만큼 섬세하지 않습니다. 정식 일러스트로 교체하는 것을 전제로 만들었습니다.
-- **`assets/` 의 꽃밭 배경 11장, 마을(`village.jpg`), 첫 화면(`landing.jpg`), 꽃 가게(`shop.jpg`)와 장식 8개(`assets/shop/*.png`, 원본 시안은 `drafts/shop-design.png`)는 팀이 직접 그린 그림입니다** (첫 화면 그림 안에 FORY 글씨가 들어 있음). 예전에 코드로 그린 배경은 `drafts/` 와 `tools/gen_bg.py` 에 남아 있습니다. 예전 외부 일러스트는 `_old-assets-do-not-deploy/` 로 옮겨 두었으니 배포에 넣지 마세요. 아이·토끼 그림(`avatar.svg`, app.html 의 girl / rabbit 심볼)도 직접 그린 것입니다.
+- **`public/assets/` 의 꽃밭 배경 11장, 마을(`village.jpg`), 첫 화면(`landing.jpg`), 꽃 가게(`shop.jpg`)와 장식 8개(`assets/shop/*.png`, 원본 시안은 `drafts/shop-design.png`)는 팀이 직접 그린 그림입니다** (첫 화면 그림 안에 FORY 글씨가 들어 있음). 예전에 코드로 그린 배경은 `drafts/` 와 `tools/gen_bg.py` 에 남아 있습니다. 예전 외부 일러스트는 `_old-assets-do-not-deploy/` 로 옮겨 두었으니 배포에 넣지 마세요. 아이·토끼 그림(`avatar.svg`, app.html 의 girl / rabbit 심볼)도 직접 그린 것입니다.
 - **반응형이 아닙니다.** 1280×800 고정입니다. 실제 이용 기기(태블릿/PC)를 정한 뒤 대응 범위를 정하면 됩니다.
 - **44단계 중 화면으로 그린 것은 4개입니다** (1-1, 5-2, 8-1, 단계 완료). 나머지는 맵 데이터만 바꾸면 되는 수준이라 화면을 따로 그리지 않았습니다.
