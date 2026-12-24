@@ -113,3 +113,4 @@ button.chip{display:block;width:100%;border:none;background:none;padding:0;text-
 .hint{display:flex;align-items:center;gap:10px;background:#FBE9A6;border-radius:18px;padding:12px 18px;font-size:21px;font-weight:700;word-break:keep-all}
 .ln{display:block;text-wrap:balance}
 .tooth{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10}
+#frame.resizing .bg,#frame.resizing .ring,#frame.resizing .boardline{filter:none!important}
