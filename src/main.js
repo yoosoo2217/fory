@@ -17,6 +17,8 @@ const br = t => t.split(/(?<=[.?!]) (?=\S)/).map(x => `<span class="ln">${x}</sp
 const icon = (c, color, s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 34 34" aria-hidden="true"><path d="${B[c].d}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const arrow = (color='#1F3E8C', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 28 28" aria-hidden="true"><path d="M6 14 H21 M14 7 L21 14 L14 21" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const back = `<svg width="30" height="30" viewBox="0 0 26 26" aria-hidden="true"><path d="M17 5 L8 13 L17 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// 버튼 할 일: onTap('go.play', 3) → data-on 속성. 맨 아래 click 하나가 받아서 실행
+const onTap = (fn, ...a) => `data-on="${esc(JSON.stringify([fn, ...a]))}"`;
 const use = (id, w, h=w, label) => `<svg width="${w}" height="${h}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><use href="#${id}" width="${w}" height="${h}"/></svg>`;
 
 // ---------- 진행 상태 (브라우저에 저장) ----------
@@ -42,20 +44,21 @@ function askName(next) {
     <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${br('안녕! 나는 포리의 토끼 친구야. 네 이름은 뭐야?')}</div></div>
     <label for="kidname" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">내 이름</label>
     <input id="kidname" maxlength="8" autocomplete="off" placeholder="이름을 써 줘" value="${kid ? esc(kid) : ''}"
-      onkeydown="if (event.key === 'Enter' && !event.isComposing) setName(this.value)"
       style="width:100%;box-sizing:border-box;height:60px;border:3px solid #1F3E8C;border-radius:18px;background:#FFFFFF;font:inherit;font-size:22px;font-weight:700;text-align:center;color:#1E2B3C">
     <div style="display:flex;gap:14px;width:100%;height:76px">
-      <button class="pill" style="width:200px" onclick="setName('')"><div class="bg"></div><div class="in">건너뛰기</div></button>
-      <button class="btn" style="flex:1;font-size:30px" onclick="setName($('kidname').value)"><div class="bg"></div><div class="in">좋아!${arrow('#FFFFFF')}</div></button>
+      <button class="pill" style="width:200px" ${onTap('setName', '')}><div class="bg"></div><div class="in">건너뛰기</div></button>
+      <button class="btn" style="flex:1;font-size:30px" ${onTap('nameOk')}><div class="bg"></div><div class="in">좋아!${arrow('#FFFFFF')}</div></button>
     </div></div></div>`);
+  $('kidname').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) setName(e.target.value); });
   setTimeout(() => $('kidname') && $('kidname').focus(), 50);
 }
 function setName(v) {
   kid = v.replace(/\s+/g, ' ').trim().slice(0, 8);
   try { localStorage.setItem('pori-name', kid); } catch (e) {}
-  closeOverlay(); (nameNext || go.village)();
+  closeOverlay(); go[nameNext || 'village']();
 }
-const start = () => kid === null ? askName(go.village) : go.village();
+const start = () => kid === null ? askName('village') : go.village();
+const nameOk = () => setName($('kidname').value);
 
 // ---------- 꽃 가게 물건: 포리(g)·토끼(r) 장식 ----------
 // at = 캐릭터 그림(viewBox) 안에서 [가운데 x, 가운데 y, 너비]. svg가 있으면 오린 그림 대신 몸에 맞게 그린 모양을 씀. 같은 slot은 하나만 입음
@@ -103,11 +106,11 @@ const dots = m => `<span class="dots" role="img" aria-label="꽃잎 4장 중 ${p
 
 function topbar(left) {
   return `<div class="top">${left}
-  <button class="paper round" style="height:72px" onclick="go.collection()"><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px">
+  <button class="paper round" style="height:72px" ${onTap('go.collection')}><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px">
     ${use('forget', 34)}<span style="font-size:21px;font-weight:700">포리의 꽃 도감</span>
     <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 12px;font-size:18px;font-weight:700">${bloomed()} / ${N}</span></div></button></div>`;
 }
-const backBtn = (onclick, label) => `<button class="paper round" style="height:72px" onclick="${onclick}" aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
+const backBtn = (label, ...act) => `<button class="paper round" style="height:72px" ${onTap(...act)} aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
 const show = html => { const t = $('tut'); if (t) t.remove(); $('screen').innerHTML = html; };
 const overlay = html => { closeOverlay(); $('frame').insertAdjacentHTML('beforeend', `<div class="dim" id="dim">${html}</div>`); };
 const closeOverlay = () => { const d = $('dim'); if (d) d.remove(); };
@@ -136,13 +139,13 @@ go.map = () => {
   const d = smoothPath([MAP_START, ...MS.map(m => SPOTS[m])]);
   const spots = MS.map(m => {
     const [cx, cy] = SPOTS[m], on = missionOpen(m), isCur = m === cur, size = isCur ? 112 : 96;
-    return `<button class="spot ${on ? '' : 'locked'}" ${on ? `onclick="go.stages(${m})"` : 'disabled'} aria-label="미션 ${pad(m)} ${M[m].title}${on ? '' : ' (잠겨 있어요)'}" style="left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px${on ? '' : ';opacity:1'}">
+    return `<button class="spot ${on ? '' : 'locked'}" ${on ? `${onTap('go.stages', m)}` : 'disabled'} aria-label="미션 ${pad(m)} ${M[m].title}${on ? '' : ' (잠겨 있어요)'}" style="left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px${on ? '' : ';opacity:1'}">
       ${isCur ? `<div style="position:absolute;left:-10px;top:-10px;width:${size + 20}px;height:${size + 20}px;box-sizing:border-box;border:5px dashed #F2C230;border-radius:50%;filter:url(#crayon)"></div>` : ''}
       <img src="assets/${M[m].img}" alt="" style="object-position:${M[m].pos}"><div class="ring" ${on ? '' : 'style="border-color:#9AAFD2;border-style:dashed"'}></div>
       <div class="n" ${isCur ? 'style="background:#F7D44C"' : ''}>${on ? m : use('lock', 26)}</div></button>
       <div class="tag" style="left:${cx}px;top:${cy + 60}px;transform:translateX(-50%);${isCur ? 'background:#F7D44C' : ''}">${M[m].name}${dots(m)}</div>`;
   }).join('');
-  show(`<div class="scr">${topbar(`<div class="row">${backBtn('go.village()', '마을')}${LOGO}</div>`)}
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn('마을', 'go.village')}${LOGO}</div>`)}
     <div class="paper" style="flex:1;min-height:0"><div class="bg" style="background:repeating-linear-gradient(35deg,rgba(255,255,255,.22) 0 3px,transparent 3px 11px),#A5D97C"></div>
     <div class="in" style="overflow:hidden;border-radius:30px">
       <svg width="1200" height="646" style="position:absolute;left:0;top:0" aria-hidden="true"><g filter="url(#crayon)"><path d="${d}" fill="none" stroke="#B59456" stroke-width="34" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F8EBC0" stroke-width="24" stroke-linecap="round"/></g></svg>
@@ -150,7 +153,7 @@ go.map = () => {
       <div style="position:absolute;left:92px;top:358px">${pori(84, 118)}</div>
       <div style="position:absolute;left:32px;top:420px;transform:scaleX(-1)">${bunny(58, 58)}</div>
       ${spots}
-      <button class="btn" style="position:absolute;left:960px;top:556px;width:210px;height:56px;font-size:26px" onclick="go.stages(${cur})"><div class="bg"></div><div class="in">모험 시작!${arrow('#FFFFFF')}</div></button>
+      <button class="btn" style="position:absolute;left:960px;top:556px;width:210px;height:56px;font-size:26px" ${onTap('go.stages', cur)}><div class="bg"></div><div class="in">모험 시작!${arrow('#FFFFFF')}</div></button>
     </div></div></div>`);
 };
 
@@ -166,26 +169,26 @@ go.home = () => {
         <span class="jua" style="font-size:34px;color:#5E3B10">포리와 함께 걷는 코딩 숲길</span></div>
       <div class="jua" style="font-size:26px;color:#1E3A24;text-align:center;line-height:1.35;margin-top:4px;text-shadow:0 0 8px #FFFDF4,0 0 4px #FFFDF4">작은 명령이 모여,<br>커다란 꽃을 피워요!</div>
     </div>
-    <button class="btn" style="position:absolute;left:490px;top:500px;width:300px;height:86px;font-size:38px" onclick="start()"><div class="bg"></div><div class="in">${use('daisy', 44)}모험 시작!${arrow('#FFFFFF', 30)}</div></button>
+    <button class="btn" style="position:absolute;left:490px;top:500px;width:300px;height:86px;font-size:38px" ${onTap('start')}><div class="bg"></div><div class="in">${use('daisy', 44)}모험 시작!${arrow('#FFFFFF', 30)}</div></button>
   </div>`);
 };
 
 // ---------- 포리의 마을 ----------
 // 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
 const PLACES = [
-  [184, 94, 255, 225, '포리의 집', 'go.house()'],
-  [711, 196, 157, 127, '꽃 도감 게시판', 'go.collection()'],
-  [984, 225, 229, 200, '꽃 가게', 'go.shop()'],
-  [580, 344, 153, 102, '반짝 분수', `go.say('분수 물이 반짝반짝! 오늘도 포리랑 힘내자!')`],
-  [984, 468, 246, 136, '숲으로 가는 다리', 'go.map()']
+  [184, 94, 255, 225, '포리의 집', ['go.house']],
+  [711, 196, 157, 127, '꽃 도감 게시판', ['go.collection']],
+  [984, 225, 229, 200, '꽃 가게', ['go.shop']],
+  [580, 344, 153, 102, '반짝 분수', ['go.say', '분수 물이 반짝반짝! 오늘도 포리랑 힘내자!']],
+  [984, 468, 246, 136, '숲으로 가는 다리', ['go.map']]
 ];
 go.village = () => {
   closeOverlay();
-  const spots = PLACES.map(([l, tp, w, h, name, act], k) => `<button class="place" onclick="${act}" aria-label="${name}" style="left:${l}px;top:${tp}px;width:${w}px;height:${h}px">
+  const spots = PLACES.map(([l, tp, w, h, name, act], k) => `<button class="place" ${onTap(...act)} aria-label="${name}" style="left:${l}px;top:${tp}px;width:${w}px;height:${h}px">
       <span class="plabel ${k === 4 ? 'go' : ''}">${name}${k === 4 ? arrow('#FFFFFF', 22) : ''}</span></button>`).join('');
   show(`<div style="position:relative;height:100%;overflow:hidden">
     <img src="assets/village.jpg" alt="포리의 마을: 집, 분수, 게시판, 꽃 가게, 숲으로 가는 다리" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-    <div style="position:absolute;left:40px;right:40px;top:24px">${topbar(backBtn('go.home()', '처음 화면'))}</div>
+    <div style="position:absolute;left:40px;right:40px;top:24px">${topbar(backBtn('처음 화면', 'go.home'))}</div>
     ${spots}
     <div class="paper" style="position:absolute;left:40px;top:640px;width:420px"><div class="bg" style="border-radius:24px"></div><div class="in row" style="gap:12px;padding:12px 16px">${bunny(56, 56)}
       <div style="font-size:20px;font-weight:700;line-height:1.35">${br(`${call()}, 여기는 포리의 마을이야. 다리를 건너면 꽃이 피는 숲이야!`)}</div></div></div>
@@ -197,15 +200,15 @@ go.shop = say => {
   const n = seeds();
   const card = t => {
     const own = shop.own.includes(t.id), wear = shop.wear.includes(t.id), can = n >= t.price;
-    const b = own ? `<button class="${wear ? 'pill' : 'btn'}" onclick="shopTap('${t.id}')"><div class="bg"></div><div class="in">${wear ? '벗기' : '입히기'}</div></button>`
-      : `<button class="pill" ${can ? '' : 'disabled'} onclick="shopTap('${t.id}')" aria-label="${t.name}, 씨앗 ${t.price}개로 사기"><div class="bg"></div><div class="in">${seedIcon(20)}${t.price}개로 사기</div></button>`;
+    const b = own ? `<button class="${wear ? 'pill' : 'btn'}" ${onTap('shopTap', t.id)}><div class="bg"></div><div class="in">${wear ? '벗기' : '입히기'}</div></button>`
+      : `<button class="pill" ${can ? '' : 'disabled'} ${onTap('shopTap', t.id)} aria-label="${t.name}, 씨앗 ${t.price}개로 사기"><div class="bg"></div><div class="in">${seedIcon(20)}${t.price}개로 사기</div></button>`;
     return `<div class="item ${wear ? 'on' : ''}"><div class="pic"><img src="assets/shop/${t.id}.png" alt=""></div><div class="nm">${t.name}</div>${b}</div>`;
   };
   const group = (who, title) => `<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><div><span class="shopchip">${title}</span></div>
     <div style="display:flex;gap:4px">${ITEMS.filter(t => t.who === who).map(card).join('')}</div></div>`;
   const text = say || (n ? `${call()}, 마음에 드는 걸 골라 봐!` + ' 씨앗은 단계를 처음 깰 때마다 하나씩 생겨.' : '씨앗은 단계를 처음 깰 때마다 하나씩 생겨. 숲에 가서 모아 오자!');
   show(`<div class="scr">
-    <div class="top">${backBtn('go.village()', '마을')}
+    <div class="top">${backBtn('마을', 'go.village')}
       <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px" role="status">${seedIcon(30)}<span style="font-size:21px;font-weight:700">남은 씨앗</span>
         <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 14px;font-size:20px;font-weight:700">${n}개</span></div></div></div>
     <div class="paper" style="height:300px;flex-shrink:0"><div class="bg"></div><div class="in" style="overflow:hidden;border-radius:30px">
@@ -235,17 +238,17 @@ function shopTap(id) {
 }
 go.say = text => overlay(`<div class="paper card" style="width:560px"><div class="bg" style="background:#FFFDF4"></div><div class="in">
     <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${br(text)}</div></div>
-    <button class="btn" style="width:100%;height:72px;font-size:28px" onclick="closeOverlay()"><div class="bg"></div><div class="in">알았어!</div></button></div></div>`);
+    <button class="btn" style="width:100%;height:72px;font-size:28px" ${onTap('closeOverlay')}><div class="bg"></div><div class="in">알았어!</div></button></div></div>`);
 go.house = () => {
   const b = bloomed(), cur = S[curIndex()].mission;
   overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
     <div class="jua" style="font-size:40px;color:#1F3E8C">포리의 집</div>
     <div class="row" style="gap:20px">${pori(90, 126)}<div class="say" style="text-align:left">${kid ? `<span class="ln">${call()}, 어서 와!</span>` : ''}${b ? `꽃을 ${b}송이 피웠어!<br>` : ''}${br(b === N ? '숲의 꽃을 모두 피웠어. 정말 대단해!' : `다음은 ${M[cur].name} 꽃밭이야.`)}</div></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">${MS.map(m => petals(m) === 4 ? use(M[m].flower, 44, 44, M[m].name) : `<span style="width:44px;height:44px;box-sizing:border-box;border:3px dashed #9AAFD2;border-radius:50%"></span>`).join('')}</div>
-    <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" onclick="askName(go.house)">${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
+    <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('askName', 'house')}>${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
     <div style="display:flex;gap:14px;width:100%;height:76px">
-      <button class="pill" style="width:200px" onclick="closeOverlay()"><div class="bg"></div><div class="in">닫기</div></button>
-      <button class="btn" style="flex:1;font-size:28px" onclick="go.stages(${cur})"><div class="bg"></div><div class="in">이어서 모험하기${arrow('#FFFFFF')}</div></button>
+      <button class="pill" style="width:200px" ${onTap('closeOverlay')}><div class="bg"></div><div class="in">닫기</div></button>
+      <button class="btn" style="flex:1;font-size:28px" ${onTap('go.stages', cur)}><div class="bg"></div><div class="in">이어서 모험하기${arrow('#FFFFFF')}</div></button>
     </div></div></div>`);
 };
 
@@ -257,15 +260,15 @@ go.stages = m => {
     const i = idx(s.id), d = done.has(s.id), o = open(i);
     const state = d ? '' : o ? 'cur' : 'lock';
     const no = d ? 'background:#E3F3DF;border:4px solid #2A7D3A;color:#1D4D27' : o ? 'background:#F7D44C;border:4px solid #1F3E8C' : 'background:#EDEADD;border:4px dashed #9AAFD2;color:#6C80A8';
-    const right = d ? `${use('tick', 30, 30, '꽃잎을 얻었어요')}<button class="ghost" onclick="go.play(${i})">다시 하기</button>`
-      : o ? `<button class="btn" style="width:192px;height:60px;font-size:24px" onclick="go.play(${i})"><div class="bg"></div><div class="in">지금 도전!${arrow('#FFFFFF', 24)}</div></button>`
+    const right = d ? `${use('tick', 30, 30, '꽃잎을 얻었어요')}<button class="ghost" ${onTap('go.play', i)}>다시 하기</button>`
+      : o ? `<button class="btn" style="width:192px;height:60px;font-size:24px" ${onTap('go.play', i)}><div class="bg"></div><div class="in">지금 도전!${arrow('#FFFFFF', 24)}</div></button>`
       : `${use('lock', 30, 30, '아직 잠겨 있어요')}<div class="ghost" style="border-style:dashed;border-color:#9AAFD2;color:#4A5C7A;cursor:default;background:none">${S[i - 1].id} 다음에 열려</div>`;
     return `<div class="stage ${state}"><div class="bg"></div><div class="in"><div class="no" style="${no}">${s.id}</div>
       <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div class="jua" style="font-size:26px;color:${o ? '#1F3E8C' : '#6C80A8'}">${s.name}</div>
       <div style="font-size:19px;font-weight:500;word-break:keep-all;${o ? '' : 'color:#4A5C7A'}">${s.intro}${s.blockLimit ? ` · 블록 ${s.blockLimit}개까지` : ''}</div></div>
       <div class="row" style="margin-left:auto;gap:12px;flex-shrink:0">${right}</div></div></div>`;
   }).join('');
-  show(`<div class="scr">${topbar(backBtn('go.map()', '숲 지도'))}
+  show(`<div class="scr">${topbar(backBtn('숲 지도', 'go.map'))}
     <div style="display:flex;gap:28px;flex:1;min-height:0">
       <div class="paper" style="width:380px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:14px;padding:18px">
         <div style="flex:1;min-height:180px;display:flex"><img src="assets/${c.img}" alt="${c.name} 꽃밭" style="width:100%;height:100%;object-fit:cover;object-position:${c.pos};border-radius:20px"></div>
@@ -290,13 +293,13 @@ go.play = i => {
   si = i; st = S[i]; prog = []; running = false; hintLv = 0; sel = null;
   tut = TUT[st.id] && !done.has(st.id) && !tutOff ? {steps: TUT[st.id], k: 0} : null;
   const c = M[st.mission];
-  show(`<div class="scr">${topbar(`<div class="row">${backBtn(`go.stages(${st.mission})`, '단계 고르기')}
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn('단계 고르기', 'go.stages', st.mission)}
       <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="gap:12px;padding:0 28px"><span style="font-size:20px;font-weight:700;color:#34507A">미션 ${pad(st.mission)} · ${st.id}</span><span class="jua" style="font-size:32px;color:#1F3E8C">${st.name}</span></div></div></div>`)}
     <div style="display:flex;gap:28px;flex:1;min-height:0">
       <div class="paper" style="width:516px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
         <div class="row" style="width:458px;gap:10px;align-items:stretch">
           <div class="paper" style="flex:1;min-height:52px"><div class="bg" id="bannerbg" style="border-radius:22px;background:${st.newBlock ? '#EFE9FA' : '#FBE9A6'};border-width:3px;box-shadow:none"></div><div class="in row" id="banner" style="padding:6px 16px;font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all">${st.newBlock ? `${st.newBlock} 블록이 새로 나왔어!` : c.goal}</div></div>
-          <button class="pill" id="hintbtn" style="width:112px;flex-shrink:0" onclick="hint()"><div class="bg" style="border-radius:22px"></div><div class="in" style="font-size:19px">${use('rabbit', 30, 30)}힌트</div></button>
+          <button class="pill" id="hintbtn" style="width:112px;flex-shrink:0" ${onTap('hint')}><div class="bg" style="border-radius:22px"></div><div class="in" style="font-size:19px">${use('rabbit', 30, 30)}힌트</div></button>
         </div>
         ${board()}
       </div></div>
@@ -360,7 +363,7 @@ function tutTick() {
   $('frame').insertAdjacentHTML('beforeend', `<div id="tut">
     <div class="ring" style="left:${x - 10}px;top:${y - 10}px;width:${w + 20}px;height:${h + 20}px"></div>
     <div class="tri" style="left:${cx - 16}px;top:${above ? y - 34 : y + h + 16}px;${above ? 'border-top:20px solid #6B4C9A' : 'border-bottom:20px solid #6B4C9A'}"></div>
-    <div class="tip" id="tiptext" style="top:${above ? y - 104 : y + h + 38}px;left:0">${use('rabbit', 44, 44)}${t.say}<button onclick="skipTut()">건너뛰기</button></div>
+    <div class="tip" id="tiptext" style="top:${above ? y - 104 : y + h + 38}px;left:0">${use('rabbit', 44, 44)}${t.say}<button ${onTap('skipTut')}>건너뛰기</button></div>
   </div>`);
   const tip = $('tiptext'), tw = tip.offsetWidth;
   tip.style.left = Math.max(16, Math.min(1264 - tw, cx - tw / 2)) + 'px';
@@ -398,7 +401,7 @@ function hideTrail() { const t = $('trail'); if (t) t.remove(); }
 
 function chip(c, n, id, i, j) {
   const on = sel && sel.i === i && sel.j === j;
-  return `<button class="chip ${on ? 'sel' : ''}" id="${id}" onclick="pick(${i}${j === undefined ? '' : ',' + j})" ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><div class="bg"></div><div class="in"><span class="num">${n}</span>${icon(c, '#1F3E8C', 24)}${B[c].label}</div></button>`;
+  return `<button class="chip ${on ? 'sel' : ''}" id="${id}" ${onTap('pick', i, j)} ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><div class="bg"></div><div class="in"><span class="num">${n}</span>${icon(c, '#1F3E8C', 24)}${B[c].label}</div></button>`;
 }
 function progHTML() {
   if (!prog.length) return `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;height:100px;border:3px dashed #7C93C4;border-radius:16px;font-size:20px;font-weight:700;color:#34507A">위에 있는 블록을 눌러서 여기에 쌓아 봐!</div>`;
@@ -410,14 +413,14 @@ function progHTML() {
     const inner = b.body.map((x, j) => { n++; return chip(x.c, n, `b${i}-${j}`, i, j); }).join('');
     const on = sel && sel.i === i && sel.j === undefined;
     return `<div class="loop ${on ? 'sel' : ''}" id="b${i}"><div class="bg"></div><div class="in">
-      <div class="row" style="gap:10px"><button class="rephead" onclick="pick(${i})" ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><span class="num" style="border-color:#6B4C9A">${num}</span>${icon('REP', '#4A3270', 24)}<span style="font-size:21px;font-weight:700;color:#4A3270">반복</span></button>
+      <div class="row" style="gap:10px"><button class="rephead" ${onTap('pick', i)} ${running ? 'disabled style="opacity:1;cursor:default"' : ''} aria-pressed="${on}"><span class="num" style="border-color:#6B4C9A">${num}</span>${icon('REP', '#4A3270', 24)}<span style="font-size:21px;font-weight:700;color:#4A3270">반복</span></button>
         <span class="rdots" id="b${i}-dots" role="img" aria-label="${b.n}번 되풀이">${'<i></i>'.repeat(b.n)}</span><span class="rit" id="b${i}-it" aria-live="polite"></span>
-        <div class="row" style="margin-left:auto;gap:8px"><button class="step" onclick="rep(${i},-1)" aria-label="반복 횟수 줄이기" ${running ? 'disabled' : ''}>−</button>
+        <div class="row" style="margin-left:auto;gap:8px"><button class="step" ${onTap('rep', i, -1)} aria-label="반복 횟수 줄이기" ${running ? 'disabled' : ''}>−</button>
         <span class="jua" style="font-size:28px;color:#4A3270;min-width:54px;text-align:center">${b.n}번</span>
-        <button class="step" onclick="rep(${i},1)" aria-label="반복 횟수 늘리기" ${running ? 'disabled' : ''}>+</button></div></div>
+        <button class="step" ${onTap('rep', i, 1)} aria-label="반복 횟수 늘리기" ${running ? 'disabled' : ''}>+</button></div></div>
       <div style="display:flex;gap:10px;padding-left:6px"><div style="width:8px;border-radius:999px;background:#7B5EA7;flex-shrink:0"></div>
         <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${inner || `<div style="grid-column:1/-1;height:44px;display:flex;align-items:center;justify-content:center;border:3px dashed #7B5EA7;border-radius:14px;font-size:18px;font-weight:700;color:#4A3270">반복할 블록을 눌러서 넣어 봐</div>`}</div></div>
-      ${b.open && !running ? `<button class="pill" style="height:46px;align-self:flex-end;padding:0 18px" onclick="closeRep()"><div class="bg" style="border-color:#6B4C9A"></div><div class="in" style="font-size:19px;color:#4A3270">다 넣었어!</div></button>` : ''}
+      ${b.open && !running ? `<button class="pill" style="height:46px;align-self:flex-end;padding:0 18px" ${onTap('closeRep')}><div class="bg" style="border-color:#6B4C9A"></div><div class="in" style="font-size:19px;color:#4A3270">다 넣었어!</div></button>` : ''}
     </div></div>`;
   }).join('');
 }
@@ -425,7 +428,7 @@ function side() {
   const lim = st.blockLimit, full = lim && count() >= lim, r = openRep();
   const blocks = st.blocks.map(c => {
     const dis = running || full || (c === 'REP' && (r || (sel && (sel.j !== undefined || prog[sel.i].c === 'REP'))));
-    return `<button class="blk" data-c="${c}" style="color:${B[c].fg}" onclick="add('${c}')" ${dis ? 'disabled' : ''}><div class="bg" style="background:${B[c].bg};border-color:${B[c].bd}"></div><div class="in">${icon(c, B[c].fg, 34)}${B[c].label}</div>
+    return `<button class="blk" data-c="${c}" style="color:${B[c].fg}" ${onTap('add', c)} ${dis ? 'disabled' : ''}><div class="bg" style="background:${B[c].bg};border-color:${B[c].bd}"></div><div class="in">${icon(c, B[c].fg, 34)}${B[c].label}</div>
       ${c === 'REP' && st.newBlock === '반복' ? `<div style="position:absolute;right:-4px;top:-8px;background:#F7D44C;border:3px solid #1F3E8C;border-radius:999px;padding:1px 10px;font-size:15px;color:#1E2B3C">새 블록</div>` : ''}</button>`;
   }).join('');
   const msg = running ? '포리가 걸어가는 중!' : sel ? (sel.j === undefined && prog[sel.i].c === 'REP' ? '새 블록을 누르면 이 반복 안에 들어가' : '새 블록을 누르면 고른 블록 바로 뒤에 들어가') : r ? '이제 누르는 블록은 반복 안에 쏙!' : lim ? `블록 ${count()} / ${lim}개${full ? ' · 꽉 찼어!' : ''}` : prog.length > 1 ? '쌓은 블록을 누르면 고칠 수 있어' : '포리는 위에서부터 차례차례 걸어가';
@@ -439,9 +442,9 @@ function side() {
       <div id="prog" style="flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;padding:2px 2px 6px">${progHTML()}</div>
     </div></div>
     <div style="display:flex;gap:12px;height:80px;flex-shrink:0">
-      <button class="pill" style="width:152px" onclick="undo()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>되돌리기</div></button>
-      <button class="pill" style="width:152px" onclick="clearProg()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13 a8 8 0 1 1 -3 -6.2 M21 4 V9 H16" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 하기</div></button>
-      <button class="btn" id="runbtn" style="flex:1;font-size:32px" onclick="run()" ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5 L24 15 L9 25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>걷기 시작!</div></button>
+      <button class="pill" style="width:152px" ${onTap('undo')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>되돌리기</div></button>
+      <button class="pill" style="width:152px" ${onTap('clearProg')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13 a8 8 0 1 1 -3 -6.2 M21 4 V9 H16" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 하기</div></button>
+      <button class="btn" id="runbtn" style="flex:1;font-size:32px" ${onTap('run')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5 L24 15 L9 25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>걷기 시작!</div></button>
     </div>`;
   const p = $('prog');
   if (sel) { const e = $(selId()); if (e) e.scrollIntoView({block: 'nearest'}); } else p.scrollTop = p.scrollHeight;
@@ -456,6 +459,7 @@ const selId = () => sel.j === undefined ? 'b' + sel.i : `b${sel.i}-${sel.j}`;
 const setIdx = k => { if (sel.j === undefined) sel.i = k; else sel.j = k; };
 const closeAll = () => prog.forEach(b => { b.open = false; });
 function pick(i, j) {
+  j = j ?? undefined; // data-on 의 JSON 에서는 undefined 가 null 로 옴
   if (running) return;
   sel = sel && sel.i === i && sel.j === j ? null : {i, j};
   side();
@@ -465,10 +469,10 @@ function editBar() {
   const arrowL = '<svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M16 5 L8 13 L16 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const arrowR = '<svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><path d="M10 5 L18 13 L10 21" fill="none" stroke="#1F3E8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return `<div class="edit">
-    <button class="pill" onclick="move(-1)" ${k === 0 ? 'disabled' : ''}><div class="bg"></div><div class="in">${arrowL}먼저 하기</div></button>
-    <button class="pill" onclick="move(1)" ${k === n - 1 ? 'disabled' : ''}><div class="bg"></div><div class="in">나중에 하기${arrowR}</div></button>
-    <button class="pill" onclick="del()"><div class="bg" style="background:#FAD9CF;border-color:#A8321E"></div><div class="in" style="color:#8E2F1C">빼기</div></button>
-    <button class="pill" style="margin-left:auto" onclick="pick(${sel.i}, ${sel.j})"><div class="bg"></div><div class="in">다 고쳤어</div></button>
+    <button class="pill" ${onTap('move', -1)} ${k === 0 ? 'disabled' : ''}><div class="bg"></div><div class="in">${arrowL}먼저 하기</div></button>
+    <button class="pill" ${onTap('move', 1)} ${k === n - 1 ? 'disabled' : ''}><div class="bg"></div><div class="in">나중에 하기${arrowR}</div></button>
+    <button class="pill" ${onTap('del')}><div class="bg" style="background:#FAD9CF;border-color:#A8321E"></div><div class="in" style="color:#8E2F1C">빼기</div></button>
+    <button class="pill" style="margin-left:auto" ${onTap('pick', sel.i, sel.j)}><div class="bg"></div><div class="in">다 고쳤어</div></button>
   </div>`;
 }
 function move(d) {
@@ -585,11 +589,12 @@ function fail(reason, ref) {
     <div class="row" style="gap:16px">${bunny(84, 84)}<div class="say" style="text-align:left">${T[0]}<br>${T[1]}<br><span style="font-size:21px;color:#2A7D3A">괜찮아, 틀려도 다시 하면 돼!</span></div></div>
     <div class="hint" style="text-align:center;line-height:1.45"><div>${br(T[2])}</div></div>
     <div style="display:flex;gap:14px;width:100%;height:76px">
-      ${hintLv < 3 ? `<button class="pill" style="width:230px" onclick="closeOverlay();resetGirl();side();hint()"><div class="bg"></div><div class="in">${use('rabbit', 30, 30)}힌트 볼래</div></button>` : ''}
-      <button class="btn" style="flex:1;font-size:30px" onclick="closeOverlay();resetGirl();side()"><div class="bg"></div><div class="in">다시 해 볼래!</div></button>
+      ${hintLv < 3 ? `<button class="pill" style="width:230px" ${onTap('retry', true)}><div class="bg"></div><div class="in">${use('rabbit', 30, 30)}힌트 볼래</div></button>` : ''}
+      <button class="btn" style="flex:1;font-size:30px" ${onTap('retry')}><div class="bg"></div><div class="in">다시 해 볼래!</div></button>
     </div>
   </div></div>`);
 }
+function retry(withHint) { closeOverlay(); resetGirl(); side(); if (withHint) hint(); }
 function celebrate() {
   const f = $('goalf'), c = M[st.mission];
   f.classList.add('bloom');
@@ -608,9 +613,9 @@ function win() {
     ${petalFlower(m, k, 150)}
     <div class="say">${first ? `${kid ? nmi() + ' 덕분에 ' : ''}꽃잎 한 장이랑 씨앗 하나를 받았어!` : `${kid ? call() + ', ' : ''}이번에도 해냈어!`} <span style="color:#34507A">꽃잎 ${k} / 4</span></div>
     <div style="display:flex;gap:14px;width:100%;height:80px">
-      <button class="pill" style="width:220px" onclick="go.stages(${m})"><div class="bg"></div><div class="in">단계 고르기</div></button>
-      ${nextI >= 0 && open(nextI) ? `<button class="btn" style="flex:1;font-size:30px" onclick="go.next(${nextI})"><div class="bg"></div><div class="in">다음 단계로${arrow('#FFFFFF')}</div></button>`
-        : `<button class="btn" style="flex:1;font-size:30px" onclick="go.map()"><div class="bg"></div><div class="in">숲 지도로${arrow('#FFFFFF')}</div></button>`}
+      <button class="pill" style="width:220px" ${onTap('go.stages', m)}><div class="bg"></div><div class="in">단계 고르기</div></button>
+      ${nextI >= 0 && open(nextI) ? `<button class="btn" style="flex:1;font-size:30px" ${onTap('go.next', nextI)}><div class="bg"></div><div class="in">다음 단계로${arrow('#FFFFFF')}</div></button>`
+        : `<button class="btn" style="flex:1;font-size:30px" ${onTap('go.map')}><div class="bg"></div><div class="in">숲 지도로${arrow('#FFFFFF')}</div></button>`}
     </div></div></div>`);
 }
 
@@ -633,8 +638,8 @@ go.next = i => {
       <div><div style="font-size:22px;font-weight:700;color:#34507A">다음 단계</div><div class="jua" style="font-size:50px;color:${c.color};line-height:1.1">${t.id} ${t.name}</div></div>
       <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 18px">${bunny(56, 56)}<div class="say" style="font-size:22px;text-align:left">${br(t.intro + (t.blockLimit ? ` 블록은 ${t.blockLimit}개까지야.` : ''))}</div></div>
       <div style="display:flex;gap:14px;width:100%;height:80px">
-        <button class="pill" style="width:240px" onclick="go.stages(${t.mission})"><div class="bg"></div><div class="in">단계 고르기</div></button>
-        <button class="btn" style="flex:1;font-size:32px" onclick="go.play(${i})"><div class="bg"></div><div class="in">시작!${arrow('#FFFFFF')}</div></button>
+        <button class="pill" style="width:240px" ${onTap('go.stages', t.mission)}><div class="bg"></div><div class="in">단계 고르기</div></button>
+        <button class="btn" style="flex:1;font-size:32px" ${onTap('go.play', i)}><div class="bg"></div><div class="in">시작!${arrow('#FFFFFF')}</div></button>
       </div></div></div></div>`);
 };
 
@@ -649,8 +654,8 @@ go.complete = m => {
       <div class="jua" style="font-size:48px;color:${c.color}">${c.name} 꽃이 피었어!</div>
       <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 18px">${bunny(56, 56)}<div class="say" style="font-size:22px;text-align:left">${br(`${call()}, 네 단계를 다 해냈구나! 포리가 꽃 도감에 예쁘게 붙여 둘 거야.`)}</div></div>
       <div style="display:flex;gap:14px;width:100%;height:80px">
-        <button class="pill" style="width:240px" onclick="go.collection()"><div class="bg"></div><div class="in">포리의 꽃 도감</div></button>
-        <button class="btn" style="flex:1;font-size:30px" onclick="${m < N ? `go.stages(${m + 1})` : 'go.map()'}"><div class="bg"></div><div class="in">${m < N ? `다음 모험: ${M[m + 1].name}` : '숲 지도로'}${arrow('#FFFFFF')}</div></button>
+        <button class="pill" style="width:240px" ${onTap('go.collection')}><div class="bg"></div><div class="in">포리의 꽃 도감</div></button>
+        <button class="btn" style="flex:1;font-size:30px" ${m < N ? onTap('go.stages', m + 1) : onTap('go.map')}><div class="bg"></div><div class="in">${m < N ? `다음 모험: ${M[m + 1].name}` : '숲 지도로'}${arrow('#FFFFFF')}</div></button>
       </div></div></div></div>`);
 };
 
@@ -665,12 +670,12 @@ go.collection = () => {
         <div style="position:absolute;right:-10px;bottom:-6px">${b ? use(c.flower, 48, 48, c.name) : petalFlower(m, k, 48)}</div></div>
       <div class="jua" style="font-size:24px;color:${b ? c.color : '#6C80A8'}">${b ? c.name : '아직 비밀'}</div>
       <div style="font-size:15px;font-weight:700;color:#34507A">${c.season} · 꽃잎 ${k} / 4</div>
-      ${on ? `<button class="ghost" style="margin-top:auto;height:40px;padding:0 14px;font-size:16px" onclick="go.stages(${m})">${b ? '다시 보러 가기' : '모으러 가기'}</button>` : `<div style="margin-top:auto">${use('lock', 34, 34, '아직 잠겨 있어요')}</div>`}
+      ${on ? `<button class="ghost" style="margin-top:auto;height:40px;padding:0 14px;font-size:16px" ${onTap('go.stages', m)}>${b ? '다시 보러 가기' : '모으러 가기'}</button>` : `<div style="margin-top:auto">${use('lock', 34, 34, '아직 잠겨 있어요')}</div>`}
     </div></div>`;
   }).join('');
-  show(`<div class="scr">${topbar(`<div class="row">${backBtn('go.village()', '마을')}${backBtn('go.map()', '숲 지도')}</div>`)}
+  show(`<div class="scr">${topbar(`<div class="row">${backBtn('마을', 'go.village')}${backBtn('숲 지도', 'go.map')}</div>`)}
     <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:38px;color:#1F3E8C">포리의 꽃 도감</div><div style="font-size:20px;font-weight:700;color:#34507A">피운 꽃 ${bloomed()} / ${N}</div>
-      <button class="ghost" id="reset" style="margin-left:auto;height:46px;font-size:17px" onclick="resetAll()">처음부터 다시 하기</button></div>
+      <button class="ghost" id="reset" style="margin-left:auto;height:46px;font-size:17px" ${onTap('resetAll')}>처음부터 다시 하기</button></div>
     <div style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:14px;flex:1;min-height:0;padding-bottom:8px">${cards}</div></div>`);
 };
 function resetAll() {
@@ -683,6 +688,13 @@ function fit() { $('frame').style.transform = `scale(${Math.min(innerWidth / 128
 addEventListener('resize', () => { fit(); tutTick(); }); fit();
 go.home();
 
-// shortcut: 화면 HTML 안의 onclick="..." 가 부르는 함수들을 전역에 둠. onclick 을 이벤트 연결로 바꾸면 지움
-Object.assign(window, {$, go, add, askName, clearProg, closeOverlay, closeRep, del, hint, move, pick, rep, resetAll,
-  resetGirl, run, setName, shopTap, side, skipTut, start, undo});
+// 버튼 할 일 목록: data-on='["이름", 값...]' 의 이름으로 찾아 실행
+const ACT = {go, add, askName, clearProg, closeOverlay, closeRep, del, hint, move, nameOk, pick, rep, resetAll, retry, run, setName, shopTap, skipTut, start, undo};
+$('frame').addEventListener('click', e => {
+  const el = e.target.closest('[data-on]');
+  if (!el || el.disabled) return;
+  const [fn, ...a] = JSON.parse(el.dataset.on);
+  fn.split('.').reduce((o, k) => o[k], ACT)(...a);
+});
+// 개발 서버에서만: 화면 비교 스크립트가 장면을 바로 열 수 있게
+if (import.meta.env.DEV) window.fory = ACT;
