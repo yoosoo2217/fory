@@ -1,4 +1,5 @@
 // 포리 게임 시작점: 화면 모듈을 불러 go 에 등록하고, 버튼 클릭을 한곳에서 받는다
+import './style.css';
 import {$, closeOverlay, go} from './ui.js';
 import {askName, nameOk, setName, start} from './screens/home.js';
 import {shopTap} from './screens/shop.js';
