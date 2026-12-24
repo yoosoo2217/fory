@@ -1,7 +1,8 @@
 // 포리의 마을, 포리의 집, 토끼 한마디
-import {M, MS, N, S} from '../data.js';
-import {bloomed, curIndex, kid, petals} from '../progress.js';
-import {arrow, backBtn, br, bunny, call, closeOverlay, go, nm, onTap, overlay, pori, show, topbar, use} from '../ui.js';
+import {makeCode, readCode} from '../savecode.js';
+import {ITEMS, M, MS, N, S} from '../data.js';
+import {applyCode, bloomed, curIndex, done, kid, petals, shop} from '../progress.js';
+import {$, arrow, backBtn, br, bunny, call, closeOverlay, go, nm, onTap, overlay, pori, show, topbar, use} from '../ui.js';
 
 // ---------- 포리의 마을 ----------
 // 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
@@ -33,9 +34,37 @@ go.house = () => {
     <div class="jua" style="font-size:40px;color:#1F3E8C">포리의 집</div>
     <div class="row" style="gap:20px">${pori(90, 126)}<div class="say" style="text-align:left">${kid ? `<span class="ln">${call()}, 어서 와!</span>` : ''}${b ? `꽃을 ${b}송이 피웠어!<br>` : ''}${br(b === N ? '숲의 꽃을 모두 피웠어. 정말 대단해!' : `다음은 ${M[cur].name} 꽃밭이야.`)}</div></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">${MS.map(m => petals(m) === 4 ? use(M[m].flower, 44, 44, M[m].name) : `<span style="width:44px;height:44px;box-sizing:border-box;border:3px dashed #9AAFD2;border-radius:50%"></span>`).join('')}</div>
-    <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('askName', 'house')}>${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
+    <div class="row" style="gap:10px"><button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('askName', 'house')}>${kid ? `내 이름 바꾸기 (지금: ${nm()})` : '내 이름 알려 주기'}</button>
+      <button class="ghost" style="height:46px;padding:0 20px;font-size:17px" ${onTap('go.code')}>이어하기 코드</button></div>
     <div style="display:flex;gap:14px;width:100%;height:76px">
       <button class="pill" style="width:200px" ${onTap('closeOverlay')}><div class="bg"></div><div class="in">닫기</div></button>
       <button class="btn" style="flex:1;font-size:28px" ${onTap('go.stages', cur)}><div class="bg"></div><div class="in">이어서 모험하기${arrow('#FFFFFF')}</div></button>
     </div></div></div>`);
 };
+
+// ---------- 이어하기 코드: 다른 기기로 진행 옮기기 (서버 없이 코드 6글자) ----------
+go.code = msg => {
+  const code = makeCode(S, done, ITEMS, shop.own, shop.wear);
+  overlay(`<div class="paper card"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="jua" style="font-size:40px;color:#1F3E8C">이어하기 코드</div>
+    <div class="say">${br('다른 기기에서 이 코드를 넣으면 꽃잎이랑 장식을 그대로 이어서 할 수 있어.')}</div>
+    <div class="jua" role="img" aria-label="이어하기 코드 ${code.split('').join(' ')}" style="font-size:60px;letter-spacing:8px;color:#2A7D3A;background:#EAF2FF;border-radius:22px;padding:4px 30px">${code}</div>
+    <div style="width:100%;border-top:3px dashed #B8C6DE"></div>
+    <label for="codein" style="font-size:19px;font-weight:700;color:#34507A">다른 기기에서 받은 코드가 있으면 여기에 넣어 줘</label>
+    <div style="display:flex;gap:12px;width:100%;height:64px">
+      <input id="codein" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: ${code}"
+        style="flex:1;min-width:0;box-sizing:border-box;border:3px solid #1F3E8C;border-radius:18px;background:#FFFFFF;font:inherit;font-size:26px;font-weight:700;letter-spacing:4px;text-align:center;color:#1E2B3C">
+      <button class="pill" style="width:150px" ${onTap('loadCode')}><div class="bg"></div><div class="in">불러오기</div></button>
+    </div>
+    <div role="status" aria-live="polite" style="min-height:28px;font-size:19px;font-weight:700;color:#A8321E">${msg || ''}</div>
+    <button class="pill" style="width:220px;height:66px" ${onTap('go.house')}><div class="bg"></div><div class="in">돌아가기</div></button>
+  </div></div>`);
+  $('codein').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) loadCode(); });
+};
+export function loadCode() {
+  const r = readCode($('codein').value, S, ITEMS);
+  if (!r) return go.code('코드를 다시 확인해 줘. 글자 6개야!');
+  applyCode(r);
+  go.village(); // 위쪽 꽃 수를 새로 그림
+  go.say(`이어하기 코드를 불러왔어! 꽃잎 ${r.done.length}장이 그대로야. 이어서 모험하자!`);
+}
