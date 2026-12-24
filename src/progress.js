@@ -33,10 +33,12 @@ export function saveDraft(id, prog) {
 export function setLast(id) { try { if (id) localStorage.setItem('pori-last', id); else localStorage.removeItem('pori-last'); } catch (e) {} }
 export const lastStage = () => { try { return idx(localStorage.getItem('pori-last')); } catch (e) { return -1; } };
 // 이어하기 코드로 받은 진행을 더함 (이 기기 기록은 지우지 않음, 입은 장식만 코드 쪽으로)
+// 이어하기 코드로 이 기기의 기록을 통째로 바꾼다 (한 기기를 여러 아이가 쓰면 기록이 섞이지 않게)
 export function applyCode(r) {
-  r.done.forEach(id => done.add(id)); save();
-  shop.own = [...new Set([...shop.own, ...r.own])]; shop.wear = r.wear; saveShop();
-  if (r.name) setKid(r.name);
+  done.clear(); r.done.forEach(id => done.add(id)); save();
+  shop = {own: [...r.own], wear: [...r.wear]}; saveShop();
+  drafts = {}; try { ['pori-draft-v1', 'pori-last'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  setKid(r.name || '');
 }
 export function setKid(v) {
   kid = v;

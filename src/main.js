@@ -9,7 +9,7 @@ import {add, clearProg, closeRep, del, hint, move, pick, rep, retry, run, skipTu
 import {resetAll} from './screens/collection.js';
 import './screens/map.js';
 import './screens/stages.js';
-import {loadCode} from './screens/village.js';
+import {confirmCode, loadCode} from './screens/village.js';
 
 // ---------- 창 크기에 맞추기 ----------
 function fit() { $('frame').style.transform = `scale(${Math.min(innerWidth / 1280, innerHeight / 800)})`; }
@@ -26,7 +26,7 @@ const last = lastStage();
 if (last >= 0 && open(last)) go.play(last); else go.home();
 
 // 버튼 할 일 목록: data-on='["이름", 값...]' 의 이름으로 찾아 실행
-const ACT = {go, add, askName, clearProg, closeOverlay, closeRep, del, hint, loadCode, move, nameOk, pick, rep, resetAll, retry, run, setName, shopTap, skipTut, start, undo};
+const ACT = {go, add, askName, clearProg, closeOverlay, closeRep, confirmCode, del, hint, loadCode, move, nameOk, pick, rep, resetAll, retry, run, setName, shopTap, skipTut, start, undo};
 $('frame').addEventListener('click', e => {
   const el = e.target.closest('[data-on]');
   if (!el || el.disabled) return;

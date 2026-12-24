@@ -1,8 +1,8 @@
 // 포리의 마을, 포리의 집, 토끼 한마디
 import {makeCode, readCode, splitName} from '../savecode.js';
 import {ITEMS, M, MS, N, S} from '../data.js';
-import {applyCode, bloomed, curIndex, done, kid, petals, setKid, shop} from '../progress.js';
-import {$, arrow, backBtn, br, bunny, call, closeOverlay, esc, go, nm, onTap, overlay, pori, show, topbar, use} from '../ui.js';
+import {applyCode, bloomed, curIndex, done, kid, petals, shop} from '../progress.js';
+import {$, arrow, backBtn, br, bunny, call, closeOverlay, esc, go, hasBatchim, nm, nmi, onTap, overlay, pori, show, topbar, use} from '../ui.js';
 
 // ---------- 포리의 마을 ----------
 // 그림(1672×941)을 1280×800 에 꽉 채울 때의 자리. [left, top, width, height, 이름, 할 일]
@@ -69,8 +69,27 @@ export function loadCode() {
   const {name, code} = splitName($('codein').value);
   const r = readCode(code, S, ITEMS);
   if (!r) return go.code('코드를 다시 확인해 줘. 코드는 글자 6개야!', codeFrom);
-  applyCode({...r, name});
-  if (kid === null) setKid(''); // 이름 없는 코드여도 이름을 또 묻지 않게 (건너뛰기와 같음)
+  pending = {...r, name};
+  const mine = makeCode(S, done, ITEMS, shop.own, shop.wear);
+  if (!done.size && !shop.own.length) return confirmCode(); // 이 기기에 기록이 없으면 바로
+  if (mine === makeCode(S, new Set(r.done), ITEMS, r.own, r.wear) && (kid || '') === name) return confirmCode(); // 같은 기록
+  // 지금 기록이 사라지니 한 번 묻고, 지금 기록의 코드를 보여 줘서 나중에 되돌릴 수 있게 한다
+  overlay(`<div class="paper card" style="width:640px"><div class="bg" style="background:#FFFDF4"></div><div class="in">
+    <div class="jua" style="font-size:36px;color:#1F3E8C">기록을 바꿀까?</div>
+    <div class="say">${br(`지금 이 기기에 있는 ${kid ? nmi() + '의 ' : ''}기록(꽃잎 ${done.size}장)은 사라지고, ${name ? esc(name) + (hasBatchim(name) ? '이' : '') + '의 ' : '코드의 '}기록(꽃잎 ${r.done.length}장)으로 바뀌어.`)}</div>
+    <div style="font-size:19px;font-weight:700;color:#34507A">지금 기록을 나중에 다시 쓰려면 이 코드를 적어 둬</div>
+    <div class="jua" style="font-size:40px;color:#2A7D3A;background:#EAF2FF;border-radius:18px;padding:2px 24px">${kid ? `<span style="color:#1F3E8C">${esc(kid)}</span> ` : ''}<span style="letter-spacing:6px">${mine}</span></div>
+    <div style="display:flex;gap:14px;width:100%;height:72px">
+      <button class="pill" style="flex:1" ${onTap('go.code', '', codeFrom)}><div class="bg"></div><div class="in">아니, 그대로 둘래</div></button>
+      <button class="btn" style="flex:1;font-size:26px" ${onTap('confirmCode')}><div class="bg"></div><div class="in">응, 바꿀래</div></button>
+    </div>
+  </div></div>`);
+}
+let pending = null;
+export function confirmCode() {
+  const r = pending; pending = null;
+  if (!r) return;
+  applyCode(r);
   go.village(); // 위쪽 꽃 수·이름을 새로 그림
-  go.say(`${name ? call() + ', ' : ''}이어하기 코드를 불러왔어! 꽃잎 ${r.done.length}장이 그대로야. 이어서 모험하자!`);
+  go.say(`${r.name ? call() + ', ' : ''}이어하기 코드를 불러왔어! 꽃잎 ${r.done.length}장이 그대로야. 이어서 모험하자!`);
 }
