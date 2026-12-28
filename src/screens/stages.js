@@ -20,16 +20,16 @@ go.stages = m => {
       <div class="row" style="margin-left:auto;gap:12px;flex-shrink:0">${right}</div></div></div>`;
   }).join('');
   show(`<div class="scr">${topbar(backBtn('숲 지도', 'go.map'))}
-    <div style="display:flex;gap:28px;flex:1;min-height:0">
-      <div class="paper" style="width:380px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:14px;padding:18px">
-        <div style="flex:1;min-height:180px;display:flex"><img src="assets/${c.img}" alt="${c.name} 꽃밭" style="width:100%;height:100%;object-fit:cover;object-position:${c.pos};border-radius:20px"></div>
+    <div class="cols" style="display:flex;gap:28px;flex:1;min-height:0">
+      <div class="paper mission" style="width:380px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:14px;padding:18px">
+        <div class="mimg" style="flex:1;min-height:180px;display:flex"><img src="assets/${c.img}" alt="${c.name} 꽃밭" style="width:100%;height:100%;object-fit:cover;object-position:${c.pos};border-radius:20px"></div>
         <div><div style="font-size:18px;font-weight:700;color:#34507A">미션 ${pad(m)} · ${c.season}</div><div class="jua" style="font-size:30px;line-height:1.1;color:${c.color}">${c.title}</div></div>
         <div class="row" style="gap:16px;background:#EAF2FF;border-radius:22px;padding:12px 16px">${petalFlower(m, k, 76)}
           <div><div style="font-size:18px;font-weight:700;color:#34507A">꽃잎 ${k} / 4</div><div style="font-size:20px;font-weight:700;line-height:1.35;word-break:keep-all">${k === 4 ? `${c.name} 꽃이 활짝 폈어!` : k === 0 ? `네 단계를 모두 끝내면<br>${c.name} 꽃이 활짝 펴!` : `${4 - k}단계만 더 하면<br>${c.name} 꽃이 활짝 펴!`}</div></div></div>
         <div class="row" style="gap:12px;background:#FBE9A6;border-radius:22px;padding:12px 14px">${bunny(56, 56)}<div style="font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all">${br(c.say)}</div></div>
       </div></div>
       <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0">
-        <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:34px;color:#1F3E8C">단계 고르기</div><div style="font-size:19px;font-weight:700;color:#34507A">단계를 처음 끝낼 때마다 꽃잎 한 장과 씨앗 하나를 받아!</div></div>
+        <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:34px;color:#1F3E8C;flex-shrink:0">단계 고르기</div><div style="font-size:19px;font-weight:700;color:#34507A">단계를 처음 끝낼 때마다 꽃잎 한 장과 씨앗 하나를 받아!</div></div>
         ${cards}
       </div></div></div>`);
 };

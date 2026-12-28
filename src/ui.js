@@ -38,11 +38,11 @@ export const dots = m => `<span class="dots" role="img" aria-label="꽃잎 4장 
 
 export function topbar(left) {
   return `<div class="top">${left}
-  <button class="paper round" style="height:72px" ${onTap('go.collection')}><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px">
-    ${use('forget', 34)}<span style="font-size:21px;font-weight:700">포리의 꽃 도감</span>
+  <button class="paper round" style="height:72px" ${onTap('go.collection')} aria-label="포리의 꽃 도감 ${bloomed()} / ${N}"><div class="bg"></div><div class="in row" style="gap:10px;padding:0 24px">
+    ${use('forget', 34)}<span class="book" style="font-size:21px;font-weight:700">포리의 꽃 도감</span>
     <span style="background:#F7D44C;border:2.5px solid #1F3E8C;border-radius:999px;padding:1px 12px;font-size:18px;font-weight:700">${bloomed()} / ${N}</span></div></button></div>`;
 }
-export const backBtn = (label, ...act) => `<button class="paper round" style="height:72px" ${onTap(...act)} aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}${label}</div></button>`;
+export const backBtn = (label, ...act) => `<button class="paper round" style="height:72px" ${onTap(...act)} aria-label="${label}"><div class="bg"></div><div class="in row" style="gap:8px;padding:0 26px 0 18px;font-size:21px;font-weight:700">${back}<span class="lbl">${label}</span></div></button>`;
 // 화면이 바뀌면 '코딩 놀이터에서 닫음' 표시를 지움 (go.play 는 화면을 그린 뒤 다시 남김)
 // keepLast: 처음 화면은 아이를 고르기 전이라, 하던 단계 기록(pori-last)을 지우지 않음
 export const show = (html, keepLast) => { const t = $('tut'); if (t) t.remove(); if (!keepLast) setLast(null); $('screen').innerHTML = html; };

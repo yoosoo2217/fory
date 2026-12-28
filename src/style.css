@@ -1,8 +1,8 @@
 /* 포리 화면 스타일: 크레용 종이(.paper/.btn/.pill), 블록, 판, 숲 지도, 꽃 가게, 움직임(@keyframes) */
-html,body{margin:0;height:100%;overflow:hidden;background:repeating-linear-gradient(32deg,rgba(255,255,255,.5) 0 2px,transparent 2px 9px),#DCEAF7}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:repeating-linear-gradient(32deg,rgba(255,255,255,.5) 0 2px,transparent 2px 9px),#DCEAF7}
 body{display:flex;align-items:center;justify-content:center}
 button{font-family:inherit;color:inherit}
-#frame{position:relative;width:1280px;height:800px;flex-shrink:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;font-family:'Noto Sans KR',sans-serif;color:#1E2B3C;
+#frame{container-type:size;position:relative;width:1280px;height:800px;flex-shrink:0;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;font-family:'Noto Sans KR',sans-serif;color:#1E2B3C;
   background:repeating-linear-gradient(32deg,rgba(255,255,255,.5) 0 2px,transparent 2px 9px),#DCEAF7}
 #screen{height:100%}
 .scr{position:relative;box-sizing:border-box;height:100%;padding:32px 40px;display:flex;flex-direction:column;gap:18px}
@@ -115,3 +115,96 @@ button.chip{display:block;width:100%;border:none;background:none;padding:0;text-
 .ln{display:block;text-wrap:balance}
 .tooth{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10}
 #frame.resizing .bg,#frame.resizing .ring,#frame.resizing .boardline{filter:none!important}
+
+/* 그림(1672×941)을 틀에 꽉 채움. 안에 놓은 것은 % 자리라 그림과 함께 움직임 */
+.cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100cqw,177.68cqh);aspect-ratio:1672/941}
+/* 4:3 화면에서 양옆이 잘릴 때 오른쪽 끝의 다리 이름표가 남도록 왼쪽을 더 자름 */
+.village .cover{left:auto;right:calc((100cqw - max(100cqw,177.68cqh))*.4);transform:translateY(-50%)}
+.mapbox{position:relative;width:1200px;height:646px;margin:auto;flex-shrink:0}
+.spot,.tag{left:var(--x);top:var(--y)}
+.mpori{position:absolute;left:92px;top:358px}
+.mbunny{position:absolute;left:32px;top:420px;transform:scaleX(-1)}
+.mgo{position:absolute;left:960px;top:556px}
+.tall,.logoart{display:none}
+.spori{position:absolute;left:270px;bottom:8px}
+.sbunny{position:absolute;left:392px;bottom:10px}
+.card{max-width:calc(100cqw - 32px)}
+
+/* ---------- 세로 화면 (폰·태블릿 세로): 틀은 540×1000 이상. !important 는 화면 코드의 인라인 스타일을 덮기 위함 ---------- */
+@container (orientation:portrait){
+  .scr{padding:20px;gap:14px;overflow-y:auto}
+  .scr>.paper{max-width:100%;min-height:auto!important}
+  .book,.logo,.play .lbl{display:none}
+  .card>.in{padding:28px 24px}
+  .scr>.paper .pill{width:180px!important}
+  .scr>.paper .btn{font-size:26px!important}
+  .btn svg{flex-shrink:0}
+  .cols{flex-direction:column;gap:14px!important}
+  /* 첫 화면: 아래에는 포리와 토끼, 위에는 FORY 글씨 쪽을 겹쳐 보여 줌 */
+  .landing{width:100%;height:100%;aspect-ratio:auto}
+  .landing>img{object-position:20% 0}
+  .logoart{display:block;position:absolute;inset:0 0 auto;height:460px;background:url(/assets/landing.jpg) 50% 0/auto 800px;mask-image:linear-gradient(#000 340px,transparent)}
+  .sign{top:335px!important}
+  .startbtn{top:auto!important;bottom:70px}
+  /* 마을: 위에 그림, 아래에 큰 버튼 */
+  .village{display:flex;flex-direction:column;gap:14px;padding:106px 20px 20px;box-sizing:border-box}
+  .village .cover{position:static;transform:none;width:auto;aspect-ratio:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+  .village .cover>img{position:static!important;height:auto!important;flex:1;min-height:0;border:4px solid #1F3E8C;border-radius:26px;box-sizing:border-box}
+  .vtop{left:20px!important;right:20px!important;top:20px!important}
+  .vsay{position:relative!important;left:0!important;bottom:0!important;width:auto!important;order:-1}
+  .place{position:static;width:100%!important;height:72px!important;flex-shrink:0}
+  .plabel,.place:active .plabel{position:static;transform:none;height:100%;box-sizing:border-box;justify-content:center;font-size:24px}
+  /* 숲 지도 */
+  .mapbox{width:500px;height:870px}
+  .wide{display:none}.tall{display:block}
+  .spot,.tag{left:var(--tx);top:var(--ty)}
+  .mpori{left:38px;top:620px}
+  .mbunny{left:4px;top:690px}
+  .mgo{left:275px;top:808px}
+  /* 단계 고르기 */
+  .mission{width:auto!important}
+  .mission>.in{display:grid!important;grid-template-columns:150px 1fr;padding:16px!important}
+  .mimg{grid-row:span 2;min-height:0!important;position:relative}
+  .mimg img{position:absolute;inset:0}
+  .mission>.in>:last-child{grid-column:1/-1}
+  .mission+div{gap:10px!important}
+  .stage>.in{gap:12px;padding:8px 14px}
+  .stage .btn{width:150px!important;font-size:21px!important}
+  .stage .ghost{padding:0 14px}
+  /* 코딩 놀이터: 위에 판, 아래에 블록 */
+  .play{overflow:hidden}
+  .ptitle{flex-direction:column;align-items:flex-start;justify-content:center;gap:0!important;height:100%;padding:0 20px!important;line-height:1.15}
+  .ptitle>span:first-child{font-size:16px!important}
+  .ptitle>.jua{font-size:25px!important;white-space:nowrap}
+  .boardbox{width:auto!important}
+  .boardbox>.in{gap:12px!important;padding:14px 0}
+  .board{zoom:.74}
+  #side{min-height:0;gap:12px!important}
+  .cmds{height:auto!important}
+  .cmds .cmdname{display:none}
+  .proghead>.jua{font-size:23px!important;flex-shrink:0}
+  .proghead>div:last-child{font-size:16px!important}
+  .cmds .blk{height:84px}
+  .runrow{height:68px!important}
+  .runrow .pill{width:124px!important;font-size:18px}
+  .runrow .btn{font-size:27px!important}
+  .edit{gap:6px}
+  .edit .pill{padding:0 9px;font-size:16px}
+  .edit .pill>.in{gap:3px}
+  #tut .tip{white-space:normal;max-width:calc(100cqw - 32px);box-sizing:border-box}
+  #tut .tip button{flex-shrink:0}
+  /* 꽃 가게 */
+  .shophero{height:270px!important}
+  .spori{left:20px}
+  .sbunny{left:134px}
+  .ssay{width:236px!important;right:16px!important}
+  .groups{flex-direction:column;gap:12px!important;padding:14px 12px!important}
+  .vline{width:auto!important;border-left:0!important;border-top:3px dashed #B8C6DE;margin:0 8px!important}
+  .item .nm{font-size:17px}
+  .groups .item .pill{width:100%!important;font-size:14px}
+  .groups .item .btn{font-size:16px!important}
+  .item .pill>.in{gap:3px}
+  /* 꽃 도감 */
+  .book-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;flex:1 0 auto!important}
+}
+@container (orientation:portrait) and (min-height:1120px){.board{zoom:1}}

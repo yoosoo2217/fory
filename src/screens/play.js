@@ -14,10 +14,10 @@ go.play = i => {
   si = i; st = S[i]; prog = cleanProg(st, draftOf(st.id)); running = false; hintLv = 0; sel = null;
   tut = TUT[st.id] && !done.has(st.id) && !tutOff ? {steps: TUT[st.id], k: 0} : null;
   const c = M[st.mission];
-  show(`<div class="scr">${topbar(`<div class="row">${backBtn('단계 고르기', 'go.stages', st.mission)}
-      <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row" style="gap:12px;padding:0 28px"><span style="font-size:20px;font-weight:700;color:#34507A">미션 ${pad(st.mission)} · ${st.id}</span><span class="jua" style="font-size:32px;color:#1F3E8C">${st.name}</span></div></div></div>`)}
-    <div style="display:flex;gap:28px;flex:1;min-height:0">
-      <div class="paper" style="width:516px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+  show(`<div class="scr play">${topbar(`<div class="row">${backBtn('단계 고르기', 'go.stages', st.mission)}
+      <div class="paper round" style="height:72px"><div class="bg"></div><div class="in row ptitle" style="gap:12px;padding:0 28px"><span style="font-size:20px;font-weight:700;color:#34507A">미션 ${pad(st.mission)} · ${st.id}</span><span class="jua" style="font-size:32px;color:#1F3E8C">${st.name}</span></div></div></div>`)}
+    <div class="cols" style="display:flex;gap:28px;flex:1;min-height:0">
+      <div class="paper boardbox" style="width:516px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
         <div class="row" style="width:458px;gap:10px;align-items:stretch">
           <div class="paper" style="flex:1;min-height:52px"><div class="bg" id="bannerbg" style="border-radius:22px;background:${st.newBlock ? '#EFE9FA' : '#FBE9A6'};border-width:3px;box-shadow:none"></div><div class="in row" id="banner" style="padding:6px 16px;font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all">${st.newBlock ? `${st.newBlock} 블록이 새로 나왔어!` : c.goal}</div></div>
           <button class="pill" id="hintbtn" style="width:112px;flex-shrink:0" ${onTap('hint')}><div class="bg" style="border-radius:22px"></div><div class="in" style="font-size:19px">${use('rabbit', 30, 30)}힌트</div></button>
@@ -79,16 +79,18 @@ export function tutTick() {
   if (running) return;
   const t = tut.steps[tut.k], el = document.querySelector(t.at);
   if (!el) return;
-  const f = $('frame').getBoundingClientRect(), k = f.width / 1280, r = el.getBoundingClientRect();
+  el.scrollIntoView({block: 'nearest'}); // 좁은 화면에서는 블록 칸 안에서 밀려나 있을 수 있음
+  const f = $('frame').getBoundingClientRect(), k = f.width / $('frame').offsetWidth, r = el.getBoundingClientRect();
   const x = (r.left - f.left) / k, y = (r.top - f.top) / k, w = r.width / k, h = r.height / k;
-  const above = y > 200, cx = x + w / 2;
+  // 말풍선은 누를 곳 위에. 세로 화면에서는 위에 있는 판(포리)을 가리지 않게, 맨 아래쪽만 빼고 아래에
+  const above = y > ($('frame').offsetHeight > $('frame').offsetWidth ? $('frame').offsetHeight * .7 : 200), cx = x + w / 2;
   $('frame').insertAdjacentHTML('beforeend', `<div id="tut">
     <div class="ring" style="left:${x - 10}px;top:${y - 10}px;width:${w + 20}px;height:${h + 20}px"></div>
     <div class="tri" style="left:${cx - 16}px;top:${above ? y - 34 : y + h + 16}px;${above ? 'border-top:20px solid #6B4C9A' : 'border-bottom:20px solid #6B4C9A'}"></div>
-    <div class="tip" id="tiptext" style="top:${above ? y - 104 : y + h + 38}px;left:0">${use('rabbit', 44, 44)}${t.say}<button ${onTap('skipTut')}>건너뛰기</button></div>
+    <div class="tip" id="tiptext" style="top:${above ? y - 36 : y + h + 38}px;left:0${above ? ';transform:translateY(-100%)' : ''}">${use('rabbit', 44, 44)}${t.say}<button ${onTap('skipTut')}>건너뛰기</button></div>
   </div>`);
   const tip = $('tiptext'), tw = tip.offsetWidth;
-  tip.style.left = Math.max(16, Math.min(1264 - tw, cx - tw / 2)) + 'px';
+  tip.style.left = Math.max(16, Math.min($('frame').offsetWidth - 16 - tw, cx - tw / 2)) + 'px';
 }
 
 // ---------- 토끼 힌트 ----------
@@ -156,15 +158,15 @@ export function side() {
   }).join('');
   const msg = running ? '포리가 걸어가는 중!' : sel ? (sel.j === undefined && prog[sel.i].c === 'REP' ? '새 블록을 누르면 이 반복 안에 들어가' : '새 블록을 누르면 고른 블록 바로 뒤에 들어가') : r ? '이제 누르는 블록은 반복 안에 쏙!' : lim ? `블록 ${count()} / ${lim}개${full ? ' · 꽉 찼어!' : ''}` : prog.length > 1 ? '쌓은 블록을 누르면 고칠 수 있어' : '포리는 위에서부터 차례차례 걸어가';
   $('side').innerHTML = `
-    <div class="paper" style="height:178px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:8px;padding:14px 20px">
-      <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:26px;color:#1F3E8C">명령 블록</div>${lim ? `<div style="font-size:18px;font-weight:700;color:#8E2F1C">블록은 ${lim}개까지만 쓸 수 있어!</div>` : ''}</div>
+    <div class="paper cmds" style="height:178px;flex-shrink:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:8px;padding:14px 20px">
+      <div class="row" style="align-items:baseline;gap:12px"><div class="jua cmdname" style="font-size:26px;color:#1F3E8C">명령 블록</div>${lim ? `<div style="font-size:18px;font-weight:700;color:#8E2F1C">블록은 ${lim}개까지만 쓸 수 있어!</div>` : ''}</div>
       <div style="display:flex;gap:10px">${blocks}</div></div></div>
     <div class="paper" style="flex:1;min-height:0"><div class="bg"></div><div class="in" style="display:flex;flex-direction:column;gap:8px;padding:14px 20px;min-height:0">
-      <div class="row" style="align-items:baseline;justify-content:space-between"><div class="jua" style="font-size:26px;color:#1F3E8C">포리에게 줄 명령</div><div style="font-size:18px;font-weight:700;color:${full ? '#8E2F1C' : '#34507A'}">${msg}</div></div>
+      <div class="row proghead" style="align-items:baseline;justify-content:space-between"><div class="jua" style="font-size:26px;color:#1F3E8C">포리에게 줄 명령</div><div style="font-size:18px;font-weight:700;color:${full ? '#8E2F1C' : '#34507A'}">${msg}</div></div>
       ${sel && !running ? editBar() : ''}
       <div id="prog" style="flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;padding:2px 2px 6px">${progHTML()}</div>
     </div></div>
-    <div style="display:flex;gap:12px;height:80px;flex-shrink:0">
+    <div class="runrow" style="display:flex;gap:12px;height:80px;flex-shrink:0">
       <button class="pill" style="width:152px" ${onTap('undo')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L4 9 L9 14 M5 9 H16 a6 6 0 0 1 0 12 H12" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>되돌리기</div></button>
       <button class="pill" style="width:152px" ${onTap('clearProg')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M21 13 a8 8 0 1 1 -3 -6.2 M21 4 V9 H16" fill="none" stroke="#1F3E8C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>다시 하기</div></button>
       <button class="btn" id="runbtn" style="flex:1;font-size:32px" ${onTap('run')} ${running || !prog.length ? 'disabled' : ''}><div class="bg"></div><div class="in"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 5 L24 15 L9 25 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>걷기 시작!</div></button>

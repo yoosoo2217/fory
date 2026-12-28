@@ -11,7 +11,15 @@ import './screens/stages.js';
 import {confirmCode, loadCode} from './screens/village.js';
 
 // ---------- 창 크기에 맞추기 ----------
-function fit() { $('frame').style.transform = `scale(${Math.min(innerWidth / 1280, innerHeight / 800)})`; }
+// 가로 화면은 1280×800, 세로 화면은 540×1000 이 최소. 남는 쪽은 틀을 늘려서 빈틈없이 채운다 (세로 배치는 style.css 의 @container)
+let fitW = 0;
+function fit() {
+  // 이름·코드를 쓰는 동안 화면 키보드 때문에 높이만 줄어든 것은 무시 (가로 배치로 뒤집히지 않게)
+  if (innerWidth === fitW && document.activeElement?.tagName === 'INPUT' && matchMedia('(pointer:coarse)').matches) return;
+  fitW = innerWidth;
+  const [w, h] = innerHeight > innerWidth ? [540, 1000] : [1280, 800], k = Math.min(innerWidth / w, innerHeight / h);
+  Object.assign($('frame').style, {width: `${innerWidth / k}px`, height: `${innerHeight / k}px`, transform: `scale(${k})`});
+}
 // 크기를 바꾸는 동안에는 크레용 효과(무거운 SVG 필터)를 잠깐 끄고, 멈추면 다시 켠다
 let resizeFrame = 0, resizeEnd = 0;
 addEventListener('resize', () => {

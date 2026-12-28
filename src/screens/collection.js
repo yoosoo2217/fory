@@ -18,9 +18,9 @@ go.collection = () => {
     </div></div>`;
   }).join('');
   show(`<div class="scr">${topbar(`<div class="row">${backBtn('마을', 'go.village')}${backBtn('숲 지도', 'go.map')}</div>`)}
-    <div class="row" style="align-items:baseline;gap:12px"><div class="jua" style="font-size:38px;color:#1F3E8C">포리의 꽃 도감</div><div style="font-size:20px;font-weight:700;color:#34507A">피운 꽃 ${bloomed()} / ${N}</div>
+    <div class="row" style="align-items:baseline;gap:12px;flex-wrap:wrap"><div class="jua" style="font-size:38px;color:#1F3E8C">포리의 꽃 도감</div><div style="font-size:20px;font-weight:700;color:#34507A">피운 꽃 ${bloomed()} / ${N}</div>
       <button class="ghost" id="reset" style="margin-left:auto;height:46px;font-size:17px" ${onTap('resetAll')}>처음부터 다시 하기</button></div>
-    <div style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:14px;flex:1;min-height:0;padding-bottom:8px">${cards}</div></div>`);
+    <div class="book-grid" style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:14px;flex:1;min-height:0;padding-bottom:8px">${cards}</div></div>`);
 };
 export function resetAll() {
   if (!resetAsk) { resetAsk = true; $('reset').textContent = '정말 처음부터 할까? 한 번 더 누르면 다 지워져'; return; }
